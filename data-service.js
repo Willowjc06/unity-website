@@ -119,14 +119,14 @@ const DataService = (function () {
   ];
 
   const STREET_SAFETY_DATA = [
-    { country: "United Kingdom", femaleSafe: 42, maleSafe: 79, quote: "Liverpool listening sessions highlighted constant personal safety calculations walking alone after dark." },
-    { country: "United States", femaleSafe: 52, maleSafe: 83, quote: "Over 81% of US women report experiencing sexual harassment in public spaces during their lifetime." },
-    { country: "South Africa", femaleSafe: 25, maleSafe: 48, quote: "Severe gender-based violence has spurred nationwide emergency declarations." },
-    { country: "India", femaleSafe: 41, maleSafe: 75, quote: "Fear of transit safety curbs female university enrollment and formal workforce participation." },
-    { country: "Brazil", femaleSafe: 32, maleSafe: 64, quote: "Public transport and evening commutes require collective grouping and digital tracking check-ins." },
-    { country: "Germany", femaleSafe: 61, maleSafe: 86, quote: "Despite robust infrastructure, 58% of German women avoid specific stations and parks at night." },
-    { country: "Japan", femaleSafe: 58, maleSafe: 84, quote: "Persistent train harassment led to women-only transit carriages in major cities." },
-    { country: "Sweden", femaleSafe: 71, maleSafe: 91, quote: "Even in top-ranking gender equality nations, a 20-point perception gap persists after dark." }
+    { country: "United Kingdom", femaleSafe: 42, maleSafe: 79, quote: "Liverpool sessions highlighted the mental tax women face after dark; government leaders emphasize teaching men accountability rather than policing women's routes." },
+    { country: "United States", femaleSafe: 52, maleSafe: 83, quote: "Over 81% of US women report experiencing sexual harassment in public spaces; active bystander intervention is critical." },
+    { country: "South Africa", femaleSafe: 25, maleSafe: 48, quote: "Severe gender-based violence has spurred nationwide emergency declarations and calls for community-wide male accountability." },
+    { country: "India", femaleSafe: 41, maleSafe: 75, quote: "Transit harassment restricts female mobility; safe infrastructure and zero-tolerance prosecution are vital." },
+    { country: "Brazil", femaleSafe: 32, maleSafe: 64, quote: "Public transport harassment requires dismantling perpetrator impunity and enforcing rapid legal consequences." },
+    { country: "Germany", femaleSafe: 61, maleSafe: 86, quote: "Despite robust infrastructure, female public mobility remains constrained by fear of male harassment." },
+    { country: "Japan", femaleSafe: 58, maleSafe: 84, quote: "Transit chikan harassment led to segregated carriages—a temporary measure that highlights the need to educate perpetrators." },
+    { country: "Sweden", femaleSafe: 71, maleSafe: 91, quote: "Even in top-ranking gender equality nations, a 20-point perception gap persists after dark, demonstrating that cultural norms must continue evolving." }
   ];
 
   // 3D Globe Hotspots Coordinates
@@ -135,8 +135,8 @@ const DataService = (function () {
       name: "United Kingdom & Western Europe",
       lat: 53.4808,
       lon: -2.2426,
-      stat: "14.3% Pay Gap & 58% Night Anxiety",
-      quote: "Lillian Greenwood, UK Roads Minister: 'I listened as a group of women and girls in Liverpool shared their personal safety worries when walking, particularly alone after dark.'",
+      stat: "14.3% Pay Gap & 58% Mobility Gap",
+      quote: "Lillian Greenwood, UK Government: 'Violence and fear continue to limit women\'s freedom every single day. We must address root causes and perpetrator behavior.'",
       detail: "1 in 3 women in the UK have experienced street harassment in public transit or sidewalks in the last 12 months.",
       hotline: "Refuge UK: 0808 2000 247"
     },

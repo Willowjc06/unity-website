@@ -9,7 +9,7 @@ const Flower3D = (function () {
   'use strict';
 
   let scene, camera, renderer, controls;
-  let flowerGroup, flowerModel, particleSystem;
+  let flowerGroup, flowerModel;
   let container;
   let isAutoSpinning = true;
   let animationFrameId;
@@ -65,10 +65,7 @@ const Flower3D = (function () {
     // 4. Studio Lighting
     setupLighting();
 
-    // 5. Ambient Ethereal Particle Field (Luminous Spores & Starlight)
-    createParticleField();
-
-    // 6. Load GLTF Hydrangea Purple Model
+    // 5. Load GLTF Hydrangea Purple Model
     loadFlowerModel();
 
     // 7. Event Listeners
@@ -96,72 +93,6 @@ const Flower3D = (function () {
     const underLight = new THREE.PointLight(0x14b8a6, 2.0, 30);
     underLight.position.set(0, -10, 8);
     scene.add(underLight);
-  }
-
-  function createParticleField() {
-    const count = 1000;
-    const geometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(count * 3);
-    const colors = new Float32Array(count * 3);
-    const scales = new Float32Array(count);
-
-    const tealColor = new THREE.Color(0x2dd4bf);
-    const violetColor = new THREE.Color(0xa855f7);
-    const whiteColor = new THREE.Color(0xf0fdfa);
-
-    for (let i = 0; i < count; i++) {
-      const i3 = i * 3;
-      // Cylindrical distribution around the flower
-      const radius = 4 + Math.random() * 18;
-      const theta = Math.random() * Math.PI * 2;
-      const y = (Math.random() - 0.5) * 22;
-
-      positions[i3] = Math.cos(theta) * radius;
-      positions[i3 + 1] = y;
-      positions[i3 + 2] = Math.sin(theta) * radius;
-
-      // Color blending between teal and violet
-      const pick = Math.random();
-      const c = pick < 0.5 ? tealColor : (pick < 0.85 ? violetColor : whiteColor);
-      colors[i3] = c.r;
-      colors[i3 + 1] = c.g;
-      colors[i3 + 2] = c.b;
-
-      scales[i] = Math.random() * 0.15 + 0.05;
-    }
-
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    // Particle sprite using procedural canvas texture
-    const particleTex = createGlowTexture();
-    const material = new THREE.PointsMaterial({
-      size: 0.35,
-      map: particleTex,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.75,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-
-    particleSystem = new THREE.Points(geometry, material);
-    scene.add(particleSystem);
-  }
-
-  function createGlowTexture() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 64;
-    canvas.height = 64;
-    const ctx = canvas.getContext('2d');
-    const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    grad.addColorStop(0.3, 'rgba(45, 212, 191, 0.8)');
-    grad.addColorStop(0.7, 'rgba(168, 85, 247, 0.2)');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 64, 64);
-    return new THREE.CanvasTexture(canvas);
   }
 
   function loadFlowerModel() {
@@ -387,16 +318,6 @@ const Flower3D = (function () {
       if (!isAutoSpinning) {
         flowerGroup.rotation.y += (targetRotationY - flowerGroup.rotation.y) * 0.03;
       }
-    }
-
-    // Particle drift & orbit
-    if (particleSystem) {
-      particleSystem.rotation.y = time * 0.04;
-      const positions = particleSystem.geometry.attributes.position.array;
-      for (let i = 1; i < positions.length; i += 3) {
-        positions[i] += Math.sin(time + i) * 0.008;
-      }
-      particleSystem.geometry.attributes.position.needsUpdate = true;
     }
 
     if (controls) {

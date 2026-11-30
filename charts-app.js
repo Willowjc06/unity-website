@@ -256,13 +256,13 @@ const ChartsApp = (function () {
         labels: labels,
         datasets: [
           {
-            label: 'Women Feeling Safe Alone at Night (Survivor Teal)',
+            label: 'Women Feeling Safe in Public After Dark (Survivor Teal)',
             data: femaleSafe,
             backgroundColor: PALETTE.tealVibrant,
             borderRadius: 6
           },
           {
-            label: 'Men Feeling Safe Alone at Night (Twilight Purple)',
+            label: 'Men Feeling Safe in Public After Dark (Twilight Purple)',
             data: maleSafe,
             backgroundColor: 'rgba(168, 85, 247, 0.45)',
             hoverBackgroundColor: 'rgba(192, 132, 252, 0.7)',

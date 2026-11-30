@@ -1,9 +1,10 @@
 /**
  * maze3d.js
- * Interactive 3D Night Walk & Maze Experience (Three.js)
+ * Interactive 3D Night Walk & Public Space Experience (Three.js)
  * Creatively inspired by "Why Zero".
- * Portrays the everyday hypervigilance, detours, and "corners women must cut" walking home after dark.
- * Features an interactive branching decision at Stage 3: Well-Lit Main Road (Detour) vs. Unlit Shortcut Alleyway.
+ * Portrays the unfair burden of hypervigilance placed on women, and directly champions
+ * the Autonomy Principle: Women have the unconditional right to walk freely without fear;
+ * the focus and accountability must always be on educating men and eliminating male violence.
  */
 
 (function () {
@@ -20,53 +21,53 @@
   const JOURNEY_STEPS = [
     {
       step: 1,
-      title: "9:15 PM — Departure & The Mental Checklist",
+      title: "9:15 PM — Departure & The Unfair Mental Tax",
       locationName: "Campus / Office Exit",
       cameraPos: { x: -45, y: 35, z: 60 },
       targetPos: { x: -40, y: 3, z: 20 },
-      stat: "81% of Women Check Personal Safety",
-      description: "Before stepping out, the subconscious risk checklist starts: checking phone battery level, holding keys in hand, sharing live GPS tracking with a friend, and calculating which streets have active shops open.",
-      quote: "Lillian Greenwood, UK Government: 'I listened as a group of women and girls in Liverpool shared their personal safety worries when walking, particularly alone after dark.'"
+      stat: "Hypervigilance is an Unjust Burden",
+      description: "Before stepping out, society conditions women to run an exhausting risk calculation—battery checks, key clenching, and live tracking. Men walk out without a thought. The solution is not teaching women to fear the dark, but teaching men to respect public space.",
+      quote: "Lillian Greenwood, UK Government: 'Violence and fear continue to limit women\'s freedom and participation in society every day. We must address root causes and perpetrator behavior.'"
     },
     {
       step: 2,
-      title: "9:24 PM — The Corner Gathering & The Detour",
+      title: "9:24 PM — The Street Corner: Confronting Harassment",
       locationName: "Street Corner Junction",
       cameraPos: { x: -20, y: 30, z: 45 },
       targetPos: { x: -15, y: 3, z: 0 },
-      stat: "63% Actively Change Their Route",
-      description: "A group of strangers is lingering on the primary corner. Catcalling and gaze intimidation. A woman must decide: walk past and risk escalation, or cross the busy road to add extra distance? The tax of hypervigilance.",
-      quote: "'You shouldn't have to map out a safe passage through your own hometown, yet every woman I know does it without thinking.'"
+      stat: "Catcalling is Intimidation, Not Banter",
+      description: "Lingering groups, intrusive comments, and intimidating stares are assertions of dominance. Men must step up and call out their peers rather than expecting women to cross the street, alter their clothing, or stay indoors.",
+      quote: "'Real allyship begins when men refuse to stay silent while their friends intimidate women in public spaces.'"
     },
     {
       step: 3,
-      title: "9:32 PM — The Branching Decision",
-      locationName: "The Fork: Main Road vs. Dark Alley",
+      title: "9:32 PM — The Autonomy Principle: Any Street, Any Hour",
+      locationName: "The Fork: Examining the Double Standard",
       cameraPos: { x: -5, y: 34, z: 40 },
       targetPos: { x: -5, y: 3, z: -10 },
-      stat: "The Invisible Time Tax",
-      description: "You reach the crucial fork. Choose your path below: Take the well-lit main road (longer detour) or take the shortcut (unlit alleyway)?",
-      quote: "UN Women UK: 71% of women of all ages have experienced sexual harassment in public spaces."
+      stat: "Full Freedom of Movement is a Human Right",
+      description: "Why should women have to add 20 minutes to their commute just to stay safe? Explore the contrast below between the flawed status quo that polices women's movement and the true solution of male accountability.",
+      quote: "UN Women: 'Safety should never mean restricting female autonomy. The responsibility is on perpetrators to stop, and men to intervene.'"
     },
     {
       step: 4,
-      title: "9:45 PM — Footsteps Matching Pace",
+      title: "9:45 PM — Footsteps Behind: What Men Must Do",
       locationName: "The Long Straight",
       cameraPos: { x: 30, y: 28, z: 25 },
       targetPos: { x: 35, y: 3, z: -35 },
-      stat: "Clenched Keys & Fake Calls",
-      description: "Heavy footsteps accelerate behind. The instinctive defensive reaction: clenching house keys between knuckles as a makeshift defense, checking shadows on the pavement, or pretending to be on an urgent phone call with family.",
-      quote: "'Hey, I'm just turning into our street now, can you open the front door?' — The universal phantom phone call."
+      stat: "Active Consideration & Giving Space",
+      description: "If you are a man walking behind a woman at night, recognize your impact: cross to the other side of the road, slow down, and remove the intimidating silhouette. Active consideration de-escalates fear without imposing.",
+      quote: "'If you see a woman walking ahead of you at night, cross the street. Give space. Be conscious of your physical presence.'"
     },
     {
       step: 5,
-      title: "9:52 PM — The Front Door & The Deeper Reality",
+      title: "9:52 PM — Reclaiming Safety & Universal Justice",
       locationName: "The Front Porch",
       cameraPos: { x: 55, y: 30, z: 15 },
       targetPos: { x: 60, y: 3, z: -50 },
-      stat: "1 in 3 Women Face Violence Globally",
-      description: "The deadbolt locks. A deep breath of temporary relief. Yet for millions of women worldwide, domestic abuse means danger is inside the home itself. True safety requires cultural change, systemic accountability, and active allyship from everyone.",
-      quote: "SDG 5 Mission: The fight for equality and safety should never lie solely upon a woman."
+      stat: "Equality Means Universal Autonomy",
+      description: "True equality means women possessing unconditional autonomy everywhere—across streets, public transport, workplaces, and homes. The fight for safety should never lie solely upon a survivor—it demands collective accountability and active male allyship.",
+      quote: "White Ribbon Campaign: 'Men taking responsibility to end male violence against women and girls.'"
     }
   ];
 
@@ -146,9 +147,9 @@
     createRoadSegment({ x: -5, z: -20 }, { x: 15, z: -30 }, 7, 0x1f2438);
     createRoadSegment({ x: 15, z: -30 }, { x: 35, z: -35 }, 7, 0x1f2438);
 
-    // Fork Option B: The Shortcut Alleyway (Narrow, unlit, direct from -15, 0 to 35, -35)
-    createRoadSegment({ x: -15, z: 0 }, { x: 10, z: -15 }, 4.5, 0x131724);
-    createRoadSegment({ x: 10, z: -15 }, { x: 35, z: -35 }, 4.5, 0x131724);
+    // Fork Option B: The Shortcut Alleyway (Direct path from -15, 0 to 35, -35)
+    createRoadSegment({ x: -15, z: 0 }, { x: 10, z: -15 }, 5.5, 0x131724);
+    createRoadSegment({ x: 10, z: -15 }, { x: 35, z: -35 }, 5.5, 0x131724);
 
     // Leg 3: Final stretch to front door
     createRoadSegment({ x: 35, z: -35 }, { x: 60, z: -50 }, 7, 0x1f2438);
@@ -160,7 +161,7 @@
       { x: -28, z: -15, w: 12, h: 24, d: 14 },
       { x: -5, z: 18, w: 16, h: 32, d: 14 },
       { x: -2, z: -38, w: 18, h: 42, d: 18 },
-      { x: 3, z: -5, w: 10, h: 35, d: 12 }, // Alley flanking wall
+      { x: 3, z: -5, w: 10, h: 35, d: 12 },
       { x: 25, z: 5, w: 15, h: 30, d: 15 },
       { x: 22, z: -55, w: 20, h: 38, d: 20 },
       { x: 50, z: -15, w: 14, h: 26, d: 14 },
@@ -199,9 +200,9 @@
     const lampPositions = [
       { x: -44, z: 22, lit: true },
       { x: -20, z: 4, lit: false },
-      { x: -6, z: -22, lit: true },  // Main road lamp
-      { x: 14, z: -32, lit: true },  // Main road lamp
-      { x: 10, z: -14, lit: false, isAlley: true }, // The broken alley lamp
+      { x: -6, z: -22, lit: true },
+      { x: 14, z: -32, lit: true },
+      { x: 10, z: -14, lit: false, isAlley: true },
       { x: 30, z: -32, lit: false },
       { x: 56, z: -48, lit: true }
     ];
@@ -274,7 +275,7 @@
     walkLight.position.y = 3.5;
     walkerMesh.add(walkLight);
 
-    // Protective aura ring
+    // Protective aura ring (Survivor Teal & Lavender)
     const ringGeo = new THREE.RingGeometry(1.8, 2.8, 24);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0x5eead4,
@@ -326,10 +327,10 @@
       moveProtagonist(detourTarget, detourCam);
 
       if (descEl) {
-        descEl.innerHTML = "<strong>You chose the Well-Lit Main Road:</strong> Adds 20 minutes to your journey, but streetlights and active storefronts provide vital safety. This time-tax is paid disproportionately by women every night.";
+        descEl.innerHTML = "<strong>The Flawed Status Quo:</strong> Expecting women to add 20 minutes in the cold, take detours, and live in hypervigilance treats male harassment as an unavoidable reality rather than unacceptable behavior. We must reject the notion that women should restrict their own mobility.";
       }
       if (statEl) {
-        statEl.textContent = "+20 Minutes Commute Time Tax";
+        statEl.textContent = "Unacceptable Freedom Restriction: Why Police Women?";
       }
       if (window.SoundFX) window.SoundFX.playTealChime(440);
     } else {
@@ -338,12 +339,12 @@
       moveProtagonist(shortcutTarget, shortcutCam);
 
       if (descEl) {
-        descEl.innerHTML = "<strong>You chose the Shortcut Alleyway:</strong> Saves 16 minutes, but hypervigilance spikes: adrenaline surges, eyes dart between dark alcoves, keys clenched between knuckles. No one should have to gamble with their safety to get home.";
+        descEl.innerHTML = "<strong>The Just Solution — Full Autonomy &amp; Educating Men:</strong> Women have the absolute right to walk down any path at any hour without harassment. The solution is demanding male accountability: educating boys on consent, ending locker-room silence, and removing the threat at its source.";
       }
       if (statEl) {
-        statEl.textContent = "High Risk & Extreme Anxiety";
+        statEl.textContent = "Unconditional Bodily & Public Autonomy";
       }
-      if (window.SoundFX) window.SoundFX.playTealChime(300);
+      if (window.SoundFX) window.SoundFX.playTealChime(560);
     }
   }
 
@@ -366,7 +367,6 @@
     if (quoteEl) quoteEl.textContent = step.quote;
     if (badgeEl) badgeEl.textContent = `Stage ${step.step} of 5`;
 
-    // Show/hide branching choice buttons at Stage 3
     if (branchBox) {
       if (step.step === 3) {
         branchBox.style.display = 'flex';
@@ -482,7 +482,7 @@
           audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         } catch (e) {}
       }
-      return isMuted;
+      return !isMuted;
     }
   };
 })();
