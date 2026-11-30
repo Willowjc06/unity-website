@@ -579,6 +579,135 @@ const ChartsApp = (function () {
     if (elLaw) elLaw.textContent = `${data.lawScore || 85.0}/100`;
   }
 
+  /**
+   * Dual-Country Parity Comparator Tool
+   */
+  function setupCountryComparator() {
+    const selectA = document.getElementById('comp-country-a');
+    const selectB = document.getElementById('comp-country-b');
+    if (!selectA || !selectB || !window.DataService) return;
+
+    const countries = window.DataService.getPayGapComparison();
+
+    selectA.innerHTML = '';
+    selectB.innerHTML = '';
+
+    countries.forEach((c) => {
+      const optA = document.createElement('option');
+      optA.value = c.code;
+      optA.textContent = `${c.country} (${c.code})`;
+      if (c.code === 'GBR') optA.selected = true;
+      selectA.appendChild(optA);
+
+      const optB = document.createElement('option');
+      optB.value = c.code;
+      optB.textContent = `${c.country} (${c.code})`;
+      if (c.code === 'USA') optB.selected = true;
+      selectB.appendChild(optB);
+    });
+
+    function renderComparison() {
+      const codeA = selectA.value;
+      const codeB = selectB.value;
+      const dataA = countries.find(c => c.code === codeA) || countries[0];
+      const dataB = countries.find(c => c.code === codeB) || countries[1];
+
+      // Pay Gap
+      const diffPay = (dataA.payGap - dataB.payGap).toFixed(1);
+      const elDeltaPay = document.getElementById('comp-delta-paygap');
+      const barPayA = document.getElementById('comp-bar-pay-a');
+      const barPayB = document.getElementById('comp-bar-pay-b');
+      const valPayA = document.getElementById('comp-val-pay-a');
+      const valPayB = document.getElementById('comp-val-pay-b');
+      if (elDeltaPay) {
+        elDeltaPay.textContent = `Delta: ${diffPay > 0 ? '+' : ''}${diffPay}%`;
+        elDeltaPay.style.color = diffPay <= 0 ? 'var(--teal-primary)' : 'var(--coral-urgent, #e11d48)';
+      }
+      if (barPayA) barPayA.style.width = `${Math.min((dataA.payGap / 35) * 100, 100)}%`;
+      if (barPayB) barPayB.style.width = `${Math.min((dataB.payGap / 35) * 100, 100)}%`;
+      if (valPayA) valPayA.textContent = `${dataA.country}: ${dataA.payGap}%`;
+      if (valPayB) valPayB.textContent = `${dataB.country}: ${dataB.payGap}%`;
+
+      // Female Labor
+      const diffLabor = (dataA.femaleLabor - dataB.femaleLabor).toFixed(1);
+      const elDeltaLabor = document.getElementById('comp-delta-labor');
+      const barLaborA = document.getElementById('comp-bar-labor-a');
+      const barLaborB = document.getElementById('comp-bar-labor-b');
+      const valLaborA = document.getElementById('comp-val-labor-a');
+      const valLaborB = document.getElementById('comp-val-labor-b');
+      if (elDeltaLabor) {
+        elDeltaLabor.textContent = `Delta: ${diffLabor > 0 ? '+' : ''}${diffLabor}%`;
+        elDeltaLabor.style.color = diffLabor >= 0 ? 'var(--teal-primary)' : 'var(--purple-primary)';
+      }
+      if (barLaborA) barLaborA.style.width = `${Math.min(dataA.femaleLabor, 100)}%`;
+      if (barLaborB) barLaborB.style.width = `${Math.min(dataB.femaleLabor, 100)}%`;
+      if (valLaborA) valLaborA.textContent = `${dataA.country}: ${dataA.femaleLabor}%`;
+      if (valLaborB) valLaborB.textContent = `${dataB.country}: ${dataB.femaleLabor}%`;
+
+      // Parliament
+      const diffParl = (dataA.parliament - dataB.parliament).toFixed(1);
+      const elDeltaParl = document.getElementById('comp-delta-parl');
+      const barParlA = document.getElementById('comp-bar-parl-a');
+      const barParlB = document.getElementById('comp-bar-parl-b');
+      const valParlA = document.getElementById('comp-val-parl-a');
+      const valParlB = document.getElementById('comp-val-parl-b');
+      if (elDeltaParl) {
+        elDeltaParl.textContent = `Delta: ${diffParl > 0 ? '+' : ''}${diffParl}%`;
+        elDeltaParl.style.color = diffParl >= 0 ? 'var(--teal-primary)' : 'var(--purple-primary)';
+      }
+      if (barParlA) barParlA.style.width = `${Math.min((dataA.parliament / 65) * 100, 100)}%`;
+      if (barParlB) barParlB.style.width = `${Math.min((dataB.parliament / 65) * 100, 100)}%`;
+      if (valParlA) valParlA.textContent = `${dataA.country}: ${dataA.parliament}%`;
+      if (valParlB) valParlB.textContent = `${dataB.country}: ${dataB.parliament}%`;
+
+      // Night Safety
+      const diffSafety = (dataA.safetyWalkWomen - dataB.safetyWalkWomen).toFixed(0);
+      const elDeltaSafety = document.getElementById('comp-delta-safety');
+      const barSafetyA = document.getElementById('comp-bar-safety-a');
+      const barSafetyB = document.getElementById('comp-bar-safety-b');
+      const valSafetyA = document.getElementById('comp-val-safety-a');
+      const valSafetyB = document.getElementById('comp-val-safety-b');
+      if (elDeltaSafety) {
+        elDeltaSafety.textContent = `Delta: ${diffSafety > 0 ? '+' : ''}${diffSafety}%`;
+        elDeltaSafety.style.color = diffSafety >= 0 ? 'var(--teal-primary)' : 'var(--purple-primary)';
+      }
+      if (barSafetyA) barSafetyA.style.width = `${Math.min(dataA.safetyWalkWomen, 100)}%`;
+      if (barSafetyB) barSafetyB.style.width = `${Math.min(dataB.safetyWalkWomen, 100)}%`;
+      if (valSafetyA) valSafetyA.textContent = `${dataA.country}: ${dataA.safetyWalkWomen}%`;
+      if (valSafetyB) valSafetyB.textContent = `${dataB.country}: ${dataB.safetyWalkWomen}%`;
+
+      // Legal Protection
+      const scoreA = dataA.lawScore || 85.0;
+      const scoreB = dataB.lawScore || 85.0;
+      const diffLaw = (scoreA - scoreB).toFixed(1);
+      const elDeltaLaw = document.getElementById('comp-delta-law');
+      const barLawA = document.getElementById('comp-bar-law-a');
+      const barLawB = document.getElementById('comp-bar-law-b');
+      const valLawA = document.getElementById('comp-val-law-a');
+      const valLawB = document.getElementById('comp-val-law-b');
+      if (elDeltaLaw) {
+        elDeltaLaw.textContent = `Delta: ${diffLaw > 0 ? '+' : ''}${diffLaw} pts`;
+        elDeltaLaw.style.color = diffLaw >= 0 ? 'var(--teal-primary)' : 'var(--purple-primary)';
+      }
+      if (barLawA) barLawA.style.width = `${Math.min(scoreA, 100)}%`;
+      if (barLawB) barLawB.style.width = `${Math.min(scoreB, 100)}%`;
+      if (valLawA) valLawA.textContent = `${dataA.country}: ${scoreA}/100`;
+      if (valLawB) valLawB.textContent = `${dataB.country}: ${scoreB}/100`;
+    }
+
+    selectA.addEventListener('change', () => {
+      renderComparison();
+      if (window.SoundFX) window.SoundFX.playTealChime(420);
+    });
+
+    selectB.addEventListener('change', () => {
+      renderComparison();
+      if (window.SoundFX) window.SoundFX.playTealChime(500);
+    });
+
+    renderComparison();
+  }
+
   function init() {
     setDefaultChartGlobals();
     initViolenceChart();
@@ -587,6 +716,7 @@ const ChartsApp = (function () {
     initJusticeChart();
     initTimeSliderChart();
     setupCountryExplorer();
+    setupCountryComparator();
   }
 
   return {

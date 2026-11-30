@@ -12,6 +12,8 @@ const Flower3D = (function () {
   let flowerGroup, flowerModel;
   let container;
   let isAutoSpinning = true;
+  let isUserScrubbing = false;
+  let manualRotationY = 0;
   let animationFrameId;
   let mouseX = 0, mouseY = 0;
   let targetRotationX = 0, targetRotationY = 0;
@@ -300,6 +302,17 @@ const Flower3D = (function () {
     renderer.setSize(width, height);
   }
 
+  function setOrbitDegrees(degrees) {
+    if (!flowerGroup) return;
+    const rad = (degrees * Math.PI) / 180;
+    manualRotationY = rad;
+    flowerGroup.rotation.y = rad;
+  }
+
+  function setUserScrubbing(scrubbing) {
+    isUserScrubbing = scrubbing;
+  }
+
   function animate() {
     animationFrameId = requestAnimationFrame(animate);
 
@@ -309,13 +322,16 @@ const Flower3D = (function () {
     if (flowerGroup) {
       flowerGroup.position.y = Math.sin(time * 0.8) * 0.35;
 
-      if (isAutoSpinning) {
+      if (isAutoSpinning && !isUserScrubbing) {
         flowerGroup.rotation.y += 0.0035;
+      } else if (isUserScrubbing) {
+        // Stick tightly to manual scrub
+        flowerGroup.rotation.y = manualRotationY;
       }
 
       // Parallax easing
       flowerGroup.rotation.x += (targetRotationX - flowerGroup.rotation.x) * 0.03;
-      if (!isAutoSpinning) {
+      if (!isAutoSpinning && !isUserScrubbing) {
         flowerGroup.rotation.y += (targetRotationY - flowerGroup.rotation.y) * 0.03;
       }
     }
@@ -332,6 +348,8 @@ const Flower3D = (function () {
     resetView,
     setAtmosphere,
     triggerPetalRipple,
+    setOrbitDegrees,
+    setUserScrubbing,
     setReducedMotion: (reduced) => {
       isAutoSpinning = !reduced;
     }

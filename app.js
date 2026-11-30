@@ -20,9 +20,13 @@
     setupQuickExit();
     setupSmoothNavigation();
     setupMythBusters();
+    setupMythCardTilt();
     setupAllyshipPledge();
     setupStatCounters();
     setupCharityFilters();
+    setupExhibitionDeck();
+    setupSculptureControls();
+    setupDialpadSimulator();
 
     // 1. Initialize 3D Hydrangea Purple Flower Showcase (The Main Background Experience)
     if (window.Flower3D && typeof window.Flower3D.init === 'function') {
@@ -342,6 +346,262 @@
 
         if (window.SoundFX) {
           window.SoundFX.playTealChime(480);
+        }
+      });
+    });
+  }
+
+  /**
+   * Floating Exhibition Deck Navigator (Tactile Chapter Navigation)
+   */
+  function setupExhibitionDeck() {
+    const deck = document.getElementById('exhibition-deck');
+    const prevBtn = document.getElementById('deck-prev-btn');
+    const nextBtn = document.getElementById('deck-next-btn');
+    const actLabel = document.getElementById('deck-act-label');
+    const titleLabel = document.getElementById('deck-title-label');
+    const progressFill = document.getElementById('deck-progress-fill');
+    const dots = document.querySelectorAll('.deck-dot');
+
+    if (!deck) return;
+
+    const chapters = [
+      { id: '#hero', act: 'Act 00 / 05', title: 'Overview' },
+      { id: '#global-pulse', act: 'Act 01 / 05', title: 'Global Telemetry' },
+      { id: '#macro-data', act: 'Act 02 / 05', title: 'Empirical Analytics' },
+      { id: '#reflection', act: 'Act 03 / 05', title: 'Stereotypes & Reflection' },
+      { id: '#emergency-helplines', act: 'Act 04 / 05', title: 'Crisis Lifelines' },
+      { id: '#take-action', act: 'Act 05 / 05', title: 'Tangible Action' }
+    ];
+
+    let currentActIndex = 0;
+
+    function updateDeckUI(index) {
+      if (index < 0 || index >= chapters.length) return;
+      currentActIndex = index;
+      const ch = chapters[index];
+
+      if (actLabel) actLabel.textContent = ch.act;
+      if (titleLabel) titleLabel.textContent = ch.title;
+      if (progressFill) {
+        const pct = (index / (chapters.length - 1)) * 100;
+        progressFill.style.width = `${pct}%`;
+      }
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextBtn) nextBtn.disabled = index === chapters.length - 1;
+    }
+
+    function jumpToChapter(index) {
+      if (index < 0 || index >= chapters.length) return;
+      const target = document.querySelector(chapters[index].id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        updateDeckUI(index);
+        if (window.SoundFX) {
+          window.SoundFX.playTealChime(400 + index * 55);
+        }
+      }
+    }
+
+    // Dot clicks
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        jumpToChapter(i);
+      });
+    });
+
+    // Prev / Next button clicks
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (currentActIndex > 0) {
+          jumpToChapter(currentActIndex - 1);
+        }
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (currentActIndex < chapters.length - 1) {
+          jumpToChapter(currentActIndex + 1);
+        }
+      });
+    }
+
+    // Keyboard Arrow navigation (ArrowLeft & ArrowRight)
+    window.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+      if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        if (currentActIndex < chapters.length - 1) {
+          e.preventDefault();
+          jumpToChapter(currentActIndex + 1);
+        }
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        if (currentActIndex > 0) {
+          e.preventDefault();
+          jumpToChapter(currentActIndex - 1);
+        }
+      }
+    });
+
+    // Auto-detect section intersection
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          const idx = chapters.findIndex(c => c.id === id);
+          if (idx !== -1) {
+            updateDeckUI(idx);
+          }
+        }
+      });
+    }, { threshold: 0.35 });
+
+    chapters.forEach(ch => {
+      const el = document.querySelector(ch.id);
+      if (el) observer.observe(el);
+    });
+
+    updateDeckUI(0);
+  }
+
+  /**
+   * Tactile 3D Sculpture Controls in Hero
+   */
+  function setupSculptureControls() {
+    const slider = document.getElementById('flower-orbit-slider');
+    const valDisplay = document.getElementById('flower-orbit-val');
+    const btnPulse = document.getElementById('btn-flower-pulse');
+    const btnRecenter = document.getElementById('btn-flower-recenter');
+
+    if (slider) {
+      slider.addEventListener('input', (e) => {
+        const deg = parseFloat(e.target.value);
+        if (valDisplay) valDisplay.textContent = `${deg}°`;
+        if (window.Flower3D && typeof window.Flower3D.setOrbitDegrees === 'function') {
+          window.Flower3D.setUserScrubbing(true);
+          window.Flower3D.setOrbitDegrees(deg);
+        }
+      });
+
+      const finishScrub = () => {
+        if (window.Flower3D && typeof window.Flower3D.setUserScrubbing === 'function') {
+          window.Flower3D.setUserScrubbing(false);
+        }
+        if (window.SoundFX) {
+          window.SoundFX.playTealChime(560);
+        }
+      };
+
+      slider.addEventListener('change', finishScrub);
+      slider.addEventListener('mouseup', finishScrub);
+      slider.addEventListener('touchend', finishScrub);
+    }
+
+    if (btnPulse) {
+      btnPulse.addEventListener('click', () => {
+        if (window.Flower3D && typeof window.Flower3D.triggerPetalRipple === 'function') {
+          window.Flower3D.triggerPetalRipple();
+        }
+        if (window.SoundFX) {
+          window.SoundFX.playTealChime(640);
+        }
+      });
+    }
+
+    if (btnRecenter) {
+      btnRecenter.addEventListener('click', () => {
+        if (slider) slider.value = 0;
+        if (valDisplay) valDisplay.textContent = '0°';
+        if (window.Flower3D && typeof window.Flower3D.resetView === 'function') {
+          window.Flower3D.setUserScrubbing(false);
+          window.Flower3D.resetView();
+        }
+        if (window.SoundFX) {
+          window.SoundFX.playTealChime(480);
+        }
+      });
+    }
+  }
+
+  /**
+   * Tactile DTMF Keypad Simulator for 3D Crisis Phone
+   */
+  function setupDialpadSimulator() {
+    const keys = document.querySelectorAll('.dial-key');
+    const display = document.getElementById('dialpad-display-num');
+    let dialedSequence = '';
+    let resetTimer = null;
+
+    keys.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const digit = btn.getAttribute('data-digit') || '1';
+        if (window.SoundFX && typeof window.SoundFX.playPhoneDialTone === 'function') {
+          window.SoundFX.playPhoneDialTone(digit);
+        }
+
+        btn.classList.add('key-active');
+        setTimeout(() => btn.classList.remove('key-active'), 180);
+
+        dialedSequence += digit;
+        if (dialedSequence.length > 15) dialedSequence = dialedSequence.slice(-15);
+
+        if (display) {
+          display.innerHTML = `<span style="color: var(--teal-primary); font-weight: 700;">Dialing:</span> ${dialedSequence}`;
+        }
+
+        if (dialedSequence.endsWith('999') || dialedSequence.endsWith('911') || dialedSequence.endsWith('112')) {
+          if (window.SoundFX && typeof window.SoundFX.playPhoneRing === 'function') {
+            setTimeout(() => window.SoundFX.playPhoneRing(), 250);
+          }
+        }
+
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          dialedSequence = '';
+          if (display) display.textContent = 'Simulate DTMF Dialing';
+        }, 5000);
+      });
+    });
+  }
+
+  /**
+   * 3D Parallax Tilt for Myth Cards
+   */
+  function setupMythCardTilt() {
+    const cards = document.querySelectorAll('.myth-card-container');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (card.classList.contains('is-flipped')) return;
+
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+
+        const inner = card.querySelector('.myth-card-inner');
+        if (inner) {
+          inner.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        const inner = card.querySelector('.myth-card-inner');
+        if (inner) {
+          if (card.classList.contains('is-flipped')) {
+            inner.style.transform = 'rotateY(180deg)';
+          } else {
+            inner.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+          }
         }
       });
     });
