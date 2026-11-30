@@ -91,7 +91,7 @@ const Phone3D = (function () {
 
     // 1. Scene & Camera
     scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x031317, 0.008);
+    scene.fog = new THREE.FogExp2(0xfbf9f4, 0.005);
 
     camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
     camera.position.set(0, 1.5, 26);

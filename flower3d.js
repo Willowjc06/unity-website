@@ -30,7 +30,7 @@ const Flower3D = (function () {
 
     // 1. Scene & Camera
     scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x031317, 0.012);
+    scene.fog = new THREE.FogExp2(0xfbf9f4, 0.006);
 
     camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
     camera.position.set(0, 1.2, 18);
@@ -41,7 +41,7 @@ const Flower3D = (function () {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputEncoding = THREE.sRGBEncoding || 3001;
     renderer.toneMapping = THREE.ACESFilmicToneMapping || 4;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.05;
     renderer.setClearColor(0x000000, 0);
 
     container.innerHTML = '';
@@ -76,21 +76,21 @@ const Flower3D = (function () {
   }
 
   function setupLighting() {
-    ambientLight = new THREE.AmbientLight(0x0d9488, 0.85); // Teal baseline
+    ambientLight = new THREE.AmbientLight(0xfff8ee, 1.35); // Warm cream baseline
     scene.add(ambientLight);
 
     // Key Light: Survivor Teal
-    keyLight = new THREE.DirectionalLight(0x2dd4bf, 2.2);
+    keyLight = new THREE.DirectionalLight(0x0d9488, 1.8);
     keyLight.position.set(8, 12, 10);
     scene.add(keyLight);
 
     // Rim Light: Hydrangea Violet
-    rimLight = new THREE.PointLight(0xc084fc, 3.5, 40);
+    rimLight = new THREE.PointLight(0x8b5cf6, 3.2, 40);
     rimLight.position.set(-10, -5, -8);
     scene.add(rimLight);
 
     // Accent Underlight
-    const underLight = new THREE.PointLight(0x14b8a6, 2.0, 30);
+    const underLight = new THREE.PointLight(0x14b8a6, 1.6, 30);
     underLight.position.set(0, -10, 8);
     scene.add(underLight);
   }

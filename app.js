@@ -39,27 +39,20 @@
       window.Phone3D.init();
     }
 
-    // 4. Initialize 3D Night Safety Walk
-    if (window.Maze3D && typeof window.Maze3D.init === 'function') {
-      window.Maze3D.init();
-    }
-
-    // 5. Initialize Chart.js Data Visualizations
+    // 4. Initialize Chart.js Data Visualizations
     if (window.ChartsApp && typeof window.ChartsApp.init === 'function') {
       window.ChartsApp.init();
     }
 
-    // 6. Initialize Interactive Allyship Assessment Tool
+    // 5. Initialize Interactive Allyship Assessment Tool
     if (window.AllyshipAssessment && typeof window.AllyshipAssessment.init === 'function') {
       window.AllyshipAssessment.init();
     }
 
-    // 7. Initialize Live API Data Sync with World Bank & UN SDG
+    // 6. Initialize Live API Data Sync with World Bank & UN SDG
     if (window.DataService && typeof window.DataService.initLiveSync === 'function') {
       window.DataService.initLiveSync(updateApiStatusBadge);
     }
-
-    setupMazeControls();
   }
 
   /**
@@ -181,66 +174,7 @@
     });
   }
 
-  /**
-   * Controls for 3D Maze / Night Walk
-   */
-  function setupMazeControls() {
-    const btnNext = document.getElementById('btn-maze-next');
-    const btnPrev = document.getElementById('btn-maze-prev');
-    const dots = document.querySelectorAll('.maze-step-dot');
-    const btnAudio = document.getElementById('btn-maze-audio');
 
-    if (btnNext && window.Maze3D) {
-      btnNext.addEventListener('click', () => {
-        window.Maze3D.nextStep();
-        highlightActiveMazeDot();
-        if (window.SoundFX) window.SoundFX.playWalkFootstep();
-      });
-    }
-
-    if (btnPrev && window.Maze3D) {
-      btnPrev.addEventListener('click', () => {
-        window.Maze3D.prevStep();
-        highlightActiveMazeDot();
-        if (window.SoundFX) window.SoundFX.playWalkFootstep();
-      });
-    }
-
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        const idx = parseInt(dot.getAttribute('data-step'), 10);
-        if (window.Maze3D) {
-          window.Maze3D.setStep(idx);
-          dots.forEach(d => d.classList.remove('active'));
-          dot.classList.add('active');
-          if (window.SoundFX) window.SoundFX.playWalkFootstep();
-        }
-      });
-    });
-
-    if (btnAudio && window.Maze3D) {
-      btnAudio.addEventListener('click', () => {
-        const isAudioActive = window.Maze3D.toggleAudio();
-        btnAudio.innerHTML = isAudioActive
-          ? '<span class="icon">🔊</span> Footstep Audio: ON'
-          : '<span class="icon">🔈</span> Footstep Audio: OFF';
-        btnAudio.classList.toggle('active', isAudioActive);
-      });
-    }
-
-    function highlightActiveMazeDot() {
-      const badge = document.getElementById('maze-step-badge');
-      if (!badge) return;
-      const text = badge.textContent || '';
-      const match = text.match(/Stage (\d+)/);
-      if (match && match[1]) {
-        const currentIdx = parseInt(match[1], 10) - 1;
-        dots.forEach((dot, i) => {
-          dot.classList.toggle('active', i === currentIdx);
-        });
-      }
-    }
-  }
 
   /**
    * Flippable Myth vs. Reality Cards

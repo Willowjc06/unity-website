@@ -18,44 +18,44 @@ const ChartsApp = (function () {
 
   // Survivor Teal & Hydrangea Purple Dual Palette
   const PALETTE = {
-    tealPrimary: '#14b8a6',
-    tealVibrant: '#2dd4bf',
-    tealLight: '#5eead4',
-    tealDark: '#0f766e',
-    tealAlpha: 'rgba(20, 184, 166, 0.35)',
-    tealGlow: 'rgba(45, 212, 191, 0.45)',
+    tealPrimary: '#0d9488',
+    tealVibrant: '#0f766e',
+    tealLight: '#14b8a6',
+    tealDark: '#042f2e',
+    tealAlpha: 'rgba(13, 148, 136, 0.25)',
+    tealGlow: 'rgba(13, 148, 136, 0.3)',
 
-    purplePrimary: '#8b5cf6',
-    purpleVibrant: '#a855f7',
-    purpleLight: '#c084fc',
+    purplePrimary: '#7c3aed',
+    purpleVibrant: '#6d28d9',
+    purpleLight: '#8b5cf6',
     purpleDeep: '#4c1d95',
-    purpleAlpha: 'rgba(168, 85, 247, 0.35)',
-    purpleGlow: 'rgba(192, 132, 252, 0.45)',
+    purpleAlpha: 'rgba(124, 58, 237, 0.25)',
+    purpleGlow: 'rgba(124, 58, 237, 0.3)',
 
-    coralUrgent: '#fb7185',
-    coralAlpha: 'rgba(251, 113, 133, 0.3)',
+    coralUrgent: '#e11d48',
+    coralAlpha: 'rgba(225, 29, 72, 0.25)',
 
     starkWhite: '#ffffff',
     whiteAlpha: 'rgba(255, 255, 255, 0.35)',
 
-    darkGrid: 'rgba(45, 212, 191, 0.08)',
-    textLight: '#f0fdfa',
-    textMuted: '#94a3b8'
+    darkGrid: 'rgba(24, 21, 19, 0.07)',
+    textLight: '#181513',
+    textMuted: '#57534e'
   };
 
   function setDefaultChartGlobals() {
     if (typeof Chart === 'undefined') return;
 
     Chart.defaults.color = PALETTE.textMuted;
-    Chart.defaults.font.family = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-    Chart.defaults.font.size = 12;
-    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(4, 16, 21, 0.95)';
-    Chart.defaults.plugins.tooltip.titleColor = PALETTE.tealVibrant;
-    Chart.defaults.plugins.tooltip.bodyColor = '#f0fdfa';
-    Chart.defaults.plugins.tooltip.borderColor = 'rgba(168, 85, 247, 0.35)';
+    Chart.defaults.font.family = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif";
+    Chart.defaults.font.size = 12.5;
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(24, 21, 19, 0.95)';
+    Chart.defaults.plugins.tooltip.titleColor = '#2dd4bf';
+    Chart.defaults.plugins.tooltip.bodyColor = '#f8fafc';
+    Chart.defaults.plugins.tooltip.borderColor = 'rgba(255, 255, 255, 0.15)';
     Chart.defaults.plugins.tooltip.borderWidth = 1;
     Chart.defaults.plugins.tooltip.padding = 12;
-    Chart.defaults.plugins.tooltip.cornerRadius = 10;
+    Chart.defaults.plugins.tooltip.cornerRadius = 8;
   }
 
   /**
@@ -256,16 +256,16 @@ const ChartsApp = (function () {
         labels: labels,
         datasets: [
           {
-            label: 'Women Feeling Safe in Public After Dark (Survivor Teal)',
+            label: 'Women Feeling Safe in Public After Dark',
             data: femaleSafe,
-            backgroundColor: PALETTE.tealVibrant,
+            backgroundColor: PALETTE.tealPrimary,
             borderRadius: 6
           },
           {
-            label: 'Men Feeling Safe in Public After Dark (Twilight Purple)',
+            label: 'Men Feeling Safe in Public After Dark',
             data: maleSafe,
-            backgroundColor: 'rgba(168, 85, 247, 0.45)',
-            hoverBackgroundColor: 'rgba(192, 132, 252, 0.7)',
+            backgroundColor: 'rgba(124, 58, 237, 0.65)',
+            hoverBackgroundColor: 'rgba(124, 58, 237, 0.85)',
             borderRadius: 6
           }
         ]

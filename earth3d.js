@@ -39,7 +39,7 @@ const Earth3D = (function () {
 
     // 1. Scene & Camera
     scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x031317, 0.0035);
+    scene.fog = new THREE.FogExp2(0xfbf9f4, 0.001);
 
     camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.set(0, 25, 230);

@@ -6,10 +6,10 @@
   <title>Unity for Women | Global Gender Equality &amp; Everyday Safety</title>
   <meta name="description" content="An authoritative editorial platform dedicated to global gender equality, survivor solidarity, and everyday public safety.">
 
-  <!-- Google Fonts: Outfit (Display), Plus Jakarta Sans (Interface), Fraunces (Editorial Serif) -->
+  <!-- Google Fonts: Unbounded (Display & Titles), Plus Jakarta Sans (Interface & Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -20,7 +20,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-wrapper">
-        <div class="brand-title">Unity for <span>Women</span></div>
+        <a href="#hero" class="brand-title">Unity for <span>Women</span></a>
         <div class="brand-ribbons" title="Survivor Colors: Teal (Sexual Assault Awareness) &amp; Purple (Domestic Abuse Healing)">
           <span class="ribbon-teal">🎗️ Teal</span>
           <span class="ribbon-divider">&bull;</span>
@@ -28,10 +28,9 @@
         </div>
       </div>
 
-      <nav>
+      <nav class="nav-container">
         <ul class="nav-links">
           <li><a href="#hero">Overview</a></li>
-          <li><a href="#everyday-safety">Public Safety</a></li>
           <li><a href="#global-pulse">Global Telemetry</a></li>
           <li><a href="#macro-data">Data Insights</a></li>
           <li><a href="#reflection">Stereotypes</a></li>
@@ -111,89 +110,11 @@
     </section>
 
     <!-- ==========================================================================
-         Act 1: Public Autonomy & Collective Accountability
-         ========================================================================== -->
-    <section id="everyday-safety" class="section-wrapper">
-      <div class="container">
-        <span class="section-badge">Act 1: Autonomy &amp; Male Accountability</span>
-        <h2 class="section-title">The Right to Walk Freely: <span class="highlight-dual">Teach Men, Do Not Police Women</span></h2>
-        <p class="section-subtitle">
-          Women have the fundamental, inalienable right to walk whenever, wherever, and however they choose without fear or compromise. 
-          True safety does not come from telling women to take detours or modify their behavior—it requires <strong>educating men and boys, dismantling predatory entitlement, and holding society accountable.</strong>
-        </p>
-
-        <!-- Ministerial Address Quote Banner -->
-        <div class="quote-callout-banner">
-          <p class="quote-speech-text">
-            “I listened as a group of women and girls in Liverpool shared their personal safety worries when walking, particularly alone after dark. Violence and fear continue to limit women's freedom and participation in society every single day.”
-          </p>
-          <div class="quote-author">Lillian Greenwood, Minister for the Future of Roads</div>
-          <div class="quote-source">UK Government Official Address on Women's Safety, Transport &amp; Public Mobility</div>
-          <div class="quote-takeaway-pill">
-            <span class="pill-icon">⚖️</span>
-            <strong>The Core Principle:</strong> The burden must never be on women to navigate fear. The responsibility is on men to end violence, challenge peer misogyny, and respect women's unconditional autonomy.
-          </div>
-        </div>
-
-        <!-- 3D Night Walk Showcase Box -->
-        <div class="maze-showcase-box">
-          <div class="maze-layout">
-            <div id="maze-canvas-container">
-              <!-- Three.js Isometric Night Walk Canvas -->
-            </div>
-
-            <div class="maze-info-panel">
-              <div class="maze-step-card">
-                <div class="maze-card-header">
-                  <span id="maze-step-badge" class="badge-step">Stage 1 of 5</span>
-                </div>
-                <h4 id="maze-step-title" class="maze-step-title">Departure &amp; The Mental Checklist</h4>
-                <div id="maze-step-stat" class="maze-step-stat">81% of Women Calculate Route Safety</div>
-                <p id="maze-step-desc" class="maze-step-desc">
-                  Before stepping outside, society conditions women to perform an unfair risk calculation. Men walk freely; women are forced to calculate survival. We must teach men better rather than expecting women to cut corners.
-                </p>
-                <div id="maze-step-quote" class="maze-step-quote">
-                  "Women shouldn't have to map out an emergency escape plan through their own hometown."
-                </div>
-              </div>
-
-              <!-- Critical Accountability Framework: Autonomy vs. The Burden Placed on Women -->
-              <div id="maze-branching-choices" class="maze-branching-choices" style="display: none;">
-                <span class="spot-tag" style="color: var(--teal-vibrant);">Accountability Lens: Which Framework Do You Support?</span>
-                <button id="btn-choice-detour" class="btn-branch-choice active">
-                  <strong>🚫 The Flawed Status Quo: Policing Women's Movement</strong>
-                  <small>Expecting women to add 20 minutes to their journey, avoid alleys, and clutch keys penalizes victims while letting perpetrators off the hook.</small>
-                </button>
-                <button id="btn-choice-shortcut" class="btn-branch-choice">
-                  <strong>✊ The Just Solution: Full Autonomy &amp; Educating Men</strong>
-                  <small>Women have the right to walk any path freely. Men must be educated to challenge peer harassment, give space, and take responsibility.</small>
-                </button>
-              </div>
-
-              <!-- Maze Navigation Controls -->
-              <div class="maze-nav-bar">
-                <button id="btn-maze-prev" class="btn-ctrl">‹ Previous Step</button>
-                <div class="maze-step-dots">
-                  <span class="maze-step-dot active" data-step="0" title="Stage 1: Departure"></span>
-                  <span class="maze-step-dot" data-step="1" title="Stage 2: The Corner"></span>
-                  <span class="maze-step-dot" data-step="2" title="Stage 3: The Autonomy Principle"></span>
-                  <span class="maze-step-dot" data-step="3" title="Stage 4: Footsteps Behind"></span>
-                  <span class="maze-step-dot" data-step="4" title="Stage 5: Safe Arrival"></span>
-                </div>
-                <button id="btn-maze-next" class="btn-ctrl">Next Step ›</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         Act 2: The Global Pulse — 3D Earth in Tandem with Live APIs
+         Act 1: The Global Pulse — 3D Earth in Tandem with Live APIs
          ========================================================================== -->
     <section id="global-pulse" class="section-wrapper">
       <div class="container">
-        <span class="section-badge">Act 2: Global Telemetry</span>
+        <span class="section-badge">Act 1: Global Telemetry</span>
         <h2 class="section-title">The 3D Earth: Live International Telemetry</h2>
         <p class="section-subtitle">
           Gender-based violence and inequality know no borders. Interact with the 3D Earth model operating in direct tandem with the <strong>World Bank Open Data API</strong> and international gender statistics repositories.
@@ -257,11 +178,11 @@
     </section>
 
     <!-- ==========================================================================
-         Act 3: The Macro Data Pulse (Chart.js & Verified Indicators)
+         Act 2: The Macro Data Pulse (Chart.js & Verified Indicators)
          ========================================================================== -->
     <section id="macro-data" class="section-wrapper">
       <div class="container">
-        <span class="section-badge">Act 3: Empirical Analytics</span>
+        <span class="section-badge">Act 2: Empirical Analytics</span>
         <h2 class="section-title">The Data Pulse: Statistics That Demand Action</h2>
         <p class="section-subtitle">
           Presented with empirical clarity in survivor teal and purple tones. Sourced directly from WHO, United Nations Women, and World Bank indicators.
@@ -416,11 +337,11 @@
     </section>
 
     <!-- ==========================================================================
-         Act 4: Rethinking Stereotypes & Cultural Norms
+         Act 3: Rethinking Stereotypes & Cultural Norms
          ========================================================================== -->
     <section id="reflection" class="section-wrapper">
       <div class="container">
-        <span class="section-badge">Act 4: Cultural Transformation</span>
+        <span class="section-badge">Act 3: Cultural Transformation</span>
         <h2 class="section-title">Rethinking Stereotypes &amp; Cultural Norms</h2>
         <p class="section-subtitle">
           Sustainable progress requires dismantling pervasive myths. Click any card to reveal empirical facts and understand why allyship must be active, not performative.
@@ -571,11 +492,11 @@
     </section>
 
     <!-- ==========================================================================
-         Act 5: Emergency Helplines & The 3D Mobile Phone Showcase
+         Act 4: Emergency Helplines & The 3D Mobile Phone Showcase
          ========================================================================== -->
     <section id="emergency-helplines" class="section-wrapper">
       <div class="container">
-        <span class="section-badge">Act 5: Immediate Support</span>
+        <span class="section-badge">Act 4: Immediate Support</span>
         <h2 class="section-title">Emergency Helplines: Lifelines Within Reach</h2>
         <p class="section-subtitle">
           Free, anonymous, and confidential support is available 24/7. Interact with the 3D mobile phone below to test dialing emergency helplines and access immediate crisis numbers.
@@ -655,11 +576,11 @@
     </section>
 
     <!-- ==========================================================================
-         Act 6: Verified Charities & Taking Action
+         Act 5: Verified Charities & Taking Action
          ========================================================================== -->
     <section id="take-action" class="section-wrapper">
       <div class="container">
-        <span class="section-badge">Act 6: Tangible Action</span>
+        <span class="section-badge">Act 5: Tangible Action</span>
         <h2 class="section-title">Support Organisations Making a Real Difference</h2>
         <p class="section-subtitle">
           Direct connections to verified international NGOs, domestic abuse charities, and grassroots legal defense networks.
@@ -872,7 +793,6 @@
   <script src="flower3d.js"></script>
   <script src="earth3d.js"></script>
   <script src="phone3d.js"></script>
-  <script src="maze3d.js"></script>
 
   <!-- Data Analytics, Interactive Assessment & Master Application Controller -->
   <script src="charts-app.js"></script>
