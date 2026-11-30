@@ -191,7 +191,7 @@ const DataService = (function () {
       lon: 147.1803,
       stat: "Up to 51% Violence Prevalence",
       quote: "Geographic isolation and customary legal friction present acute barriers to crisis shelters.",
-      detail: "Target 5.2 of UN SDG requires emergency telecommunication lifelines and decentralized clinics.",
+      detail: "International gender benchmarks require emergency telecommunication lifelines and decentralized clinics.",
       hotline: "1-Tok Kaunselin Helpim Lain: 7100-5555"
     }
   ];

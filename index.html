@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Beyond the Shadows | UN SDG 5: Global Gender Equality & Everyday Safety</title>
-  <meta name="description" content="An award-winning editorial interactive 3D and live data platform dedicated to UN Sustainable Development Goal 5 (Gender Equality), sexual assault survivor advocacy, and everyday public safety.">
+  <title>Unity for Women | Global Gender Equality &amp; Everyday Safety</title>
+  <meta name="description" content="An authoritative editorial platform dedicated to global gender equality, survivor solidarity, and everyday public safety.">
 
   <!-- Google Fonts: Outfit (Display), Plus Jakarta Sans (Interface), Fraunces (Editorial Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,16 +16,12 @@
 </head>
 <body>
 
-  <!-- Atmospheric Glowing Cursor Follower -->
-  <div id="cursor-glow"></div>
-
-  <!-- Safety Banner: Quick Exit Button (ESC shortcut) & Soundscape Toggle -->
+  <!-- Clean, Dignified Editorial Header -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-wrapper">
-        <span class="brand-badge">SDG 5</span>
-        <div class="brand-title">Beyond the <span>Shadows</span></div>
-        <div class="brand-ribbons" title="Survivor Colours: Teal (Sexual Assault Awareness) &amp; Purple (Domestic Abuse Healing)">
+        <div class="brand-title">Unity for <span>Women</span></div>
+        <div class="brand-ribbons" title="Survivor Colors: Teal (Sexual Assault Awareness) &amp; Purple (Domestic Abuse Healing)">
           <span class="ribbon-teal">🎗️ Teal</span>
           <span class="ribbon-divider">&bull;</span>
           <span class="ribbon-purple">Purple 🎗️</span>
@@ -35,46 +31,16 @@
       <nav>
         <ul class="nav-links">
           <li><a href="#hero">Overview</a></li>
-          <li><a href="#everyday-safety">Night Walk</a></li>
-          <li><a href="#global-pulse">Global 3D Earth</a></li>
-          <li><a href="#macro-data">Data Pulse</a></li>
-          <li><a href="#reflection">Stereotype Myths</a></li>
-          <li><a href="#emergency-helplines">Crisis 3D Phone</a></li>
-          <li><a href="#take-action">Charities</a></li>
+          <li><a href="#everyday-safety">Public Safety</a></li>
+          <li><a href="#global-pulse">Global Telemetry</a></li>
+          <li><a href="#macro-data">Data Insights</a></li>
+          <li><a href="#reflection">Stereotypes</a></li>
+          <li><a href="#emergency-helplines">Lifelines</a></li>
+          <li><a href="#take-action">Support</a></li>
         </ul>
       </nav>
-
-      <div class="header-actions">
-        <!-- Reduced Motion / Accessibility Toggle -->
-        <button id="btn-motion-toggle" class="btn-soundscape" title="Toggle reduced motion (WCAG 2.1 AA)">
-          <span class="icon">⚡</span> Motion: Auto
-        </button>
-
-        <!-- Meditative Soundscape Toggle -->
-        <button id="btn-soundscape-toggle" class="btn-soundscape" title="Toggle peaceful ambient audio (Web Audio API)">
-          <span class="icon">🌿</span> Soundscape: OFF
-        </button>
-
-        <!-- Trauma-Informed Safety Feature: Emergency Quick Exit -->
-        <button class="btn-quick-exit js-quick-exit" title="Safety feature: Instantly hides this screen by opening BBC Weather if an abuser enters">
-          <span class="exit-icon">🛡️</span> Quick Exit [ESC]
-        </button>
-      </div>
     </div>
   </header>
-
-  <!-- Live API Notification Ticker Bar -->
-  <div class="api-status-bar">
-    <div class="container api-status-inner">
-      <div>
-        <span id="api-live-indicator" class="status-indicator status-live"></span>
-        <span id="api-live-label"><strong>Live APIs Connected:</strong> World Bank Open Data &amp; UN SDG Indicators synced</span>
-      </div>
-      <div>
-        <span>Survivor Colors: <strong style="color: var(--teal-light);">Teal (Sexual Assault Awareness)</strong> &amp; <strong style="color: var(--purple-light);">Purple (Domestic Healing &amp; Dignity)</strong></span>
-      </div>
-    </div>
-  </div>
 
   <main>
     <!-- ==========================================================================
@@ -89,25 +55,6 @@
         </div>
         <div id="flower-hero-canvas">
           <!-- Three.js Hydrangea Purple Model Injected Here -->
-        </div>
-
-        <!-- 3D Flower Interactive Atmosphere Controls -->
-        <div class="flower-canvas-overlay">
-          <button id="btn-flower-spin" class="flower-theme-btn active" title="Toggle flower rotation">
-            <span class="icon">🔄</span> Auto-Orbit: ON
-          </button>
-          <button id="btn-flower-theme-teal" class="flower-theme-btn active" title="Survivor Teal Lighting">
-            Survivor Teal
-          </button>
-          <button id="btn-flower-theme-violet" class="flower-theme-btn" title="Hydrangea Twilight">
-            Twilight Violet
-          </button>
-          <button id="btn-flower-theme-cyan" class="flower-theme-btn" title="Luminescent Cyan">
-            Luminescence
-          </button>
-          <button id="btn-flower-reset" class="flower-theme-btn" title="Reset View">
-            Reset ↺
-          </button>
         </div>
       </div>
 
@@ -132,28 +79,28 @@
               <span class="icon">🌍</span> Explore Live 3D Earth
             </a>
             <a href="#emergency-helplines" class="btn-secondary">
-              <span class="icon">📞</span> Crisis 3D Phone Lifelines
+              <span class="icon">📞</span> Crisis Phone Lifelines
             </a>
           </div>
 
-          <!-- Stat Counters Grid with Survivor Teal Accents -->
-          <div class="stat-counters-grid">
-            <div class="stat-card">
+          <!-- Open Editorial Stat Counters (Unboxed) -->
+          <div class="stat-counters-row">
+            <div class="stat-item">
               <div class="stat-value">1 in 3</div>
               <div class="stat-label">Lifetime Violence</div>
               <div class="stat-subtext">Women globally face physical or sexual assault (UN Women, 2024)</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-item">
               <div class="stat-value"><span class="js-counter" data-target="20.0" data-suffix="%">0%</span></div>
               <div class="stat-label">Global Pay Gap</div>
               <div class="stat-subtext">Women earn 80 cents for every dollar earned by men</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-item">
               <div class="stat-value"><span class="js-counter" data-target="26.9" data-suffix="%">0%</span></div>
               <div class="stat-label">Parliamentary Seats</div>
               <div class="stat-subtext">Proportion of seats held by women in national parliaments</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-item">
               <div class="stat-value"><span class="js-counter" data-target="58" data-suffix="%">0%</span></div>
               <div class="stat-label">Public Freedom Gap</div>
               <div class="stat-subtext">Women report feeling unsafe after dark due to male harassment, restricting basic mobility</div>
@@ -162,25 +109,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Mindful Content Warning Banner (Blueprint Section 5) -->
-    <div class="container">
-      <aside class="trigger-warning-banner" id="trigger-warning" role="region" aria-label="Content Warning">
-        <div class="trigger-warning-icon">🕊️</div>
-        <div class="trigger-warning-content">
-          <div class="trigger-warning-title">Mindful Content Notice &amp; Survivor Agency</div>
-          <p class="trigger-warning-text">
-            This platform contains discussion, data, and experiential representations of gender-based violence, street harassment, and intimate partner abuse. 
-            We prioritize your emotional well-being and agency. If you are in distress or danger, confidential 24/7 lifelines are accessible via the 
-            <strong>Quick Exit [ESC]</strong> button or the <strong>Crisis Helplines</strong> section below.
-          </p>
-          <div class="trigger-warning-actions">
-            <button id="btn-dismiss-warning" class="btn-trigger-action">Understood, Continue Reading</button>
-            <a href="#emergency-helplines" class="btn-trigger-action" style="background: rgba(45, 212, 191, 0.15); border-color: rgba(45, 212, 191, 0.4); color: var(--teal-light);">Jump to 24/7 Lifelines</a>
-          </div>
-        </div>
-      </aside>
-    </div>
 
     <!-- ==========================================================================
          Act 1: Public Autonomy & Collective Accountability
@@ -218,9 +146,8 @@
               <div class="maze-step-card">
                 <div class="maze-card-header">
                   <span id="maze-step-badge" class="badge-step">Stage 1 of 5</span>
-                  <span id="maze-step-location" class="maze-location">Campus / Office Exit</span>
                 </div>
-                <h4 id="maze-step-title" class="maze-step-title">9:15 PM — Departure &amp; The Mental Checklist</h4>
+                <h4 id="maze-step-title" class="maze-step-title">Departure &amp; The Mental Checklist</h4>
                 <div id="maze-step-stat" class="maze-step-stat">81% of Women Calculate Route Safety</div>
                 <p id="maze-step-desc" class="maze-step-desc">
                   Before stepping outside, society conditions women to perform an unfair risk calculation. Men walk freely; women are forced to calculate survival. We must teach men better rather than expecting women to cut corners.
@@ -255,13 +182,6 @@
                 </div>
                 <button id="btn-maze-next" class="btn-ctrl">Next Step ›</button>
               </div>
-
-              <!-- Footstep Synthesizer Toggle -->
-              <div style="margin-top: 1rem;">
-                <button id="btn-maze-audio" class="btn-ctrl" style="width: 100%; justify-content: center;">
-                  <span class="icon">🔈</span> Footstep Audio: OFF (Click to Enable Synthesized Footsteps)
-                </button>
-              </div>
             </div>
           </div>
         </div>
@@ -273,19 +193,19 @@
          ========================================================================== -->
     <section id="global-pulse" class="section-wrapper">
       <div class="container">
-        <span class="section-badge">Act 2: The Global Pulse</span>
+        <span class="section-badge">Act 2: Global Telemetry</span>
         <h2 class="section-title">The 3D Earth: Live International Telemetry</h2>
         <p class="section-subtitle">
-          Gender-based violence and inequality know no borders. Interact with the 3D Earth model operating in direct tandem with the <strong>World Bank Open Data API</strong> and <strong>UN SDG 5 Indicators</strong>.
+          Gender-based violence and inequality know no borders. Interact with the 3D Earth model operating in direct tandem with the <strong>World Bank Open Data API</strong> and international gender statistics repositories.
         </p>
 
-        <!-- 3D Earth Showcase Box -->
+        <!-- 3D Earth Showcase (Unboxed Editorial View) -->
         <div class="globe-showcase-box">
           <div class="globe-header-row">
             <div>
-              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem;">Interactive 3D Earth &amp; Live API Sync</h3>
+              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem;">Interactive 3D Earth &amp; Live Telemetry</h3>
               <p class="stat-subtext" id="earth-api-ping-badge">
-                <span class="status-indicator status-live"></span> Connected to World Bank Open Data API &amp; UN SDG 5 Database
+                <span class="status-indicator status-live"></span> Synced with World Bank Open Data &amp; International Equality Indicators
               </p>
             </div>
             <div class="globe-controls-group">
@@ -308,9 +228,9 @@
               <div class="globe-spot-card">
                 <span class="spot-tag">Selected Geolocation Beacon</span>
                 <h4 id="globe-spot-title" class="spot-title">United Kingdom &amp; Western Europe</h4>
-                <div id="globe-spot-stat" class="spot-stat">14.3% Pay Gap &amp; 58% Night Anxiety</div>
+                <div id="globe-spot-stat" class="spot-stat">14.3% Pay Gap &amp; 58% Mobility Gap</div>
                 <p id="globe-spot-quote" class="spot-quote">
-                  "I listened as a group of women and girls in Liverpool shared their personal safety worries when walking, particularly alone after dark." — Lillian Greenwood, UK Roads Minister
+                  "I listened as a group of women and girls in Liverpool shared their personal safety worries when walking after dark. Violence and fear continue to limit women's freedom every day." — Lillian Greenwood, UK Government
                 </p>
                 <p id="globe-spot-detail" class="spot-detail">
                   1 in 3 women in the UK have experienced street harassment in public transit or sidewalks in the last 12 months.
@@ -344,16 +264,17 @@
         <span class="section-badge">Act 3: Empirical Analytics</span>
         <h2 class="section-title">The Data Pulse: Statistics That Demand Action</h2>
         <p class="section-subtitle">
-          Presented with empirical clarity in survivor teal and violet palettes. Sourced directly from WHO, United Nations Women, and World Bank indicators.
+          Presented with empirical clarity in survivor teal and purple tones. Sourced directly from WHO, United Nations Women, and World Bank indicators.
         </p>
 
-        <!-- Charts Grid -->
-        <div class="charts-grid">
+        <!-- Unboxed Editorial Charts Grid -->
+        <div class="charts-editorial-grid">
           <!-- Chart 1: Regional Violence Prevalence -->
-          <div class="chart-card">
-            <div class="chart-card-header">
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <span class="spot-tag">Prevalence Metric</span>
               <h3 class="chart-card-title">1 in 3: Global Violence Against Women</h3>
-              <p class="chart-card-subtitle">Lifetime prevalence of intimate partner &amp; sexual violence by global region (WHO / UN Women)</p>
+              <p class="chart-card-subtitle">Lifetime prevalence of intimate partner violence (Purple) vs. non-partner sexual violence (Teal) across WHO regions</p>
             </div>
             <div class="chart-canvas-wrap">
               <canvas id="chart-violence-canvas"></canvas>
@@ -361,10 +282,11 @@
           </div>
 
           <!-- Chart 2: The Gender Pay & Leadership Gap -->
-          <div class="chart-card">
-            <div class="chart-card-header">
-              <h3 class="chart-card-title">Economic Parity &amp; Leadership Disparity</h3>
-              <p class="chart-card-subtitle">Comparing the Gender Wage Gap (%) with Parliamentary Representation across nations</p>
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <span class="spot-tag">Economic &amp; Power Parity</span>
+              <h3 class="chart-card-title">Wage Disparity &amp; Leadership Representation</h3>
+              <p class="chart-card-subtitle">Benchmarking national Gender Wage Gaps (%) against female parliamentary representation across representative economies</p>
             </div>
             <div class="chart-canvas-wrap">
               <canvas id="chart-paygap-canvas"></canvas>
@@ -372,10 +294,11 @@
           </div>
 
           <!-- Chart 3: Street Safety Perception Gap -->
-          <div class="chart-card">
-            <div class="chart-card-header">
-              <h3 class="chart-card-title">The Night Safety Perception Divide</h3>
-              <p class="chart-card-subtitle">Empirical comparison of women vs. men feeling safe walking in public after dark in their communities (Gallup &amp; ONS)</p>
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <span class="spot-tag">Public Mobility Divide</span>
+              <h3 class="chart-card-title">Night Safety Perception Divide</h3>
+              <p class="chart-card-subtitle">Empirical comparison of women (Teal) vs. men (Purple) feeling safe walking in public after dark (Gallup &amp; ONS)</p>
             </div>
             <div class="chart-canvas-wrap">
               <canvas id="chart-safety-canvas"></canvas>
@@ -383,10 +306,11 @@
           </div>
 
           <!-- Chart 4: Safety & Justice Index -->
-          <div class="chart-card">
-            <div class="chart-card-header">
-              <h3 class="chart-card-title">Safety &amp; Justice Index: Laws vs. Reality</h3>
-              <p class="chart-card-subtitle">World Bank Women, Business &amp; Law Score (0-100) vs. Female Night Safety Perceptions (%)</p>
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <span class="spot-tag">Legal Frameworks vs. Reality</span>
+              <h3 class="chart-card-title">Statutory Protections vs. Lived Reality</h3>
+              <p class="chart-card-subtitle">World Bank Women, Business &amp; Law Index (0-100) benchmarked against female evening safety perceptions (%)</p>
             </div>
             <div class="chart-canvas-wrap">
               <canvas id="chart-justice-canvas"></canvas>
@@ -394,12 +318,12 @@
           </div>
         </div>
 
-        <!-- Interactive Country Explorer Scorecard -->
-        <div class="country-explorer-box">
+        <!-- Open Editorial Country Explorer Scorecard (Unboxed) -->
+        <div class="country-explorer-section">
           <div class="explorer-header">
             <div>
-              <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.25rem;">Interactive Country Explorer</h3>
-              <p class="stat-subtext">Select a country to review its SDG 5 scorecard (synced with World Bank indicators).</p>
+              <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.25rem;">Country Telemetry Explorer</h3>
+              <p class="stat-subtext">Select a country to review verified national equality benchmarks synced with World Bank indicators.</p>
             </div>
             <div>
               <select id="country-select" class="country-select-dropdown" aria-label="Select Country to examine gender indicators">
@@ -408,41 +332,41 @@
             </div>
           </div>
 
-          <div class="scorecard-metrics-grid">
-            <div class="sc-metric-item">
+          <div class="scorecard-open-grid">
+            <div class="sc-open-metric">
               <div class="sc-metric-label">Country Analyzed</div>
               <div id="sc-country-name" class="sc-metric-value" style="font-size: 1.45rem;">United Kingdom</div>
             </div>
-            <div class="sc-metric-item">
+            <div class="sc-open-metric">
               <div class="sc-metric-label">Gender Pay Gap</div>
               <div id="sc-paygap" class="sc-metric-value" style="color: var(--teal-vibrant);">14.3%</div>
             </div>
-            <div class="sc-metric-item">
+            <div class="sc-open-metric">
               <div class="sc-metric-label">Female Labor Force Participation</div>
               <div id="sc-labor" class="sc-metric-value" style="color: var(--teal-light);">59.1%</div>
             </div>
-            <div class="sc-metric-item">
+            <div class="sc-open-metric">
               <div class="sc-metric-label">Seats in Parliament</div>
-              <div id="sc-parliament" class="sc-metric-value" style="color: var(--violet-vibrant);">34.6%</div>
+              <div id="sc-parliament" class="sc-metric-value" style="color: var(--purple-light);">34.6%</div>
             </div>
-            <div class="sc-metric-item">
+            <div class="sc-open-metric">
               <div class="sc-metric-label">Night Safety (Women)</div>
               <div id="sc-night-safety" class="sc-metric-value" style="color: var(--teal-vibrant);">42%</div>
             </div>
-            <div class="sc-metric-item">
+            <div class="sc-open-metric">
               <div class="sc-metric-label">Legal Protection Score</div>
               <div id="sc-law-score" class="sc-metric-value" style="color: var(--teal-light);">97.5/100</div>
             </div>
           </div>
         </div>
 
-        <!-- Interactive 20-Year Time Slider (Blueprint Act 2) -->
-        <div class="timeline-slider-box">
+        <!-- Longitudinal Progress Timeline (Unboxed) -->
+        <div class="timeline-open-section">
           <div class="timeline-header">
             <div>
-              <span class="spot-tag" style="color: var(--teal-vibrant);">SDG 5 Longitudinal Pulse</span>
-              <h3 style="font-size: 1.35rem; font-weight: 700; margin-top: 0.25rem;">20-Year Progress Timeline (2004 &ndash; 2024)</h3>
-              <p class="stat-subtext">Drag the time slider to witness how gender parity indicators have progressed, stalled, or accelerated.</p>
+              <span class="spot-tag" style="color: var(--teal-vibrant);">Longitudinal Parity Telemetry</span>
+              <h3 style="font-size: 1.35rem; font-weight: 700; margin-top: 0.25rem;">20-Year Retrospective (2004 &ndash; 2024)</h3>
+              <p class="stat-subtext">Observe how fundamental indicators of gender parity have progressed, stagnated, or accelerated over two decades.</p>
             </div>
             <div class="slider-year-badge">
               Year: <span id="timeline-year-display">2024</span>
@@ -451,13 +375,29 @@
 
           <div class="timeline-slider-controls">
             <div class="slider-label-row">
-              <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">Select Milestone Year:</span>
-              <span style="font-size: 0.82rem; color: var(--teal-light); font-weight: 600;">20-Year Retrospective</span>
+              <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">Milestone Timeline:</span>
+              <span style="font-size: 0.82rem; color: var(--teal-light); font-weight: 600;">20-Year Empirical Progression</span>
             </div>
-            <input type="range" id="sdg-time-slider" class="sdg-slider-input" min="0" max="4" step="1" value="4" aria-label="SDG 5 Timeline Year Slider">
+            <input type="range" id="sdg-time-slider" class="sdg-slider-input" min="0" max="4" step="1" value="4" aria-label="Gender Parity Timeline Year Slider">
             <div class="slider-ticks-row">
               <span>2004</span>
               <span>2009</span>
+              <span>2014</span>
+              <span>2019</span>
+              <span>2024</span>
+            </div>
+          </div>
+
+          <div id="timeline-note-display" class="timeline-milestone-card">
+            2024 Current Telemetry: Legal protections have climbed to 77.9/100, but evening public safety and equal pay require intensified male allyship.
+          </div>
+
+          <div class="chart-canvas-wrap" style="height: 340px;">
+            <canvas id="chart-timeline-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
               <span>2014</span>
               <span>2019</span>
               <span>2024</span>
@@ -772,7 +712,7 @@
               <span class="charity-badge">United Nations Entity</span>
               <h4 class="charity-name">UN Women</h4>
               <p class="charity-desc">
-                The global champion for gender equality, driving intergovernmental policies, international economic empowerment programs, and SDG 5 monitoring across 190+ nations.
+                The global champion for gender equality, driving intergovernmental policies, international economic empowerment programs, and gender parity monitoring across 190+ nations.
               </p>
             </div>
             <div class="charity-links">
@@ -897,21 +837,21 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-copy">
-          <div class="brand-title" style="margin-bottom: 0.5rem;">Beyond the <span>Shadows</span></div>
+          <div class="brand-title" style="margin-bottom: 0.5rem;">Unity for <span>Women</span></div>
           <p>
-            An educational, data-driven initiative in support of <strong>United Nations Sustainable Development Goal 5 (Gender Equality)</strong>. 
-            Crafted for all who believe that safety, dignity, and equality are universal human rights.
+            An educational, data-driven initiative dedicated to global gender equality, bodily autonomy, and everyday public safety. 
+            Crafted for all who believe that safety, dignity, and equality are universal, non-negotiable human rights.
           </p>
         </div>
         <div class="footer-links">
           <a href="#hero">Back to Top ↑</a>
-          <a href="https://sdgs.un.org/goals/goal5" target="_blank" rel="noopener noreferrer">UN SDG 5 Official Portal</a>
-          <button class="js-quick-exit" style="background:none; border:none; color: var(--coral-alert); font-weight:700; cursor:pointer; text-align:left; padding:0;">Emergency Quick Exit (Hide Page)</button>
+          <a href="#macro-data">Data Insights</a>
+          <a href="#take-action">Support &amp; Charities</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 UN SDG 5 Interactive Platform &bull; Teal Ribbon for Sexual Assault Survivor Solidarity &bull; Data sources: UN Statistics Division, The World Bank, WHO, and UK Parliament.</p>
+        <p>&copy; 2026 Unity for Women &bull; Teal Ribbon for Sexual Assault Survivor Solidarity &bull; Purple Ribbon for Domestic Healing &bull; Data sources: The World Bank, WHO, and UN Statistics Division.</p>
       </div>
     </div>
   </footer>

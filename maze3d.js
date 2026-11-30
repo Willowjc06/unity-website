@@ -21,8 +21,8 @@
   const JOURNEY_STEPS = [
     {
       step: 1,
-      title: "9:15 PM — Departure & The Unfair Mental Tax",
-      locationName: "Campus / Office Exit",
+      title: "Departure & The Unfair Mental Tax",
+      locationName: "Public Space",
       cameraPos: { x: -45, y: 35, z: 60 },
       targetPos: { x: -40, y: 3, z: 20 },
       stat: "Hypervigilance is an Unjust Burden",
@@ -31,8 +31,8 @@
     },
     {
       step: 2,
-      title: "9:24 PM — The Street Corner: Confronting Harassment",
-      locationName: "Street Corner Junction",
+      title: "The Street Corner: Confronting Harassment",
+      locationName: "Urban Street",
       cameraPos: { x: -20, y: 30, z: 45 },
       targetPos: { x: -15, y: 3, z: 0 },
       stat: "Catcalling is Intimidation, Not Banter",
@@ -41,8 +41,8 @@
     },
     {
       step: 3,
-      title: "9:32 PM — The Autonomy Principle: Any Street, Any Hour",
-      locationName: "The Fork: Examining the Double Standard",
+      title: "The Autonomy Principle: Any Street, Any Hour",
+      locationName: "Public Thoroughfare",
       cameraPos: { x: -5, y: 34, z: 40 },
       targetPos: { x: -5, y: 3, z: -10 },
       stat: "Full Freedom of Movement is a Human Right",
@@ -51,8 +51,8 @@
     },
     {
       step: 4,
-      title: "9:45 PM — Footsteps Behind: What Men Must Do",
-      locationName: "The Long Straight",
+      title: "Footsteps Behind: What Men Must Do",
+      locationName: "Evening Street",
       cameraPos: { x: 30, y: 28, z: 25 },
       targetPos: { x: 35, y: 3, z: -35 },
       stat: "Active Consideration & Giving Space",
@@ -61,8 +61,8 @@
     },
     {
       step: 5,
-      title: "9:52 PM — Reclaiming Safety & Universal Justice",
-      locationName: "The Front Porch",
+      title: "Reclaiming Safety & Universal Justice",
+      locationName: "Arrival",
       cameraPos: { x: 55, y: 30, z: 15 },
       targetPos: { x: 60, y: 3, z: -50 },
       stat: "Equality Means Universal Autonomy",

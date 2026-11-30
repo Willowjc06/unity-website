@@ -23,10 +23,6 @@
     setupAllyshipPledge();
     setupStatCounters();
     setupCharityFilters();
-    setupCursorFollower();
-    setupAmbientSoundToggle();
-    setupReducedMotion();
-    setupTriggerWarning();
 
     // 1. Initialize 3D Hydrangea Purple Flower Showcase (The Main Background Experience)
     if (window.Flower3D && typeof window.Flower3D.init === 'function') {
@@ -308,15 +304,6 @@
           feedbackText.textContent = "🌟 Universal Ally: Thank you. True equality requires collective accountability and unwavering solidarity.";
           feedbackText.style.borderColor = "var(--accent-teal)";
 
-          // Trigger Confetti Celebration
-          if (typeof confetti === 'function') {
-            confetti({
-              particleCount: 75,
-              spread: 60,
-              origin: { y: 0.8 },
-              colors: ['#14b8a6', '#2dd4bf', '#a855f7', '#f0fdfa']
-            });
-          }
           if (window.SoundFX) {
             window.SoundFX.playTealChime(660);
           }
