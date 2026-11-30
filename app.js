@@ -129,8 +129,8 @@
     function updateMotionState(reduced) {
       document.body.classList.toggle('reduced-motion', reduced);
       btnMotion.innerHTML = reduced
-        ? '<span class="icon">🛑</span> Motion: OFF'
-        : '<span class="icon">⚡</span> Motion: Auto';
+        ? 'Motion: OFF'
+        : 'Motion: Auto';
       btnMotion.classList.toggle('active', reduced);
 
       if (window.Flower3D && typeof window.Flower3D.setReducedMotion === 'function') {
@@ -171,8 +171,8 @@
       if (window.SoundFX) {
         const isPlaying = window.SoundFX.toggleAmbientSoundscape();
         btnAudio.innerHTML = isPlaying
-          ? '<span class="icon">🌿</span> Soundscape: ON'
-          : '<span class="icon">🔇</span> Soundscape: OFF';
+          ? 'Soundscape: ON'
+          : 'Soundscape: OFF';
         btnAudio.classList.toggle('active', isPlaying);
       }
     });
@@ -230,16 +230,16 @@
 
       if (feedbackText) {
         if (percentage === 0) {
-          feedbackText.textContent = "🌱 The Journey Begins: Small conscious shifts in everyday habits create safer public spaces for everyone.";
+          feedbackText.textContent = "The Journey Begins: Small conscious shifts in everyday habits create safer public spaces for everyone.";
           feedbackText.style.borderColor = "var(--border-subtle)";
         } else if (percentage < 60) {
-          feedbackText.textContent = "✨ Stepping Up: Every conscious effort to call out harassment makes communities safer.";
+          feedbackText.textContent = "Stepping Up: Every conscious effort to call out harassment makes communities safer.";
           feedbackText.style.borderColor = "var(--accent-teal)";
         } else if (percentage < 100) {
-          feedbackText.textContent = "🛡️ Active Defender: You are establishing safe norms in your workplaces and streets.";
+          feedbackText.textContent = "Active Defender: You are establishing safe norms in your workplaces and streets.";
           feedbackText.style.borderColor = "var(--accent-teal)";
         } else {
-          feedbackText.textContent = "🌟 Universal Ally: Thank you. True equality requires collective accountability and unwavering solidarity.";
+          feedbackText.textContent = "Universal Ally: Thank you. True equality requires collective accountability and unwavering solidarity.";
           feedbackText.style.borderColor = "var(--accent-teal)";
 
           if (window.SoundFX) {

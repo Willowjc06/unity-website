@@ -59,9 +59,11 @@ const Flower3D = (function () {
       controls.maxDistance = 28;
       controls.enablePan = false;
       controls.autoRotate = false;
+      controls.target.set(0.8, 0, 0);
     }
 
     flowerGroup = new THREE.Group();
+    flowerGroup.position.set(0.8, 0, 0);
     scene.add(flowerGroup);
 
     // 4. Studio Lighting
@@ -219,7 +221,7 @@ const Flower3D = (function () {
     if (btnSpin) {
       btnSpin.addEventListener('click', () => {
         isAutoSpinning = !isAutoSpinning;
-        btnSpin.innerHTML = isAutoSpinning ? '<span class="icon">🔄</span> Auto-Orbit: ON' : '<span class="icon">⏸️</span> Auto-Orbit: PAUSED';
+        btnSpin.innerHTML = isAutoSpinning ? 'Auto-Orbit: ON' : 'Auto-Orbit: PAUSED';
         btnSpin.classList.toggle('active', isAutoSpinning);
       });
     }
@@ -283,11 +285,11 @@ const Flower3D = (function () {
   function resetView() {
     if (camera && controls) {
       if (typeof gsap !== 'undefined') {
-        gsap.to(camera.position, { x: 0, y: 1.2, z: 18, duration: 1.0, ease: 'power2.out' });
-        gsap.to(controls.target, { x: 0, y: 0, z: 0, duration: 1.0, ease: 'power2.out' });
+        gsap.to(camera.position, { x: 0.8, y: 1.2, z: 18, duration: 1.0, ease: 'power2.out' });
+        gsap.to(controls.target, { x: 0.8, y: 0, z: 0, duration: 1.0, ease: 'power2.out' });
       } else {
-        camera.position.set(0, 1.2, 18);
-        controls.target.set(0, 0, 0);
+        camera.position.set(0.8, 1.2, 18);
+        controls.target.set(0.8, 0, 0);
       }
       controls.update();
     }
@@ -321,6 +323,7 @@ const Flower3D = (function () {
     // Organic floating oscillation
     if (flowerGroup) {
       flowerGroup.position.y = Math.sin(time * 0.8) * 0.35;
+      flowerGroup.position.x = 0.8;
 
       if (isAutoSpinning && !isUserScrubbing) {
         flowerGroup.rotation.y += 0.0035;

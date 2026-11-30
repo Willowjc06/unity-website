@@ -221,7 +221,7 @@ const Phone3D = (function () {
     // Signal & Battery Icons
     ctx.textAlign = 'right';
     ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('5G  100% 🔋', w - 36, 50);
+    ctx.fillText('5G  100%', w - 36, 50);
 
     // 2. Teal Survivor Ribbon Icon & Emergency Banner
     ctx.beginPath();
@@ -233,12 +233,13 @@ const Phone3D = (function () {
     ctx.stroke();
 
     ctx.textAlign = 'center';
-    ctx.font = '36px sans-serif';
-    ctx.fillText('🎗️', w / 2, 142);
-
-    ctx.font = 'bold 22px "Outfit", sans-serif';
+    ctx.font = '700 22px "Unbounded", sans-serif';
     ctx.fillStyle = '#2dd4bf';
-    ctx.fillText('EMERGENCY LIFELINE SOS', w / 2, 205);
+    ctx.fillText('SOS', w / 2, 138);
+
+    ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = '#2dd4bf';
+    ctx.fillText('EMERGENCY LIFELINE', w / 2, 205);
 
     // 3. Status Badge
     let statusText = 'LIFELINE READY';
@@ -319,8 +320,9 @@ const Phone3D = (function () {
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    ctx.font = '40px sans-serif';
-    ctx.fillText(phoneState === 'connected' ? '✕' : '📞', w / 2, callBtnY + 14);
+    ctx.font = '700 20px "Unbounded", sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(phoneState === 'connected' ? 'END' : 'CALL', w / 2, callBtnY + 7);
 
     // Bottom info note
     ctx.font = '500 16px "Plus Jakarta Sans", sans-serif';
@@ -517,7 +519,7 @@ const Phone3D = (function () {
     if (descEl) descEl.textContent = item.desc;
     if (callBtn) {
       callBtn.href = `tel:${item.tel}`;
-      callBtn.innerHTML = `<span class="icon">📞</span> Call ${item.number}`;
+      callBtn.innerHTML = `Call ${item.number}`;
     }
   }
 
@@ -542,7 +544,7 @@ const Phone3D = (function () {
         if (navigator.clipboard && activeHelpline.number) {
           navigator.clipboard.writeText(activeHelpline.number).then(() => {
             const originalText = copyBtn.innerHTML;
-            copyBtn.innerHTML = '<span class="icon">✓</span> Number Copied!';
+            copyBtn.innerHTML = 'Number Copied';
             setTimeout(() => { copyBtn.innerHTML = originalText; }, 2000);
           });
         }

@@ -250,13 +250,13 @@ const AllyshipAssessment = (function () {
     scoreBadge.textContent = `${totalScore} / 12 Points`;
 
     if (totalScore >= 11) {
-      resultTitle.textContent = "🌟 Exemplary Active Ally";
+      resultTitle.textContent = "Exemplary Active Ally";
       resultDesc.textContent = "You instinctively prioritize active de-escalation, bystander intervention, and systemic equity. Your voice and actions create real safety for women and girls in public and private spaces.";
     } else if (totalScore >= 8) {
-      resultTitle.textContent = "🛡️ Conscious Supporter";
+      resultTitle.textContent = "Conscious Supporter";
       resultDesc.textContent = "You have great empathy and awareness of everyday dangers. By adopting the 5 Ds of bystander intervention and practicing vocal amplification, you can transition from supportive bystander to active protector.";
     } else {
-      resultTitle.textContent = "🌱 Developing Advocate";
+      resultTitle.textContent = "Developing Advocate";
       resultDesc.textContent = "Recognizing subtle power dynamics and risk calculations is the first step. Small habit shifts—such as giving space after dark and refusing to laugh at sexist banter—make an immediate positive impact.";
     }
 

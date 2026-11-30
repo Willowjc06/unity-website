@@ -381,8 +381,8 @@ const Earth3D = (function () {
         isAutoRotating = !isAutoRotating;
         if (controls) controls.autoRotate = isAutoRotating;
         btnRotate.innerHTML = isAutoRotating
-          ? '<span class="icon">🔄</span> Auto-Spin: ON'
-          : '<span class="icon">⏸️</span> Auto-Spin: PAUSED';
+          ? 'Auto-Spin: ON'
+          : 'Auto-Spin: PAUSED';
         btnRotate.classList.toggle('active', isAutoRotating);
       });
     }
