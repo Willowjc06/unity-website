@@ -1,6 +1,6 @@
 /**
  * app.js
- * Master Application Controller for UN SDG 5: Beyond the Shadows
+ * Master Application Controller for Equal Ground
  * Inspired by why.zero.university editorial aesthetic.
  * Integrates:
  * - Flower3D: Hydrangea Purple centerpiece & ambient hero background
