@@ -26,7 +26,7 @@
     setupCharityFilters();
     setupExhibitionDeck();
     setupSculptureControls();
-    setupDialpadSimulator();
+    setupEmergencyHelplines();
 
     // 1. Initialize 3D Hydrangea Purple Flower Showcase (The Main Background Experience)
     if (window.Flower3D && typeof window.Flower3D.init === 'function') {
@@ -38,12 +38,7 @@
       window.Earth3D.init();
     }
 
-    // 3. Initialize 3D Mobile Phone (Emergency Helplines)
-    if (window.Phone3D && typeof window.Phone3D.init === 'function') {
-      window.Phone3D.init();
-    }
-
-    // 4. Initialize Chart.js Data Visualizations
+    // 3. Initialize Chart.js Data Visualizations
     if (window.ChartsApp && typeof window.ChartsApp.init === 'function') {
       window.ChartsApp.init();
     }
@@ -531,44 +526,121 @@
   }
 
   /**
-   * Tactile DTMF Keypad Simulator for 3D Crisis Phone
+   * Emergency Helplines Interactive Directory (No 3D Phone)
    */
-  function setupDialpadSimulator() {
-    const keys = document.querySelectorAll('.dial-key');
-    const display = document.getElementById('dialpad-display-num');
-    let dialedSequence = '';
-    let resetTimer = null;
+  function setupEmergencyHelplines() {
+    const helplines = [
+      {
+        id: 'uk-refuge',
+        title: 'UK National Domestic Abuse Helpline',
+        org: 'Refuge (Freephone 24/7)',
+        number: '0808 2000 247',
+        region: 'United Kingdom',
+        href: 'tel:08082000247',
+        actionLabel: 'Call 0808 2000 247',
+        desc: 'Free, confidential, trauma-informed support for women and children 24 hours a day, 365 days a year.'
+      },
+      {
+        id: 'us-rainn',
+        title: 'US National Sexual Assault Hotline',
+        org: 'RAINN (Free 24/7)',
+        number: '1-800-656-4673',
+        region: 'United States',
+        href: 'tel:18006564673',
+        actionLabel: 'Call 1-800-656-4673',
+        desc: 'Connect with a trained survivor support specialist instantly, confidentially, and free of charge.'
+      },
+      {
+        id: 'us-dv',
+        title: 'US National Domestic Violence Hotline',
+        org: 'The Hotline (24/7)',
+        number: '1-800-799-7233',
+        region: 'United States',
+        href: 'tel:18007997233',
+        actionLabel: 'Call 1-800-799-7233',
+        desc: 'Confidential crisis intervention, safety planning, and local shelter referrals.'
+      },
+      {
+        id: 'global-999',
+        title: 'Direct Emergency Services',
+        org: 'Immediate Police / Medical Response',
+        number: '999 / 911 / 112',
+        region: 'Global Emergency',
+        href: 'tel:999',
+        actionLabel: 'Call Emergency Services',
+        desc: 'If you or someone else is in immediate physical danger, contact emergency services directly.'
+      },
+      {
+        id: 'silent-55',
+        title: 'Silent Solution Protocol',
+        org: 'UK Police Silent Emergency',
+        number: 'Dial 999, then press 55',
+        region: 'UK Emergency Protocol',
+        href: 'tel:999',
+        actionLabel: 'Call 999 (Press 55)',
+        desc: 'If speaking puts you in danger, cough or tap the handset when answered, then press 55 when prompted.'
+      },
+      {
+        id: 'text-shout',
+        title: 'Crisis Text Line',
+        org: 'SHOUT / Crisis Text Line',
+        number: 'Text SHOUT to 85258',
+        region: 'UK & US (Silent Text)',
+        href: 'sms:85258',
+        actionLabel: 'Text SHOUT to 85258',
+        desc: 'Discreet 24/7 text support if you cannot speak safely aloud.'
+      }
+    ];
 
-    keys.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const digit = btn.getAttribute('data-digit') || '1';
-        if (window.SoundFX && typeof window.SoundFX.playPhoneDialTone === 'function') {
-          window.SoundFX.playPhoneDialTone(digit);
+    let activeHelpline = helplines[0];
+
+    const buttons = document.querySelectorAll('.helpline-selector-pill');
+    const titleEl = document.getElementById('phone-active-title');
+    const numEl = document.getElementById('phone-active-num');
+    const orgEl = document.getElementById('phone-active-org');
+    const descEl = document.getElementById('phone-active-desc');
+    const callBtn = document.getElementById('btn-phone-call-action');
+    const copyBtn = document.getElementById('btn-phone-copy-action');
+
+    function selectHelpline(id) {
+      const item = helplines.find(h => h.id === id) || helplines[0];
+      activeHelpline = item;
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (numEl) numEl.textContent = item.number;
+      if (orgEl) orgEl.textContent = `${item.org} • ${item.region}`;
+      if (descEl) descEl.textContent = item.desc;
+      if (callBtn) {
+        callBtn.href = item.href;
+        callBtn.textContent = item.actionLabel;
+      }
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        buttons.forEach(b => b.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        const id = e.currentTarget.getAttribute('data-helpline-id');
+        selectHelpline(id);
+        if (window.SoundFX) {
+          window.SoundFX.playTealChime(460);
         }
-
-        btn.classList.add('key-active');
-        setTimeout(() => btn.classList.remove('key-active'), 180);
-
-        dialedSequence += digit;
-        if (dialedSequence.length > 15) dialedSequence = dialedSequence.slice(-15);
-
-        if (display) {
-          display.innerHTML = `<span style="color: var(--teal-primary); font-weight: 700;">Dialing:</span> ${dialedSequence}`;
-        }
-
-        if (dialedSequence.endsWith('999') || dialedSequence.endsWith('911') || dialedSequence.endsWith('112')) {
-          if (window.SoundFX && typeof window.SoundFX.playPhoneRing === 'function') {
-            setTimeout(() => window.SoundFX.playPhoneRing(), 250);
-          }
-        }
-
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(() => {
-          dialedSequence = '';
-          if (display) display.textContent = 'Simulate DTMF Dialing';
-        }, 5000);
       });
     });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && activeHelpline.number) {
+          navigator.clipboard.writeText(activeHelpline.number).then(() => {
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Number Copied';
+            setTimeout(() => { copyBtn.textContent = originalText; }, 2000);
+          });
+        }
+      });
+    }
+
+    selectHelpline(activeHelpline.id);
   }
 
   /**

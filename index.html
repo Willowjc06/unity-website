@@ -78,7 +78,7 @@
               Explore Live 3D Earth
             </a>
             <a href="#emergency-helplines" class="btn-secondary">
-              Crisis Phone Lifelines
+              Emergency Helplines
             </a>
           </div>
 
@@ -613,92 +613,62 @@
     </section>
 
     <!-- ==========================================================================
-         Act 4: Emergency Helplines & The 3D Mobile Phone Showcase
+         Act 4: Emergency Helplines & Crisis Support Directory
          ========================================================================== -->
     <section id="emergency-helplines" class="section-wrapper">
       <div class="container">
         <span class="section-badge">Act 4: Immediate Support</span>
         <h2 class="section-title">Emergency Helplines: Lifelines Within Reach</h2>
         <p class="section-subtitle">
-          Free, anonymous, and confidential support is available 24/7. Select a helpline below or use the dial pad to access verified crisis numbers.
+          Free, anonymous, and confidential support is available 24/7. Select any verified helpline below to review contact protocols, call directly, or copy the number.
         </p>
 
-        <!-- Compact 3D Phone Showcase Box -->
+        <!-- Clean Editorial Emergency Helplines Directory -->
         <div class="helpline-showcase-box">
           <div class="helpline-layout">
-            <div id="phone-canvas-container">
-              <div id="phone-loader-status" class="canvas-loader-overlay">
-                <div class="canvas-loader-spinner"></div>
-                <div class="canvas-loader-text">Loading 3D Phone (<span id="phone-loader-pct">0%</span>)...</div>
+            <div class="helpline-list-panel">
+              <div class="phone-panel-top">
+                <span class="spot-tag" style="color: var(--teal-vibrant); margin-bottom: 0;">24/7 Verified Crisis Lifelines</span>
               </div>
-              <!-- Three.js Phone GLB Model Injected Here -->
+
+              <!-- Helpline Selector Grid -->
+              <div class="helpline-selector-grid">
+                <button type="button" class="helpline-selector-pill active" data-helpline-id="uk-refuge">
+                  <strong>Refuge (UK)</strong>
+                  0808 2000 247
+                </button>
+                <button type="button" class="helpline-selector-pill" data-helpline-id="us-rainn">
+                  <strong>RAINN (US)</strong>
+                  1-800-656-4673
+                </button>
+                <button type="button" class="helpline-selector-pill" data-helpline-id="us-dv">
+                  <strong>The Hotline (US)</strong>
+                  1-800-799-7233
+                </button>
+                <button type="button" class="helpline-selector-pill" data-helpline-id="global-999">
+                  <strong>Direct Police</strong>
+                  999 / 911 / 112
+                </button>
+                <button type="button" class="helpline-selector-pill" data-helpline-id="silent-55">
+                  <strong>Silent Solution</strong>
+                  Dial 999 &gt; 55
+                </button>
+                <button type="button" class="helpline-selector-pill" data-helpline-id="text-shout">
+                  <strong>Crisis Text</strong>
+                  Text 85258
+                </button>
+              </div>
             </div>
 
             <div class="phone-info-panel">
-              <div>
-                <div class="phone-panel-top">
-                  <span class="spot-tag" style="color: var(--teal-vibrant); margin-bottom: 0;">24/7 Crisis Lifelines</span>
-                </div>
-
-                <!-- Compact Helpline Selector Pills -->
-                <div class="helpline-selector-grid">
-                  <button class="helpline-selector-pill active" data-helpline-id="uk-refuge">
-                    <strong>Refuge (UK)</strong>
-                    0808 2000 247
-                  </button>
-                  <button class="helpline-selector-pill" data-helpline-id="us-rainn">
-                    <strong>RAINN (US)</strong>
-                    1-800-656-4673
-                  </button>
-                  <button class="helpline-selector-pill" data-helpline-id="us-dv">
-                    <strong>The Hotline (US)</strong>
-                    1-800-799-7233
-                  </button>
-                  <button class="helpline-selector-pill" data-helpline-id="global-999">
-                    <strong>Direct Police</strong>
-                    999 / 911 / 112
-                  </button>
-                  <button class="helpline-selector-pill" data-helpline-id="silent-55">
-                    <strong>Silent Solution</strong>
-                    Dial 999 &gt; 55
-                  </button>
-                  <button class="helpline-selector-pill" data-helpline-id="text-shout">
-                    <strong>Crisis Text</strong>
-                    Text 85258
-                  </button>
-                </div>
-
-                <!-- Active Helpline Card Display -->
-                <div class="phone-active-card">
-                  <div id="phone-active-org" class="stat-subtext" style="color: var(--teal-light); font-weight: 700; font-size: 0.78rem;">Refuge (Freephone 24/7) &bull; United Kingdom</div>
-                  <div id="phone-active-title" style="font-size: 1rem; font-weight: 700; color: var(--text-main);">UK National Domestic Abuse Helpline</div>
-                  <div id="phone-active-num" class="phone-active-num">0808 2000 247</div>
-                  <p id="phone-active-desc" class="stat-subtext" style="margin-bottom: 0; font-size: 0.8rem;">
-                    Free, confidential, trauma-informed support for women and children 24 hours a day, 365 days a year.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Compact Tactile Dial Pad Strip -->
-              <div class="dialpad-simulator" id="dialpad-simulator">
-                <div class="dialpad-header">
-                  <span class="spot-tag" style="color: var(--teal-primary); margin-bottom: 0;">Dial Pad</span>
-                  <span class="dialpad-feedback" id="dialpad-display-num">Simulate DTMF Dialing</span>
-                </div>
-                <div class="dialpad-grid">
-                  <button type="button" class="dial-key" data-digit="1"><strong>1</strong></button>
-                  <button type="button" class="dial-key" data-digit="2"><strong>2</strong></button>
-                  <button type="button" class="dial-key" data-digit="3"><strong>3</strong></button>
-                  <button type="button" class="dial-key" data-digit="4"><strong>4</strong></button>
-                  <button type="button" class="dial-key" data-digit="5"><strong>5</strong></button>
-                  <button type="button" class="dial-key" data-digit="6"><strong>6</strong></button>
-                  <button type="button" class="dial-key" data-digit="7"><strong>7</strong></button>
-                  <button type="button" class="dial-key" data-digit="8"><strong>8</strong></button>
-                  <button type="button" class="dial-key" data-digit="9"><strong>9</strong></button>
-                  <button type="button" class="dial-key" data-digit="*"><strong>*</strong></button>
-                  <button type="button" class="dial-key" data-digit="0"><strong>0</strong></button>
-                  <button type="button" class="dial-key" data-digit="#"><strong>#</strong></button>
-                </div>
+              <!-- Active Helpline Card Display -->
+              <div class="phone-active-card">
+                <div id="phone-active-org" class="stat-subtext" style="color: var(--teal-primary); font-weight: 700; font-size: 0.78rem; margin-bottom: 0.3rem;">Refuge (Freephone 24/7) &bull; United Kingdom</div>
+                <div id="phone-active-title" style="font-size: 1.08rem; font-weight: 700; color: var(--text-main);">UK National Domestic Abuse Helpline</div>
+                <div id="phone-active-num" class="phone-active-num">0808 2000 247</div>
+                <p id="phone-active-desc" class="stat-subtext" style="margin-bottom: 0; font-size: 0.84rem; line-height: 1.55;">
+                  Free, confidential, trauma-informed support for women and children 24 hours a day, 365 days a year.
+                </p>
               </div>
 
               <!-- Action Triggers -->
@@ -706,7 +676,7 @@
                 <a id="btn-phone-call-action" href="tel:08082000247" class="btn-phone-call">
                   Call 0808 2000 247
                 </a>
-                <button id="btn-phone-copy-action" class="btn-phone-copy">
+                <button type="button" id="btn-phone-copy-action" class="btn-phone-copy">
                   Copy Number
                 </button>
               </div>
@@ -967,7 +937,6 @@
   <!-- 3D Interactive Model Visualizers -->
   <script src="flower3d.js"></script>
   <script src="earth3d.js"></script>
-  <script src="phone3d.js"></script>
 
   <!-- Data Analytics, Interactive Assessment & Master Application Controller -->
   <script src="charts-app.js"></script>
