@@ -228,51 +228,107 @@ const Earth3D = (function () {
     const hotspots = window.DataService ? window.DataService.getGlobeHotspots() : [];
 
     hotspots.forEach((spot, idx) => {
-      const pos = latLonToVector3(spot.lat, spot.lon, EARTH_RADIUS + 0.8);
+      const pos = latLonToVector3(spot.lat, spot.lon, EARTH_RADIUS + 0.6);
 
       const beaconObj = new THREE.Group();
       beaconObj.position.copy(pos);
       beaconObj.lookAt(new THREE.Vector3(0, 0, 0));
 
-      // 1. Core Glowing Sphere
-      const sphereGeo = new THREE.SphereGeometry(1.6, 16, 16);
-      const sphereMat = new THREE.MeshBasicMaterial({
-        color: idx === 0 ? 0x2dd4bf : 0x14b8a6
-      });
-      const sphere = new THREE.Mesh(sphereGeo, sphereMat);
-      beaconObj.add(sphere);
+      const isInitialActive = idx === activeRegionIndex;
 
-      // 2. Pulsing Ripple Ring
-      const ringGeo = new THREE.RingGeometry(2.0, 3.4, 24);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: 0x5eead4,
+      // 1. Crisp High-Contrast Surface Ring
+      const baseRingGeo = new THREE.RingGeometry(2.6, 4.0, 32);
+      const baseRingMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.75
+        opacity: 0.92
       });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.name = 'pulseRing';
-      beaconObj.add(ring);
+      const baseRing = new THREE.Mesh(baseRingGeo, baseRingMat);
+      baseRing.position.z = -0.6;
+      beaconObj.add(baseRing);
 
-      // 3. Vertical Laser Beam Stalk
-      const stalkGeo = new THREE.CylinderGeometry(0.25, 0.25, 6, 8);
-      const stalkMat = new THREE.MeshBasicMaterial({
-        color: 0x2dd4bf,
+      // 2. Large Pulsing Ripple Ring (Survivor Teal / Hydrangea Purple)
+      const ringGeo = new THREE.RingGeometry(4.2, 6.2, 32);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: isInitialActive ? 0x2dd4bf : 0xa855f7,
+        side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.85
       });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.position.z = -0.8;
+      ring.name = 'pulseRing';
+      beaconObj.add(ring);
+
+      // 3. Elevated Pin Stalk Protruding Outward (-Z is outward after lookAt(0,0,0))
+      const stalkGeo = new THREE.CylinderGeometry(0.45, 0.22, 10, 12);
+      const stalkMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.92
+      });
       const stalk = new THREE.Mesh(stalkGeo, stalkMat);
-      stalk.position.z = -3;
+      stalk.position.z = -5.2;
       stalk.rotation.x = Math.PI / 2;
       beaconObj.add(stalk);
+
+      // 4. Bold, Unmistakable Pin Head Sphere
+      const sphereGeo = new THREE.SphereGeometry(2.8, 24, 24);
+      const sphereMat = new THREE.MeshBasicMaterial({
+        color: isInitialActive ? 0x14b8a6 : 0x9333ea
+      });
+      const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+      sphere.position.z = -10.5;
+      sphere.name = 'pinHead';
+      beaconObj.add(sphere);
+
+      // 5. Crisp White Collar Halo around Pin Head for instant contrast on any continent/ocean
+      const collarGeo = new THREE.TorusGeometry(3.4, 0.42, 12, 32);
+      const collarMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff
+      });
+      const collar = new THREE.Mesh(collarGeo, collarMat);
+      collar.position.z = -10.5;
+      collar.name = 'pinCollar';
+      beaconObj.add(collar);
+
+      // 6. Generous Invisible Hitbox so clicking/tapping a pin is effortless
+      const hitGeo = new THREE.SphereGeometry(6.8, 12, 12);
+      const hitMat = new THREE.MeshBasicMaterial({
+        transparent: true,
+        opacity: 0,
+        depthWrite: false
+      });
+      const hitbox = new THREE.Mesh(hitGeo, hitMat);
+      hitbox.position.z = -8;
+      beaconObj.add(hitbox);
 
       beaconObj.userData = {
         index: idx,
         spotData: spot,
-        baseScale: 1.0
+        baseScale: isInitialActive ? 1.2 : 1.0,
+        isHovered: false
       };
 
       beaconGroup.add(beaconObj);
+    });
+  }
+
+  function updateBeaconHighlights() {
+    if (!beaconGroup) return;
+    beaconGroup.children.forEach((beacon, idx) => {
+      const isActive = idx === activeRegionIndex;
+      const head = beacon.getObjectByName('pinHead');
+      const ring = beacon.getObjectByName('pulseRing');
+
+      if (head && head.material) {
+        head.material.color.setHex(isActive ? 0x14b8a6 : 0x9333ea);
+      }
+      if (ring && ring.material) {
+        ring.material.color.setHex(isActive ? 0x2dd4bf : 0xa855f7);
+      }
+      beacon.userData.baseScale = isActive ? 1.22 : 1.0;
     });
   }
 
@@ -305,6 +361,7 @@ const Earth3D = (function () {
 
     // Update UI Card
     updateGlobeInfoPanel(spot, index);
+    updateBeaconHighlights();
 
     // Update Pills
     document.querySelectorAll('.globe-region-pill').forEach((pill, i) => {
@@ -396,10 +453,38 @@ const Earth3D = (function () {
       });
     });
 
-    // Canvas click to select beacon via Raycasting
+    // Canvas click & hover to select beacon via Raycasting
     if (container) {
       container.addEventListener('click', onCanvasClick, false);
+      container.addEventListener('mousemove', onCanvasMouseMove, false);
     }
+  }
+
+  function onCanvasMouseMove(event) {
+    if (!container || !camera || !beaconGroup) return;
+
+    const rect = container.getBoundingClientRect();
+    mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(mouse, camera);
+    const intersects = raycaster.intersectObjects(beaconGroup.children, true);
+
+    let hoveredIdx = -1;
+    if (intersects.length > 0) {
+      let hitObj = intersects[0].object;
+      while (hitObj.parent && hitObj.parent !== beaconGroup) {
+        hitObj = hitObj.parent;
+      }
+      if (hitObj.userData && typeof hitObj.userData.index !== 'undefined') {
+        hoveredIdx = hitObj.userData.index;
+      }
+    }
+
+    container.style.cursor = hoveredIdx !== -1 ? 'pointer' : 'grab';
+    beaconGroup.children.forEach((b, idx) => {
+      b.userData.isHovered = idx === hoveredIdx;
+    });
   }
 
   function onCanvasClick(event) {
@@ -437,14 +522,19 @@ const Earth3D = (function () {
 
     const time = performance.now() * 0.001;
 
-    // Pulsing beacon rings
+    // Pulsing beacon rings & smooth hover/active scaling
     beaconGroup.children.forEach((beacon, i) => {
       const ring = beacon.getObjectByName('pulseRing');
       if (ring) {
-        const s = 1.0 + 0.35 * Math.sin(time * 3 + i);
+        const s = 1.0 + 0.45 * Math.sin(time * 3.2 + i);
         ring.scale.set(s, s, s);
-        ring.material.opacity = 0.4 + 0.35 * Math.cos(time * 3 + i);
+        ring.material.opacity = 0.45 + 0.45 * Math.cos(time * 3.2 + i);
       }
+
+      const targetScale = (beacon.userData.baseScale || 1.0) * (beacon.userData.isHovered ? 1.25 : 1.0);
+      beacon.scale.x += (targetScale - beacon.scale.x) * 0.14;
+      beacon.scale.y += (targetScale - beacon.scale.y) * 0.14;
+      beacon.scale.z += (targetScale - beacon.scale.z) * 0.14;
     });
 
     if (controls) {
