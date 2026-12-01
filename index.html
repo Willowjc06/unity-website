@@ -620,29 +620,27 @@
         <span class="section-badge">Act 4: Immediate Support</span>
         <h2 class="section-title">Emergency Helplines: Lifelines Within Reach</h2>
         <p class="section-subtitle">
-          Free, anonymous, and confidential support is available 24/7. Interact with the 3D mobile phone below to test dialing emergency helplines and access immediate crisis numbers.
+          Free, anonymous, and confidential support is available 24/7. Select a helpline below or use the dial pad to access verified crisis numbers.
         </p>
 
-        <!-- 3D Phone Showcase Box -->
+        <!-- Compact 3D Phone Showcase Box -->
         <div class="helpline-showcase-box">
           <div class="helpline-layout">
             <div id="phone-canvas-container">
               <div id="phone-loader-status" class="canvas-loader-overlay">
                 <div class="canvas-loader-spinner"></div>
-                <div class="canvas-loader-text">Loading 3D Phone Model (<span id="phone-loader-pct">0%</span>)...</div>
+                <div class="canvas-loader-text">Loading 3D Phone (<span id="phone-loader-pct">0%</span>)...</div>
               </div>
               <!-- Three.js Phone GLB Model Injected Here -->
             </div>
 
             <div class="phone-info-panel">
               <div>
-                <span class="spot-tag" style="color: var(--teal-vibrant);">24/7 Crisis Hotline Interface</span>
-                <h3 style="font-size: 1.45rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">Interactive Emergency Phone</h3>
-                <p class="stat-subtext" style="margin-bottom: 1rem;">
-                  Select any helpline below to illuminate the 3D phone screen, trigger secure dialing simulation, and review verified contact protocols.
-                </p>
+                <div class="phone-panel-top">
+                  <span class="spot-tag" style="color: var(--teal-vibrant); margin-bottom: 0;">24/7 Crisis Lifelines</span>
+                </div>
 
-                <!-- Helpline Selector Pills -->
+                <!-- Compact Helpline Selector Pills -->
                 <div class="helpline-selector-grid">
                   <button class="helpline-selector-pill active" data-helpline-id="uk-refuge">
                     <strong>Refuge (UK)</strong>
@@ -672,34 +670,34 @@
 
                 <!-- Active Helpline Card Display -->
                 <div class="phone-active-card">
-                  <div id="phone-active-org" class="stat-subtext" style="color: var(--teal-light); font-weight: 700;">Refuge (Freephone 24/7) &bull; United Kingdom</div>
-                  <div id="phone-active-title" style="font-size: 1.15rem; font-weight: 700; color: var(--text-main);">UK National Domestic Abuse Helpline</div>
+                  <div id="phone-active-org" class="stat-subtext" style="color: var(--teal-light); font-weight: 700; font-size: 0.78rem;">Refuge (Freephone 24/7) &bull; United Kingdom</div>
+                  <div id="phone-active-title" style="font-size: 1rem; font-weight: 700; color: var(--text-main);">UK National Domestic Abuse Helpline</div>
                   <div id="phone-active-num" class="phone-active-num">0808 2000 247</div>
-                  <p id="phone-active-desc" class="stat-subtext" style="margin-bottom: 0;">
+                  <p id="phone-active-desc" class="stat-subtext" style="margin-bottom: 0; font-size: 0.8rem;">
                     Free, confidential, trauma-informed support for women and children 24 hours a day, 365 days a year.
                   </p>
                 </div>
               </div>
 
-              <!-- Tactile Dial Pad Simulator -->
+              <!-- Compact Tactile Dial Pad Strip -->
               <div class="dialpad-simulator" id="dialpad-simulator">
                 <div class="dialpad-header">
-                  <span class="spot-tag" style="color: var(--teal-primary); margin-bottom: 0;">Interactive Dial Pad</span>
+                  <span class="spot-tag" style="color: var(--teal-primary); margin-bottom: 0;">Dial Pad</span>
                   <span class="dialpad-feedback" id="dialpad-display-num">Simulate DTMF Dialing</span>
                 </div>
                 <div class="dialpad-grid">
-                  <button type="button" class="dial-key" data-digit="1"><strong>1</strong><span>&nbsp;</span></button>
-                  <button type="button" class="dial-key" data-digit="2"><strong>2</strong><span>ABC</span></button>
-                  <button type="button" class="dial-key" data-digit="3"><strong>3</strong><span>DEF</span></button>
-                  <button type="button" class="dial-key" data-digit="4"><strong>4</strong><span>GHI</span></button>
-                  <button type="button" class="dial-key" data-digit="5"><strong>5</strong><span>JKL</span></button>
-                  <button type="button" class="dial-key" data-digit="6"><strong>6</strong><span>MNO</span></button>
-                  <button type="button" class="dial-key" data-digit="7"><strong>7</strong><span>PQRS</span></button>
-                  <button type="button" class="dial-key" data-digit="8"><strong>8</strong><span>TUV</span></button>
-                  <button type="button" class="dial-key" data-digit="9"><strong>9</strong><span>WXYZ</span></button>
-                  <button type="button" class="dial-key" data-digit="*"><strong>*</strong><span>&nbsp;</span></button>
-                  <button type="button" class="dial-key" data-digit="0"><strong>0</strong><span>+</span></button>
-                  <button type="button" class="dial-key" data-digit="#"><strong>#</strong><span>&nbsp;</span></button>
+                  <button type="button" class="dial-key" data-digit="1"><strong>1</strong></button>
+                  <button type="button" class="dial-key" data-digit="2"><strong>2</strong></button>
+                  <button type="button" class="dial-key" data-digit="3"><strong>3</strong></button>
+                  <button type="button" class="dial-key" data-digit="4"><strong>4</strong></button>
+                  <button type="button" class="dial-key" data-digit="5"><strong>5</strong></button>
+                  <button type="button" class="dial-key" data-digit="6"><strong>6</strong></button>
+                  <button type="button" class="dial-key" data-digit="7"><strong>7</strong></button>
+                  <button type="button" class="dial-key" data-digit="8"><strong>8</strong></button>
+                  <button type="button" class="dial-key" data-digit="9"><strong>9</strong></button>
+                  <button type="button" class="dial-key" data-digit="*"><strong>*</strong></button>
+                  <button type="button" class="dial-key" data-digit="0"><strong>0</strong></button>
+                  <button type="button" class="dial-key" data-digit="#"><strong>#</strong></button>
                 </div>
               </div>
 
