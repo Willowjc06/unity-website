@@ -25,7 +25,6 @@
     setupStatCounters();
     setupCharityFilters();
     setupExhibitionDeck();
-    setupSculptureControls();
     setupEmergencyHelplines();
 
     // 1. Initialize 3D Hydrangea Purple Flower Showcase (The Main Background Experience)
@@ -464,65 +463,6 @@
     });
 
     updateDeckUI(0);
-  }
-
-  /**
-   * Tactile 3D Sculpture Controls in Hero
-   */
-  function setupSculptureControls() {
-    const slider = document.getElementById('flower-orbit-slider');
-    const valDisplay = document.getElementById('flower-orbit-val');
-    const btnPulse = document.getElementById('btn-flower-pulse');
-    const btnRecenter = document.getElementById('btn-flower-recenter');
-
-    if (slider) {
-      slider.addEventListener('input', (e) => {
-        const deg = parseFloat(e.target.value);
-        if (valDisplay) valDisplay.textContent = `${deg}°`;
-        if (window.Flower3D && typeof window.Flower3D.setOrbitDegrees === 'function') {
-          window.Flower3D.setUserScrubbing(true);
-          window.Flower3D.setOrbitDegrees(deg);
-        }
-      });
-
-      const finishScrub = () => {
-        if (window.Flower3D && typeof window.Flower3D.setUserScrubbing === 'function') {
-          window.Flower3D.setUserScrubbing(false);
-        }
-        if (window.SoundFX) {
-          window.SoundFX.playTealChime(560);
-        }
-      };
-
-      slider.addEventListener('change', finishScrub);
-      slider.addEventListener('mouseup', finishScrub);
-      slider.addEventListener('touchend', finishScrub);
-    }
-
-    if (btnPulse) {
-      btnPulse.addEventListener('click', () => {
-        if (window.Flower3D && typeof window.Flower3D.triggerPetalRipple === 'function') {
-          window.Flower3D.triggerPetalRipple();
-        }
-        if (window.SoundFX) {
-          window.SoundFX.playTealChime(640);
-        }
-      });
-    }
-
-    if (btnRecenter) {
-      btnRecenter.addEventListener('click', () => {
-        if (slider) slider.value = 0;
-        if (valDisplay) valDisplay.textContent = '0°';
-        if (window.Flower3D && typeof window.Flower3D.resetView === 'function') {
-          window.Flower3D.setUserScrubbing(false);
-          window.Flower3D.resetView();
-        }
-        if (window.SoundFX) {
-          window.SoundFX.playTealChime(480);
-        }
-      });
-    }
   }
 
   /**
