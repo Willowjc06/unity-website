@@ -193,58 +193,20 @@
           Presented with empirical clarity in survivor teal and purple tones. Sourced directly from WHO, United Nations Women, and World Bank indicators.
         </p>
 
-        <!-- Unboxed Editorial Charts Grid -->
-        <div class="charts-editorial-grid">
-          <!-- Chart 1: Regional Violence Prevalence -->
-          <div class="chart-panel">
-            <div class="chart-panel-header">
-              <span class="spot-tag">Prevalence Metric</span>
-              <h3 class="chart-card-title">1 in 3: Global Violence Against Women</h3>
-              <p class="chart-card-subtitle">Lifetime prevalence of intimate partner violence (Purple) vs. non-partner sexual violence (Teal) across WHO regions</p>
-            </div>
-            <div class="chart-canvas-wrap">
-              <canvas id="chart-violence-canvas"></canvas>
-            </div>
+        <!-- Chart 1 Spotlight: Regional Violence Prevalence -->
+        <div class="chart-editorial-band">
+          <div class="chart-band-narrative">
+            <span class="spot-tag">01 &bull; Prevalence Metric</span>
+            <h3 class="chart-card-title">1 in 3: Global Violence Against Women</h3>
+            <p class="chart-card-subtitle">Lifetime prevalence of intimate partner violence (Purple) vs. non-partner sexual violence (Teal) across WHO regions.</p>
+            <p class="chart-band-note">No region or income bracket is exempt—interpersonal violence remains a pervasive global reality across every continent.</p>
           </div>
-
-          <!-- Chart 2: The Gender Pay & Leadership Gap -->
-          <div class="chart-panel">
-            <div class="chart-panel-header">
-              <span class="spot-tag">Economic &amp; Power Parity</span>
-              <h3 class="chart-card-title">Wage Disparity &amp; Leadership Representation</h3>
-              <p class="chart-card-subtitle">Benchmarking national Gender Wage Gaps (%) against female parliamentary representation across representative economies</p>
-            </div>
-            <div class="chart-canvas-wrap">
-              <canvas id="chart-paygap-canvas"></canvas>
-            </div>
-          </div>
-
-          <!-- Chart 3: Street Safety Perception Gap -->
-          <div class="chart-panel">
-            <div class="chart-panel-header">
-              <span class="spot-tag">Public Mobility Divide</span>
-              <h3 class="chart-card-title">Night Safety Perception Divide</h3>
-              <p class="chart-card-subtitle">Empirical comparison of women (Teal) vs. men (Purple) feeling safe walking in public after dark (Gallup &amp; ONS)</p>
-            </div>
-            <div class="chart-canvas-wrap">
-              <canvas id="chart-safety-canvas"></canvas>
-            </div>
-          </div>
-
-          <!-- Chart 4: Safety & Justice Index -->
-          <div class="chart-panel">
-            <div class="chart-panel-header">
-              <span class="spot-tag">Legal Frameworks vs. Reality</span>
-              <h3 class="chart-card-title">Statutory Protections vs. Lived Reality</h3>
-              <p class="chart-card-subtitle">World Bank Women, Business &amp; Law Index (0-100) benchmarked against female evening safety perceptions (%)</p>
-            </div>
-            <div class="chart-canvas-wrap">
-              <canvas id="chart-justice-canvas"></canvas>
-            </div>
+          <div class="chart-canvas-wrap chart-canvas-tall">
+            <canvas id="chart-violence-canvas"></canvas>
           </div>
         </div>
 
-        <!-- Open Editorial Country Explorer Scorecard (Unboxed) -->
+        <!-- Open Editorial Country Explorer Scorecard (Unboxed Breather) -->
         <div class="country-explorer-section">
           <div class="explorer-header">
             <div>
@@ -283,6 +245,19 @@
               <div class="sc-metric-label">Legal Protection Score</div>
               <div id="sc-law-score" class="sc-metric-value" style="color: var(--teal-light);">97.5/100</div>
             </div>
+          </div>
+        </div>
+
+        <!-- Chart 2 Spotlight: The Gender Pay & Leadership Gap -->
+        <div class="chart-editorial-band">
+          <div class="chart-band-narrative">
+            <span class="spot-tag">02 &bull; Economic &amp; Power Parity</span>
+            <h3 class="chart-card-title">Wage Disparity &amp; Leadership Representation</h3>
+            <p class="chart-card-subtitle">Benchmarking national unadjusted Gender Wage Gaps (%) against female parliamentary representation across representative economies.</p>
+            <p class="chart-band-note">Economic inequality and underrepresentation in decision-making reinforce one another across both developed and emerging economies.</p>
+          </div>
+          <div class="chart-canvas-wrap chart-canvas-tall">
+            <canvas id="chart-paygap-canvas"></canvas>
           </div>
         </div>
 
@@ -402,6 +377,32 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Chart 3 Spotlight: Street Safety Perception Gap -->
+        <div class="chart-editorial-band">
+          <div class="chart-band-narrative">
+            <span class="spot-tag">03 &bull; Public Mobility Divide</span>
+            <h3 class="chart-card-title">Night Safety Perception Divide</h3>
+            <p class="chart-card-subtitle">Empirical comparison of women (Teal) vs. men (Purple) feeling safe walking in public after dark (Gallup &amp; ONS).</p>
+            <p class="chart-band-note">Across every surveyed nation, women experience a sharp evening safety gap—reflecting the daily cost of unaddressed street harassment.</p>
+          </div>
+          <div class="chart-canvas-wrap chart-canvas-tall">
+            <canvas id="chart-safety-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 4 Spotlight: Safety & Justice Index -->
+        <div class="chart-editorial-band">
+          <div class="chart-band-narrative">
+            <span class="spot-tag">04 &bull; Legal Frameworks vs. Reality</span>
+            <h3 class="chart-card-title">Statutory Protections vs. Lived Reality</h3>
+            <p class="chart-card-subtitle">World Bank Women, Business &amp; Law Index (0&ndash;100) benchmarked against female evening safety perceptions (%).</p>
+            <p class="chart-band-note">Even where statutory legal protections score above 90/100 on paper, lived public safety lags far behind without cultural accountability.</p>
+          </div>
+          <div class="chart-canvas-wrap chart-canvas-tall">
+            <canvas id="chart-justice-canvas"></canvas>
           </div>
         </div>
 
