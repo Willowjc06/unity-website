@@ -606,21 +606,40 @@ const ChartsApp = (function () {
       selectB.appendChild(optB);
     });
 
+    function formatDelta(valA, valB, codeA, codeB, unit = 'pp', decimals = 1) {
+      const rawDiff = valA - valB;
+      if (Math.abs(rawDiff) < 0.05) {
+        return `Equal (0.0 ${unit})`;
+      }
+      const formatted = rawDiff.toFixed(decimals);
+      return `${codeA} ${rawDiff > 0 ? '+' : ''}${formatted} ${unit} vs ${codeB}`;
+    }
+
     function renderComparison() {
       const codeA = selectA.value;
       const codeB = selectB.value;
       const dataA = countries.find(c => c.code === codeA) || countries[0];
       const dataB = countries.find(c => c.code === codeB) || countries[1];
 
-      // Pay Gap
-      const diffPay = (dataA.payGap - dataB.payGap).toFixed(1);
+      // Update live country labels & legend
+      const labelA = document.getElementById('comp-label-a');
+      const labelB = document.getElementById('comp-label-b');
+      const legendA = document.getElementById('comp-legend-name-a');
+      const legendB = document.getElementById('comp-legend-name-b');
+      if (labelA) labelA.textContent = dataA.country;
+      if (labelB) labelB.textContent = dataB.country;
+      if (legendA) legendA.textContent = `${dataA.country} (${dataA.code})`;
+      if (legendB) legendB.textContent = `${dataB.country} (${dataB.code})`;
+
+      // Pay Gap (Lower is better)
+      const diffPay = dataA.payGap - dataB.payGap;
       const elDeltaPay = document.getElementById('comp-delta-paygap');
       const barPayA = document.getElementById('comp-bar-pay-a');
       const barPayB = document.getElementById('comp-bar-pay-b');
       const valPayA = document.getElementById('comp-val-pay-a');
       const valPayB = document.getElementById('comp-val-pay-b');
       if (elDeltaPay) {
-        elDeltaPay.textContent = `Delta: ${diffPay > 0 ? '+' : ''}${diffPay}%`;
+        elDeltaPay.textContent = formatDelta(dataA.payGap, dataB.payGap, dataA.code, dataB.code, 'pp', 1);
         elDeltaPay.style.color = diffPay <= 0 ? 'var(--teal-primary)' : 'var(--coral-urgent, #e11d48)';
       }
       if (barPayA) barPayA.style.width = `${Math.min((dataA.payGap / 35) * 100, 100)}%`;
@@ -629,14 +648,14 @@ const ChartsApp = (function () {
       if (valPayB) valPayB.textContent = `${dataB.country}: ${dataB.payGap}%`;
 
       // Female Labor
-      const diffLabor = (dataA.femaleLabor - dataB.femaleLabor).toFixed(1);
+      const diffLabor = dataA.femaleLabor - dataB.femaleLabor;
       const elDeltaLabor = document.getElementById('comp-delta-labor');
       const barLaborA = document.getElementById('comp-bar-labor-a');
       const barLaborB = document.getElementById('comp-bar-labor-b');
       const valLaborA = document.getElementById('comp-val-labor-a');
       const valLaborB = document.getElementById('comp-val-labor-b');
       if (elDeltaLabor) {
-        elDeltaLabor.textContent = `Delta: ${diffLabor > 0 ? '+' : ''}${diffLabor}%`;
+        elDeltaLabor.textContent = formatDelta(dataA.femaleLabor, dataB.femaleLabor, dataA.code, dataB.code, 'pp', 1);
         elDeltaLabor.style.color = diffLabor >= 0 ? 'var(--teal-primary)' : 'var(--purple-primary)';
       }
       if (barLaborA) barLaborA.style.width = `${Math.min(dataA.femaleLabor, 100)}%`;
@@ -645,14 +664,14 @@ const ChartsApp = (function () {
       if (valLaborB) valLaborB.textContent = `${dataB.country}: ${dataB.femaleLabor}%`;
 
       // Parliament
-      const diffParl = (dataA.parliament - dataB.parliament).toFixed(1);
+      const diffParl = dataA.parliament - dataB.parliament;
       const elDeltaParl = document.getElementById('comp-delta-parl');
       const barParlA = document.getElementById('comp-bar-parl-a');
       const barParlB = document.getElementById('comp-bar-parl-b');
       const valParlA = document.getElementById('comp-val-parl-a');
       const valParlB = document.getElementById('comp-val-parl-b');
       if (elDeltaParl) {
-        elDeltaParl.textContent = `Delta: ${diffParl > 0 ? '+' : ''}${diffParl}%`;
+        elDeltaParl.textContent = formatDelta(dataA.parliament, dataB.parliament, dataA.code, dataB.code, 'pp', 1);
         elDeltaParl.style.color = diffParl >= 0 ? 'var(--teal-primary)' : 'var(--purple-primary)';
       }
       if (barParlA) barParlA.style.width = `${Math.min((dataA.parliament / 65) * 100, 100)}%`;
@@ -661,14 +680,14 @@ const ChartsApp = (function () {
       if (valParlB) valParlB.textContent = `${dataB.country}: ${dataB.parliament}%`;
 
       // Night Safety
-      const diffSafety = (dataA.safetyWalkWomen - dataB.safetyWalkWomen).toFixed(0);
+      const diffSafety = dataA.safetyWalkWomen - dataB.safetyWalkWomen;
       const elDeltaSafety = document.getElementById('comp-delta-safety');
       const barSafetyA = document.getElementById('comp-bar-safety-a');
       const barSafetyB = document.getElementById('comp-bar-safety-b');
       const valSafetyA = document.getElementById('comp-val-safety-a');
       const valSafetyB = document.getElementById('comp-val-safety-b');
       if (elDeltaSafety) {
-        elDeltaSafety.textContent = `Delta: ${diffSafety > 0 ? '+' : ''}${diffSafety}%`;
+        elDeltaSafety.textContent = formatDelta(dataA.safetyWalkWomen, dataB.safetyWalkWomen, dataA.code, dataB.code, 'pp', 0);
         elDeltaSafety.style.color = diffSafety >= 0 ? 'var(--teal-primary)' : 'var(--purple-primary)';
       }
       if (barSafetyA) barSafetyA.style.width = `${Math.min(dataA.safetyWalkWomen, 100)}%`;
@@ -679,14 +698,14 @@ const ChartsApp = (function () {
       // Legal Protection
       const scoreA = dataA.lawScore || 85.0;
       const scoreB = dataB.lawScore || 85.0;
-      const diffLaw = (scoreA - scoreB).toFixed(1);
+      const diffLaw = scoreA - scoreB;
       const elDeltaLaw = document.getElementById('comp-delta-law');
       const barLawA = document.getElementById('comp-bar-law-a');
       const barLawB = document.getElementById('comp-bar-law-b');
       const valLawA = document.getElementById('comp-val-law-a');
       const valLawB = document.getElementById('comp-val-law-b');
       if (elDeltaLaw) {
-        elDeltaLaw.textContent = `Delta: ${diffLaw > 0 ? '+' : ''}${diffLaw} pts`;
+        elDeltaLaw.textContent = formatDelta(scoreA, scoreB, dataA.code, dataB.code, 'pts', 1);
         elDeltaLaw.style.color = diffLaw >= 0 ? 'var(--teal-primary)' : 'var(--purple-primary)';
       }
       if (barLawA) barLawA.style.width = `${Math.min(scoreA, 100)}%`;

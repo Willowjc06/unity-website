@@ -30,7 +30,6 @@
 
       <nav class="nav-container">
         <ul class="nav-links">
-          <li><a href="#hero">Overview</a></li>
           <li><a href="#global-pulse">Global Telemetry</a></li>
           <li><a href="#macro-data">Data Insights</a></li>
           <li><a href="#reflection">Stereotypes</a></li>
@@ -48,9 +47,12 @@
     <section id="hero" class="hero-section">
       <!-- 3D Hydrangea Purple Model Background Canvas -->
       <div class="flower-hero-backdrop">
-        <div id="flower-loader-status" class="canvas-loader-overlay">
-          <div class="canvas-loader-spinner"></div>
-          <div class="canvas-loader-text">Loading 3D Purple Hydrangea (<span id="flower-loader-pct">0%</span>)...</div>
+        <div id="flower-loader-status" class="canvas-loader-overlay canvas-skeleton-flower" role="status" aria-live="polite">
+          <div class="skeleton-bloom-orb" aria-hidden="true"></div>
+          <div class="canvas-loader-pill">
+            <div class="canvas-loader-spinner"></div>
+            <div class="canvas-loader-text">Loading 3D Purple Hydrangea (<span id="flower-loader-pct">0%</span>)...</div>
+          </div>
         </div>
         <div id="flower-hero-canvas">
           <!-- Three.js Hydrangea Purple Model Injected Here -->
@@ -82,27 +84,27 @@
             </a>
           </div>
 
-          <!-- Open Editorial Stat Counters (Unboxed) -->
+          <!-- Open Editorial Stat Counters (Unboxed, Pre-Hydrated with Sources & Timeframes) -->
           <div class="stat-counters-row">
             <div class="stat-item">
               <div class="stat-value">1 in 3</div>
-              <div class="stat-label">Lifetime Violence</div>
-              <div class="stat-subtext">Women globally face physical or sexual assault (UN Women, 2024)</div>
+              <div class="stat-label">Lifetime Violence (Global)</div>
+              <div class="stat-subtext">Women aged 15+ globally experience physical or sexual violence (WHO &amp; UN Women, 2024)</div>
             </div>
             <div class="stat-item">
-              <div class="stat-value"><span class="js-counter" data-target="20.0" data-suffix="%">0%</span></div>
-              <div class="stat-label">Global Pay Gap</div>
-              <div class="stat-subtext">Women earn 80 cents for every dollar earned by men</div>
+              <div class="stat-value"><span class="js-counter" data-target="20.0" data-suffix="%">20.0%</span></div>
+              <div class="stat-label">Global Pay Gap (Unadjusted)</div>
+              <div class="stat-subtext">Global average unadjusted wage gap: ~80¢ earned per $1 (ILO Global Wage Report, 2024)</div>
             </div>
             <div class="stat-item">
-              <div class="stat-value"><span class="js-counter" data-target="26.9" data-suffix="%">0%</span></div>
-              <div class="stat-label">Parliamentary Seats</div>
-              <div class="stat-subtext">Proportion of seats held by women in national parliaments</div>
+              <div class="stat-value"><span class="js-counter" data-target="26.9" data-suffix="%">26.9%</span></div>
+              <div class="stat-label">Parliamentary Seats (Global)</div>
+              <div class="stat-subtext">Share of national parliamentary seats held by women worldwide (IPU &amp; World Bank, 2024)</div>
             </div>
             <div class="stat-item">
-              <div class="stat-value"><span class="js-counter" data-target="58" data-suffix="%">0%</span></div>
-              <div class="stat-label">Public Freedom Gap</div>
-              <div class="stat-subtext">Women report feeling unsafe after dark due to male harassment, restricting basic mobility</div>
+              <div class="stat-value"><span class="js-counter" data-target="58" data-suffix="%">58%</span></div>
+              <div class="stat-label">Night Safety Gap (UK Survey)</div>
+              <div class="stat-subtext">Women in the UK feel unsafe walking alone after dark vs. 21% of men (ONS, 2024)</div>
             </div>
           </div>
         </div>
@@ -138,9 +140,12 @@
 
           <div class="globe-layout">
             <div id="globe-canvas-container">
-              <div id="globe-loader-status" class="canvas-loader-overlay">
-                <div class="canvas-loader-spinner"></div>
-                <div class="canvas-loader-text">Loading 3D Earth Model (<span id="globe-loader-pct">0%</span>)...</div>
+              <div id="globe-loader-status" class="canvas-loader-overlay canvas-skeleton-globe" role="status" aria-live="polite">
+                <div class="skeleton-globe-orb" aria-hidden="true"></div>
+                <div class="canvas-loader-pill">
+                  <div class="canvas-loader-spinner"></div>
+                  <div class="canvas-loader-text">Loading 3D Earth Model (<span id="globe-loader-pct">0%</span>)...</div>
+                </div>
               </div>
               <!-- Three.js Earth GLB Model Injected Here -->
             </div>
@@ -259,7 +264,7 @@
               <div id="sc-country-name" class="sc-metric-value" style="font-size: 1.45rem;">United Kingdom</div>
             </div>
             <div class="sc-open-metric">
-              <div class="sc-metric-label">Gender Pay Gap</div>
+              <div class="sc-metric-label">National Unadjusted Pay Gap</div>
               <div id="sc-paygap" class="sc-metric-value" style="color: var(--teal-vibrant);">14.3%</div>
             </div>
             <div class="sc-open-metric">
@@ -287,36 +292,41 @@
             <div>
               <span class="spot-tag" style="color: var(--purple-primary);">Tactile Comparison</span>
               <h3 style="font-size: 1.35rem; font-weight: 700; margin-top: 0.25rem;">Dual-Country Parity Comparator</h3>
-              <p class="stat-subtext">Benchmark two sovereign nations side by side to uncover empirical differentials in pay, political leadership, and street safety.</p>
+              <p class="stat-subtext">Benchmark two nations side by side using national unadjusted pay gaps, workforce participation, leadership, and safety indices (OECD, ILO, World Bank &amp; Gallup, 2024).</p>
+              <div class="comp-active-legend" id="comp-active-legend">
+                <span class="legend-chip legend-chip-a"><span class="legend-dot-a"></span><strong id="comp-legend-name-a">United Kingdom (GBR)</strong></span>
+                <span class="legend-vs-text">compared with</span>
+                <span class="legend-chip legend-chip-b"><span class="legend-dot-b"></span><strong id="comp-legend-name-b">United States (USA)</strong></span>
+              </div>
             </div>
             <div class="comparator-selectors">
               <div class="comp-select-group">
-                <label for="comp-country-a">Nation A (<span style="color: var(--teal-primary); font-weight: 700;">Teal</span>):</label>
+                <label for="comp-country-a">Nation A (<span style="color: var(--teal-primary); font-weight: 700;">Teal</span>): <span id="comp-label-a" class="comp-selected-name">United Kingdom</span></label>
                 <select id="comp-country-a" class="country-select-dropdown" aria-label="Select Nation A"></select>
               </div>
               <span class="comp-vs">vs</span>
               <div class="comp-select-group">
-                <label for="comp-country-b">Nation B (<span style="color: var(--purple-primary); font-weight: 700;">Purple</span>):</label>
+                <label for="comp-country-b">Nation B (<span style="color: var(--purple-primary); font-weight: 700;">Purple</span>): <span id="comp-label-b" class="comp-selected-name">United States</span></label>
                 <select id="comp-country-b" class="country-select-dropdown" aria-label="Select Nation B"></select>
               </div>
             </div>
           </div>
 
           <div class="comparator-body">
-            <!-- Metric 1: Gender Pay Gap -->
+            <!-- Metric 1: National Unadjusted Gender Pay Gap -->
             <div class="comp-metric-row">
               <div class="comp-metric-info">
-                <span class="comp-metric-title">Gender Wage Gap (%)</span>
-                <span class="comp-metric-delta" id="comp-delta-paygap">Delta: +0.0%</span>
+                <span class="comp-metric-title">National Unadjusted Gender Wage Gap (%)</span>
+                <span class="comp-metric-delta" id="comp-delta-paygap">GBR -2.6 pp vs USA</span>
               </div>
               <div class="comp-bars-container">
                 <div class="comp-bar-wrapper">
-                  <div class="comp-bar comp-bar-a" id="comp-bar-pay-a" style="width: 14%;"></div>
-                  <span class="comp-bar-label" id="comp-val-pay-a">14.3%</span>
+                  <div class="comp-bar comp-bar-a" id="comp-bar-pay-a" style="width: 40.9%;"></div>
+                  <span class="comp-bar-label" id="comp-val-pay-a">United Kingdom: 14.3%</span>
                 </div>
                 <div class="comp-bar-wrapper">
-                  <div class="comp-bar comp-bar-b" id="comp-bar-pay-b" style="width: 17%;"></div>
-                  <span class="comp-bar-label" id="comp-val-pay-b">17.0%</span>
+                  <div class="comp-bar comp-bar-b" id="comp-bar-pay-b" style="width: 48.3%;"></div>
+                  <span class="comp-bar-label" id="comp-val-pay-b">United States: 16.9%</span>
                 </div>
               </div>
             </div>
@@ -325,16 +335,16 @@
             <div class="comp-metric-row">
               <div class="comp-metric-info">
                 <span class="comp-metric-title">Female Labor Force Participation (%)</span>
-                <span class="comp-metric-delta" id="comp-delta-labor">Delta: +0.0%</span>
+                <span class="comp-metric-delta" id="comp-delta-labor">GBR +2.3 pp vs USA</span>
               </div>
               <div class="comp-bars-container">
                 <div class="comp-bar-wrapper">
-                  <div class="comp-bar comp-bar-a" id="comp-bar-labor-a" style="width: 59%;"></div>
-                  <span class="comp-bar-label" id="comp-val-labor-a">59.1%</span>
+                  <div class="comp-bar comp-bar-a" id="comp-bar-labor-a" style="width: 59.1%;"></div>
+                  <span class="comp-bar-label" id="comp-val-labor-a">United Kingdom: 59.1%</span>
                 </div>
                 <div class="comp-bar-wrapper">
-                  <div class="comp-bar comp-bar-b" id="comp-bar-labor-b" style="width: 56%;"></div>
-                  <span class="comp-bar-label" id="comp-val-labor-b">56.5%</span>
+                  <div class="comp-bar comp-bar-b" id="comp-bar-labor-b" style="width: 56.8%;"></div>
+                  <span class="comp-bar-label" id="comp-val-labor-b">United States: 56.8%</span>
                 </div>
               </div>
             </div>
@@ -342,17 +352,17 @@
             <!-- Metric 3: Seats in Parliament -->
             <div class="comp-metric-row">
               <div class="comp-metric-info">
-                <span class="comp-metric-title">Parliamentary Seats (%)</span>
-                <span class="comp-metric-delta" id="comp-delta-parl">Delta: +0.0%</span>
+                <span class="comp-metric-title">National Parliamentary Seats Held by Women (%)</span>
+                <span class="comp-metric-delta" id="comp-delta-parl">GBR +5.9 pp vs USA</span>
               </div>
               <div class="comp-bars-container">
                 <div class="comp-bar-wrapper">
-                  <div class="comp-bar comp-bar-a" id="comp-bar-parl-a" style="width: 34%;"></div>
-                  <span class="comp-bar-label" id="comp-val-parl-a">34.6%</span>
+                  <div class="comp-bar comp-bar-a" id="comp-bar-parl-a" style="width: 53.2%;"></div>
+                  <span class="comp-bar-label" id="comp-val-parl-a">United Kingdom: 34.6%</span>
                 </div>
                 <div class="comp-bar-wrapper">
-                  <div class="comp-bar comp-bar-b" id="comp-bar-parl-b" style="width: 29%;"></div>
-                  <span class="comp-bar-label" id="comp-val-parl-b">29.2%</span>
+                  <div class="comp-bar comp-bar-b" id="comp-bar-parl-b" style="width: 44.2%;"></div>
+                  <span class="comp-bar-label" id="comp-val-parl-b">United States: 28.7%</span>
                 </div>
               </div>
             </div>
@@ -360,17 +370,17 @@
             <!-- Metric 4: Evening Public Safety -->
             <div class="comp-metric-row">
               <div class="comp-metric-info">
-                <span class="comp-metric-title">Women Evening Night Safety (Feel Safe Alone)</span>
-                <span class="comp-metric-delta" id="comp-delta-safety">Delta: +0.0%</span>
+                <span class="comp-metric-title">Women Feeling Safe Walking Alone After Dark (%)</span>
+                <span class="comp-metric-delta" id="comp-delta-safety">GBR -10 pp vs USA</span>
               </div>
               <div class="comp-bars-container">
                 <div class="comp-bar-wrapper">
                   <div class="comp-bar comp-bar-a" id="comp-bar-safety-a" style="width: 42%;"></div>
-                  <span class="comp-bar-label" id="comp-val-safety-a">42%</span>
+                  <span class="comp-bar-label" id="comp-val-safety-a">United Kingdom: 42%</span>
                 </div>
                 <div class="comp-bar-wrapper">
                   <div class="comp-bar comp-bar-b" id="comp-bar-safety-b" style="width: 52%;"></div>
-                  <span class="comp-bar-label" id="comp-val-safety-b">52%</span>
+                  <span class="comp-bar-label" id="comp-val-safety-b">United States: 52%</span>
                 </div>
               </div>
             </div>
@@ -378,17 +388,17 @@
             <!-- Metric 5: Legal Protection Index -->
             <div class="comp-metric-row">
               <div class="comp-metric-info">
-                <span class="comp-metric-title">Legal Protection Framework (Score / 100)</span>
-                <span class="comp-metric-delta" id="comp-delta-law">Delta: +0.0 pts</span>
+                <span class="comp-metric-title">Legal Protection Framework (World Bank WBL / 100)</span>
+                <span class="comp-metric-delta" id="comp-delta-law">GBR +6.2 pts vs USA</span>
               </div>
               <div class="comp-bars-container">
                 <div class="comp-bar-wrapper">
-                  <div class="comp-bar comp-bar-a" id="comp-bar-law-a" style="width: 97%;"></div>
-                  <span class="comp-bar-label" id="comp-val-law-a">97.5</span>
+                  <div class="comp-bar comp-bar-a" id="comp-bar-law-a" style="width: 97.5%;"></div>
+                  <span class="comp-bar-label" id="comp-val-law-a">United Kingdom: 97.5/100</span>
                 </div>
                 <div class="comp-bar-wrapper">
-                  <div class="comp-bar comp-bar-b" id="comp-bar-law-b" style="width: 91%;"></div>
-                  <span class="comp-bar-label" id="comp-val-law-b">91.3</span>
+                  <div class="comp-bar comp-bar-b" id="comp-bar-law-b" style="width: 91.3%;"></div>
+                  <span class="comp-bar-label" id="comp-val-law-b">United States: 91.3/100</span>
                 </div>
               </div>
             </div>
@@ -528,7 +538,10 @@
               <p class="stat-subtext">Check the actions you commit to practicing in your daily routine.</p>
             </div>
             <div class="ally-score-wrap">
-              <div id="ally-score-text" style="font-weight: 700; font-size: 0.92rem; text-align: right; color: var(--teal-vibrant);">0% Commitment</div>
+              <div class="ally-score-top-row">
+                <div id="ally-score-text" style="font-weight: 700; font-size: 0.92rem; text-align: right; color: var(--teal-vibrant);">0% Commitment</div>
+                <button type="button" id="btn-ally-reset" class="btn-ally-reset" title="Clear all checked commitments" aria-label="Reset Allyship Checklist">Reset</button>
+              </div>
               <div class="ally-score-bar-bg">
                 <div id="ally-score-bar" class="ally-score-bar-fill"></div>
               </div>
@@ -608,31 +621,37 @@
                 <span class="spot-tag" style="color: var(--teal-vibrant); margin-bottom: 0;">24/7 Verified Crisis Lifelines</span>
               </div>
 
-              <!-- Helpline Selector Grid -->
+              <!-- Helpline Selector Grid (Primary numbers & availability always visible) -->
               <div class="helpline-selector-grid">
                 <button type="button" class="helpline-selector-pill active" data-helpline-id="uk-refuge">
                   <strong>Refuge (UK)</strong>
-                  0808 2000 247
+                  <span class="helpline-pill-num">0808 2000 247</span>
+                  <span class="helpline-pill-meta">24/7 Free &bull; Domestic Abuse</span>
                 </button>
                 <button type="button" class="helpline-selector-pill" data-helpline-id="us-rainn">
                   <strong>RAINN (US)</strong>
-                  1-800-656-4673
+                  <span class="helpline-pill-num">1-800-656-4673</span>
+                  <span class="helpline-pill-meta">24/7 Free &bull; Sexual Assault</span>
                 </button>
                 <button type="button" class="helpline-selector-pill" data-helpline-id="us-dv">
                   <strong>The Hotline (US)</strong>
-                  1-800-799-7233
+                  <span class="helpline-pill-num">1-800-799-7233</span>
+                  <span class="helpline-pill-meta">24/7 Free &bull; Domestic Violence</span>
                 </button>
                 <button type="button" class="helpline-selector-pill" data-helpline-id="global-999">
-                  <strong>Direct Police</strong>
-                  999 / 911 / 112
+                  <strong>Direct Police &amp; EMS</strong>
+                  <span class="helpline-pill-num">999 / 911 / 112</span>
+                  <span class="helpline-pill-meta">Immediate Emergency Response</span>
                 </button>
                 <button type="button" class="helpline-selector-pill" data-helpline-id="silent-55">
-                  <strong>Silent Solution</strong>
-                  Dial 999 &gt; 55
+                  <strong>Silent Solution (UK)</strong>
+                  <span class="helpline-pill-num">Dial 999 &gt; Press 55</span>
+                  <span class="helpline-pill-meta">Silent Police Protocol</span>
                 </button>
                 <button type="button" class="helpline-selector-pill" data-helpline-id="text-shout">
-                  <strong>Crisis Text</strong>
-                  Text 85258
+                  <strong>Crisis Text Line</strong>
+                  <span class="helpline-pill-num">Text SHOUT to 85258</span>
+                  <span class="helpline-pill-meta">24/7 Free Silent Text</span>
                 </button>
               </div>
             </div>
@@ -850,7 +869,7 @@
 
       <div class="deck-content">
         <div class="deck-meta">
-          <span class="deck-act-num" id="deck-act-label">Act 01 / 05</span>
+          <span class="deck-act-num" id="deck-act-label">Act 1 / 5</span>
           <span class="deck-act-name" id="deck-title-label">Global Telemetry</span>
         </div>
         <div class="deck-progress-track">
@@ -859,12 +878,11 @@
       </div>
 
       <div class="deck-chapters-dots">
-        <button type="button" class="deck-dot active" data-target="#hero" data-act="00" data-name="Overview" title="Overview">0</button>
-        <button type="button" class="deck-dot" data-target="#global-pulse" data-act="01" data-name="Global Telemetry" title="Act 1: Global Telemetry">1</button>
-        <button type="button" class="deck-dot" data-target="#macro-data" data-act="02" data-name="Empirical Analytics" title="Act 2: Empirical Analytics">2</button>
-        <button type="button" class="deck-dot" data-target="#reflection" data-act="03" data-name="Stereotypes &amp; Reflection" title="Act 3: Stereotypes &amp; Reflection">3</button>
-        <button type="button" class="deck-dot" data-target="#emergency-helplines" data-act="04" data-name="Crisis Lifelines" title="Act 4: Crisis Lifelines">4</button>
-        <button type="button" class="deck-dot" data-target="#take-action" data-act="05" data-name="Tangible Action" title="Act 5: Tangible Action">5</button>
+        <button type="button" class="deck-dot active" data-target="#global-pulse" data-act="1" data-name="Global Telemetry" title="Act 1: Global Telemetry">1</button>
+        <button type="button" class="deck-dot" data-target="#macro-data" data-act="2" data-name="Data Insights" title="Act 2: Data Insights">2</button>
+        <button type="button" class="deck-dot" data-target="#reflection" data-act="3" data-name="Stereotypes" title="Act 3: Stereotypes">3</button>
+        <button type="button" class="deck-dot" data-target="#emergency-helplines" data-act="4" data-name="Lifelines" title="Act 4: Lifelines">4</button>
+        <button type="button" class="deck-dot" data-target="#take-action" data-act="5" data-name="Support" title="Act 5: Support">5</button>
       </div>
 
       <button type="button" class="deck-nav-btn deck-next" id="deck-next-btn" title="Next Act (or Press Right Arrow)" aria-label="Next Act">

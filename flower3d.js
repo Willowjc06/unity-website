@@ -20,10 +20,33 @@ const Flower3D = (function () {
   let currentTheme = 'teal'; // 'teal', 'violet', 'cyan'
   let keyLight, rimLight, ambientLight;
 
+  function showWebGLFallback(message) {
+    const loaderIndicator = document.getElementById('flower-loader-status');
+    if (loaderIndicator) {
+      loaderIndicator.innerHTML = `
+        <div class="webgl-fallback-card">
+          <div class="skeleton-bloom-orb is-static" aria-hidden="true"></div>
+          <p class="webgl-fallback-title">3D Hydrangea Unavailable</p>
+          <p class="webgl-fallback-desc">${message}</p>
+        </div>
+      `;
+    }
+  }
+
+  function dismissLoader() {
+    const loaderIndicator = document.getElementById('flower-loader-status');
+    if (loaderIndicator) {
+      loaderIndicator.style.opacity = '0';
+      setTimeout(() => loaderIndicator.remove(), 400);
+    }
+  }
+
   function init() {
     container = document.getElementById('flower-hero-canvas');
-    if (!container || typeof THREE === 'undefined') {
-      console.warn('flower-hero-canvas container or THREE not found.');
+    if (!container) return;
+
+    if (typeof THREE === 'undefined') {
+      showWebGLFallback('Your browser could not load the 3D engine. All data visualizations and resources below remain fully available.');
       return;
     }
 
@@ -37,8 +60,13 @@ const Flower3D = (function () {
     camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
     camera.position.set(0, 1.2, 18);
 
-    // 2. WebGL Renderer
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    // 2. WebGL Renderer with graceful fallback
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      showWebGLFallback('WebGL is disabled or unsupported on this device. All data, comparisons, and crisis resources remain fully accessible.');
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputEncoding = THREE.sRGBEncoding || 3001;
@@ -191,6 +219,7 @@ const Flower3D = (function () {
     }
     flowerModel = group;
     flowerGroup.add(flowerModel);
+    dismissLoader();
   }
 
   function setupEvents() {

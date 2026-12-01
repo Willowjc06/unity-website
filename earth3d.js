@@ -27,10 +27,34 @@ const Earth3D = (function () {
     return new THREE.Vector3(x, y, z);
   }
 
+  function showWebGLFallback(message) {
+    const loaderIndicator = document.getElementById('globe-loader-status');
+    if (loaderIndicator) {
+      loaderIndicator.innerHTML = `
+        <div class="webgl-fallback-card">
+          <div class="skeleton-globe-orb is-static" aria-hidden="true"></div>
+          <p class="webgl-fallback-title">3D Globe Unavailable on This Device</p>
+          <p class="webgl-fallback-desc">${message}</p>
+        </div>
+      `;
+    }
+  }
+
+  function dismissLoader() {
+    const loaderIndicator = document.getElementById('globe-loader-status');
+    if (loaderIndicator) {
+      loaderIndicator.style.opacity = '0';
+      setTimeout(() => loaderIndicator.remove(), 400);
+    }
+  }
+
   function init() {
     container = document.getElementById('globe-canvas-container');
-    if (!container || typeof THREE === 'undefined') {
-      console.warn('globe-canvas-container or THREE not found.');
+    if (!container) return;
+
+    if (typeof THREE === 'undefined') {
+      showWebGLFallback('Use the region selector buttons on the right to explore live international statistics.');
+      setupEvents();
       return;
     }
 
@@ -44,14 +68,22 @@ const Earth3D = (function () {
     camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.set(0, 25, 230);
 
-    // 2. WebGL Renderer
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    // 2. WebGL Renderer with graceful fallback
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      showWebGLFallback('WebGL is unavailable on this device. Use the region buttons on the right to explore all global data.');
+      setupEvents();
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputEncoding = THREE.sRGBEncoding || 3001;
     renderer.setClearColor(0x000000, 0);
 
-    container.innerHTML = '';
+    // Preserve loader overlay while mounting WebGL canvas
+    const existingCanvas = container.querySelector('canvas');
+    if (existingCanvas) existingCanvas.remove();
     container.appendChild(renderer.domElement);
 
     // 3. OrbitControls
@@ -220,6 +252,7 @@ const Earth3D = (function () {
       opacity: 0.25
     });
     earthGroup.add(new THREE.Mesh(wireGeo, wireMat));
+    dismissLoader();
   }
 
   function createBeacons() {

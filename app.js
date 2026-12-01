@@ -251,6 +251,19 @@
         }
       });
     });
+
+    const resetBtn = document.getElementById('btn-ally-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        checkboxes.forEach(cb => {
+          cb.checked = false;
+        });
+        updateScore();
+        if (window.SoundFX) {
+          window.SoundFX.playTealChime(390);
+        }
+      });
+    }
   }
 
   /**
@@ -271,49 +284,20 @@
   }
 
   /**
-   * Stat Counters with Easing
+   * Stat Counters — Pre-hydrated immediately on render (never shows 0%)
    */
   function setupStatCounters() {
     const counters = document.querySelectorAll('.js-counter');
     if (!counters.length) return;
 
-    let hasRun = false;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && !hasRun) {
-          hasRun = true;
-          counters.forEach(counter => {
-            const target = parseFloat(counter.getAttribute('data-target')) || 0;
-            const suffix = counter.getAttribute('data-suffix') || '';
-            const isFloat = counter.getAttribute('data-target').includes('.');
-
-            let start = 0;
-            const duration = 1600;
-            const startTime = performance.now();
-
-            function tick(currentTime) {
-              const elapsed = currentTime - startTime;
-              const progress = Math.min(elapsed / duration, 1);
-              // Ease Out Quart
-              const ease = 1 - Math.pow(1 - progress, 4);
-              const val = start + (target - start) * ease;
-
-              counter.textContent = (isFloat ? val.toFixed(1) : Math.round(val)) + suffix;
-
-              if (progress < 1) {
-                requestAnimationFrame(tick);
-              } else {
-                counter.textContent = (isFloat ? target.toFixed(1) : target) + suffix;
-              }
-            }
-            requestAnimationFrame(tick);
-          });
-        }
-      });
-    }, { threshold: 0.3 });
-
-    const heroSection = document.querySelector('.hero-section');
-    if (heroSection) observer.observe(heroSection);
+    // Immediately ensure static target values are present with zero 0% flash
+    counters.forEach(counter => {
+      const targetStr = counter.getAttribute('data-target') || '0';
+      const target = parseFloat(targetStr) || 0;
+      const suffix = counter.getAttribute('data-suffix') || '';
+      const isFloat = targetStr.includes('.');
+      counter.textContent = (isFloat ? target.toFixed(1) : Math.round(target)) + suffix;
+    });
   }
 
   /**
@@ -360,17 +344,27 @@
     if (!deck) return;
 
     const chapters = [
-      { id: '#hero', act: 'Act 00 / 05', title: 'Overview' },
-      { id: '#global-pulse', act: 'Act 01 / 05', title: 'Global Telemetry' },
-      { id: '#macro-data', act: 'Act 02 / 05', title: 'Empirical Analytics' },
-      { id: '#reflection', act: 'Act 03 / 05', title: 'Stereotypes & Reflection' },
-      { id: '#emergency-helplines', act: 'Act 04 / 05', title: 'Crisis Lifelines' },
-      { id: '#take-action', act: 'Act 05 / 05', title: 'Tangible Action' }
+      { id: '#global-pulse', act: 'Act 1 / 5', title: 'Global Telemetry' },
+      { id: '#macro-data', act: 'Act 2 / 5', title: 'Data Insights' },
+      { id: '#reflection', act: 'Act 3 / 5', title: 'Stereotypes' },
+      { id: '#emergency-helplines', act: 'Act 4 / 5', title: 'Lifelines' },
+      { id: '#take-action', act: 'Act 5 / 5', title: 'Support' }
     ];
 
     let currentActIndex = 0;
 
-    function updateDeckUI(index) {
+    function updateDeckUI(index, isHero = false) {
+      if (isHero) {
+        currentActIndex = -1;
+        if (actLabel) actLabel.textContent = 'Overview';
+        if (titleLabel) titleLabel.textContent = '5 Acts';
+        if (progressFill) progressFill.style.width = '0%';
+        dots.forEach(dot => dot.classList.remove('active'));
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = false;
+        return;
+      }
+
       if (index < 0 || index >= chapters.length) return;
       currentActIndex = index;
       const ch = chapters[index];
@@ -378,7 +372,7 @@
       if (actLabel) actLabel.textContent = ch.act;
       if (titleLabel) titleLabel.textContent = ch.title;
       if (progressFill) {
-        const pct = (index / (chapters.length - 1)) * 100;
+        const pct = ((index + 1) / chapters.length) * 100;
         progressFill.style.width = `${pct}%`;
       }
 
@@ -386,8 +380,8 @@
         dot.classList.toggle('active', i === index);
       });
 
-      if (prevBtn) prevBtn.disabled = index === 0;
-      if (nextBtn) nextBtn.disabled = index === chapters.length - 1;
+      if (prevBtn) prevBtn.disabled = index <= 0;
+      if (nextBtn) nextBtn.disabled = index >= chapters.length - 1;
     }
 
     function jumpToChapter(index) {
@@ -448,21 +442,28 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
+          if (entry.target.id === 'hero') {
+            updateDeckUI(0, true);
+            return;
+          }
           const id = '#' + entry.target.id;
           const idx = chapters.findIndex(c => c.id === id);
           if (idx !== -1) {
-            updateDeckUI(idx);
+            updateDeckUI(idx, false);
           }
         }
       });
     }, { threshold: 0.35 });
+
+    const heroEl = document.getElementById('hero');
+    if (heroEl) observer.observe(heroEl);
 
     chapters.forEach(ch => {
       const el = document.querySelector(ch.id);
       if (el) observer.observe(el);
     });
 
-    updateDeckUI(0);
+    updateDeckUI(0, true);
   }
 
   /**
