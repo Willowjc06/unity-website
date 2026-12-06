@@ -26,6 +26,7 @@
     setupCharityFilters();
     setupExhibitionDeck();
     setupEmergencyHelplines();
+    setupScrollChoreography();
 
     // 1. Initialize 3D Hydrangea Purple Flower Showcase (The Main Background Experience)
     if (window.Flower3D && typeof window.Flower3D.init === 'function') {
@@ -618,6 +619,163 @@
         }
       });
     });
+  }
+
+  /**
+   * Cinematic Scroll Choreography:
+   * - Top reading progress beam
+   * - Section spotlight focus (active section crisp, receding sections softly dimmed)
+   * - Active top-nav highlighting
+   * - Staggered editorial reveals on scroll
+   * - Subtle hero 3D flower depth parallax
+   * - Toggleable magnetic Focus Snap (scroll-snap-type: y proximity)
+   */
+  function setupScrollChoreography() {
+    const progressBar = document.getElementById('scroll-progress-bar');
+    const sections = Array.from(document.querySelectorAll('main > section[id]'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const flowerBackdrop = document.querySelector('.flower-hero-backdrop');
+    const snapToggle = document.getElementById('deck-snap-toggle');
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Magnetic Focus Snap Toggle (gentle proximity snap on desktop)
+    let isFocusSnapOn = !prefersReducedMotion && window.innerWidth > 900;
+    function applyFocusSnap(enabled) {
+      isFocusSnapOn = enabled;
+      document.documentElement.classList.toggle('focus-snap-enabled', enabled);
+      if (snapToggle) {
+        snapToggle.classList.toggle('active', enabled);
+        snapToggle.setAttribute('aria-pressed', String(enabled));
+        snapToggle.textContent = enabled ? 'Focus: ON' : 'Focus: OFF';
+      }
+    }
+    applyFocusSnap(isFocusSnapOn);
+
+    if (snapToggle) {
+      snapToggle.addEventListener('click', () => {
+        applyFocusSnap(!isFocusSnapOn);
+        if (window.SoundFX) {
+          window.SoundFX.playTealChime(isFocusSnapOn ? 560 : 420);
+        }
+      });
+    }
+
+    // 2. Tag key editorial blocks for choreographed staggered reveal
+    const revealSelectors = [
+      '.section-title',
+      '.section-subtitle',
+      '.globe-showcase-box',
+      '.chart-editorial-band',
+      '.country-explorer-section',
+      '.country-comparator-section',
+      '.timeline-open-section',
+      '.myth-card-container',
+      '.allyship-pledge-box',
+      '.helpline-showcase-box',
+      '.charity-card'
+    ];
+
+    const revealElements = Array.from(document.querySelectorAll(revealSelectors.join(', ')));
+    revealElements.forEach((el) => {
+      el.classList.add('scroll-reveal');
+      // Subtle stagger for grid card siblings
+      if (el.classList.contains('myth-card-container') || el.classList.contains('charity-card')) {
+        const siblings = Array.from(el.parentElement ? el.parentElement.children : []);
+        const idx = siblings.indexOf(el);
+        el.style.transitionDelay = `${Math.min(idx % 4, 3) * 85}ms`;
+      }
+    });
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        rootMargin: '0px 0px -7% 0px',
+        threshold: 0.06
+      });
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('is-revealed'));
+    }
+
+    // 3. Scroll-driven progress bar, section spotlight focus, nav highlight & hero parallax
+    let ticking = false;
+
+    function updateOnScroll() {
+      ticking = false;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+
+      // Subtle vertical parallax on the 3D flower backdrop on desktop
+      if (flowerBackdrop && !prefersReducedMotion && window.innerWidth > 1024) {
+        const heroH = sections[0] ? sections[0].offsetHeight : 800;
+        if (scrollY < heroH * 1.2) {
+          flowerBackdrop.style.transform = `translate3d(0, ${(scrollY * 0.14).toFixed(1)}px, 0)`;
+        }
+      } else if (flowerBackdrop) {
+        flowerBackdrop.style.transform = '';
+      }
+
+      // Determine active focal section (overlapping viewport center band)
+      const focalLine = window.innerHeight * 0.45;
+      let activeSection = sections[0] || null;
+      let bestDistance = Infinity;
+
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= focalLine && rect.bottom >= focalLine) {
+          activeSection = sec;
+          bestDistance = 0;
+        } else if (bestDistance > 0) {
+          const dist = Math.min(Math.abs(rect.top - focalLine), Math.abs(rect.bottom - focalLine));
+          if (dist < bestDistance) {
+            bestDistance = dist;
+            activeSection = sec;
+          }
+        }
+      });
+
+      sections.forEach((sec) => {
+        const isActive = sec === activeSection;
+        sec.classList.toggle('is-in-focus', isActive);
+        sec.classList.toggle('is-dimmed', !isActive && sec.id !== 'hero');
+      });
+
+      if (activeSection) {
+        const activeHash = `#${activeSection.id}`;
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('href') === activeHash);
+        });
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    }, { passive: true });
+
+    updateOnScroll();
   }
 
   /**
