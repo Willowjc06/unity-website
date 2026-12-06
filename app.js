@@ -344,11 +344,11 @@
     if (!deck) return;
 
     const chapters = [
-      { id: '#global-pulse', act: 'Act 1 / 5', title: 'Global Telemetry' },
-      { id: '#macro-data', act: 'Act 2 / 5', title: 'Data Insights' },
-      { id: '#reflection', act: 'Act 3 / 5', title: 'Stereotypes' },
-      { id: '#emergency-helplines', act: 'Act 4 / 5', title: 'Lifelines' },
-      { id: '#take-action', act: 'Act 5 / 5', title: 'Support' }
+      { id: '#global-pulse', act: '1 / 5', title: 'Global Telemetry' },
+      { id: '#macro-data', act: '2 / 5', title: 'Data Insights' },
+      { id: '#reflection', act: '3 / 5', title: 'Stereotypes' },
+      { id: '#emergency-helplines', act: '4 / 5', title: 'Lifelines' },
+      { id: '#take-action', act: '5 / 5', title: 'Support' }
     ];
 
     let currentActIndex = 0;
@@ -357,7 +357,7 @@
       if (isHero) {
         currentActIndex = -1;
         if (actLabel) actLabel.textContent = 'Overview';
-        if (titleLabel) titleLabel.textContent = '5 Acts';
+        if (titleLabel) titleLabel.textContent = 'Equal Ground';
         if (progressFill) progressFill.style.width = '0%';
         dots.forEach(dot => dot.classList.remove('active'));
         if (prevBtn) prevBtn.disabled = true;
