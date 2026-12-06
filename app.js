@@ -44,12 +44,7 @@
       window.ChartsApp.init();
     }
 
-    // 5. Initialize Interactive Allyship Assessment Tool
-    if (window.AllyshipAssessment && typeof window.AllyshipAssessment.init === 'function') {
-      window.AllyshipAssessment.init();
-    }
-
-    // 6. Initialize Live API Data Sync with World Bank & UN SDG
+    // 4. Initialize Live API Data Sync with World Bank & UN SDG
     if (window.DataService && typeof window.DataService.initLiveSync === 'function') {
       window.DataService.initLiveSync(updateApiStatusBadge);
     }
