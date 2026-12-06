@@ -734,30 +734,12 @@
     const sections = Array.from(document.querySelectorAll('main > section[id]'));
     const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
     const flowerBackdrop = document.querySelector('.flower-hero-backdrop');
-    const snapToggle = document.getElementById('deck-snap-toggle');
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Magnetic Focus Snap Toggle (gentle proximity snap on desktop)
-    let isFocusSnapOn = !prefersReducedMotion && window.innerWidth > 900;
-    function applyFocusSnap(enabled) {
-      isFocusSnapOn = enabled;
-      document.documentElement.classList.toggle('focus-snap-enabled', enabled);
-      if (snapToggle) {
-        snapToggle.classList.toggle('active', enabled);
-        snapToggle.setAttribute('aria-pressed', String(enabled));
-        snapToggle.textContent = enabled ? 'Focus: ON' : 'Focus: OFF';
-      }
-    }
-    applyFocusSnap(isFocusSnapOn);
-
-    if (snapToggle) {
-      snapToggle.addEventListener('click', () => {
-        applyFocusSnap(!isFocusSnapOn);
-        if (window.SoundFX) {
-          window.SoundFX.playTealChime(isFocusSnapOn ? 560 : 420);
-        }
-      });
+    // 1. Enable gentle proximity section focus snap on desktop
+    if (!prefersReducedMotion && window.innerWidth > 900) {
+      document.documentElement.classList.add('focus-snap-enabled');
     }
 
     // 2. Tag key editorial blocks for choreographed staggered reveal
