@@ -874,6 +874,239 @@ html.focus-snap-enabled .chart-editorial-band {
 }
 
 /* ==========================================================================
+   Interactive Equality Panorama (Dotted Info Nodes on Editorial Image)
+   ========================================================================== */
+.panorama-stage {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+  background: #17161e;
+}
+
+.panorama-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  background-image: url('images/equal-ground-panorama.svg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.75rem;
+}
+
+.pano-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pano-dot:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  z-index: 6;
+}
+
+.pano-dot-ring {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-left: -6px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 2px solid rgba(94, 234, 212, 0.65);
+  animation: panoPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.pano-dot.active .pano-dot-ring {
+  border-color: rgba(196, 181, 253, 0.9);
+}
+
+@keyframes panoPulse {
+  0% { transform: translateY(-50%) scale(0.82); opacity: 0.9; }
+  75% { transform: translateY(-50%) scale(1.45); opacity: 0; }
+  100% { transform: translateY(-50%) scale(1.45); opacity: 0; }
+}
+
+.pano-dot-core {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(13, 148, 136, 0.94);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: var(--transition-fast);
+  position: relative;
+  z-index: 2;
+}
+
+.pano-dot.active .pano-dot-core {
+  background: var(--purple-primary);
+  transform: scale(1.14);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.35), 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.pano-dot-label {
+  background: rgba(18, 17, 24, 0.8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: var(--transition-fast);
+}
+
+.pano-dot.active .pano-dot-label {
+  background: #ffffff;
+  color: var(--text-main);
+  border-color: #ffffff;
+}
+
+/* Frosted Editorial Reading Card at Bottom of Panorama */
+.pano-info-card {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  background: rgba(251, 249, 244, 0.94);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: var(--radius-lg);
+  padding: 1.45rem 1.75rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+.pano-info-main {
+  flex: 1;
+}
+
+.pano-info-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.pano-info-tag {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-primary);
+}
+
+.pano-info-source {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.pano-info-stat-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.pano-info-stat {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  color: var(--purple-primary);
+  letter-spacing: -0.03em;
+}
+
+.pano-info-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.pano-info-desc {
+  font-size: 0.9rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 780px;
+}
+
+.btn-pano-next {
+  background: var(--text-main);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+.btn-pano-next:hover {
+  background: var(--teal-primary);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .panorama-canvas {
+    min-height: 480px;
+    padding: 1rem;
+  }
+
+  .pano-dot-label {
+    display: none;
+  }
+
+  .pano-info-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.15rem;
+    gap: 1rem;
+  }
+
+  .btn-pano-next {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
    Act 2: Spacious Editorial Chart Bands & Country Explorer
    ========================================================================== */
 .chart-editorial-band {

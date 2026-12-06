@@ -185,6 +185,87 @@
     </section>
 
     <!-- ==========================================================================
+         Interactive Visual Panorama: Dotted Equality Facts Across an Image Canvas
+         ========================================================================== -->
+    <section id="equality-landscape" class="section-wrapper">
+      <div class="container">
+        <h2 class="section-title">Beyond the Headline: The Full Landscape of Equality</h2>
+        <p class="section-subtitle">
+          Gender inequality reaches far beyond a single statistic. Press any glowing point dotted across the canvas below to uncover how education, unpaid care, healthcare, digital safety, and land rights shape everyday footing.
+        </p>
+
+        <div class="panorama-stage" id="equality-panorama-stage">
+          <!-- Full-Bleed Editorial Image Canvas with Dotted Interactive Nodes -->
+          <div class="panorama-canvas" role="region" aria-label="Interactive Gender Equality Panorama">
+            <!-- Dot 1: Education -->
+            <button type="button" class="pano-dot active" data-pano-index="0" style="left: 15%; top: 30%;" aria-label="Education and Girls Access">
+              <span class="pano-dot-ring"></span>
+              <span class="pano-dot-core">1</span>
+              <span class="pano-dot-label">Education &amp; Access</span>
+            </button>
+
+            <!-- Dot 2: Care Economy -->
+            <button type="button" class="pano-dot" data-pano-index="1" style="left: 33%; top: 56%;" aria-label="Unpaid Care Economy">
+              <span class="pano-dot-ring"></span>
+              <span class="pano-dot-core">2</span>
+              <span class="pano-dot-label">Unpaid Care Work</span>
+            </button>
+
+            <!-- Dot 3: Medical & Health Gap -->
+            <button type="button" class="pano-dot" data-pano-index="2" style="left: 51%; top: 24%;" aria-label="Healthcare and Medical Bias">
+              <span class="pano-dot-ring"></span>
+              <span class="pano-dot-core">3</span>
+              <span class="pano-dot-label">Healthcare Bias</span>
+            </button>
+
+            <!-- Dot 4: Digital Safety -->
+            <button type="button" class="pano-dot" data-pano-index="3" style="left: 69%; top: 52%;" aria-label="Online and Digital Harassment">
+              <span class="pano-dot-ring"></span>
+              <span class="pano-dot-core">4</span>
+              <span class="pano-dot-label">Digital Safety</span>
+            </button>
+
+            <!-- Dot 5: Financial & Land Rights -->
+            <button type="button" class="pano-dot" data-pano-index="4" style="left: 84%; top: 28%;" aria-label="Financial and Land Ownership">
+              <span class="pano-dot-ring"></span>
+              <span class="pano-dot-core">5</span>
+              <span class="pano-dot-label">Land &amp; Capital</span>
+            </button>
+
+            <!-- Dot 6: Shared Prosperity -->
+            <button type="button" class="pano-dot" data-pano-index="5" style="left: 22%; top: 72%;" aria-label="Closing the Gap Benefits Everyone">
+              <span class="pano-dot-ring"></span>
+              <span class="pano-dot-core">6</span>
+              <span class="pano-dot-label">Shared Prosperity</span>
+            </button>
+
+            <!-- Frosted Editorial Insight Reading Card (Pinned cleanly at bottom of panorama) -->
+            <div class="pano-info-card" id="pano-info-card" aria-live="polite">
+              <div class="pano-info-main">
+                <div class="pano-info-meta">
+                  <span class="pano-info-tag" id="pano-info-tag">01 / 06 &bull; Education &amp; Girls' Access</span>
+                  <span class="pano-info-source" id="pano-info-source">UNESCO, 2024</span>
+                </div>
+                <div class="pano-info-stat-row">
+                  <div class="pano-info-stat" id="pano-info-stat">122 Million Girls</div>
+                  <h3 class="pano-info-title" id="pano-info-title">Remain Out of School Worldwide</h3>
+                </div>
+                <p class="pano-info-desc" id="pano-info-desc">
+                  Completing secondary education can double a girl's lifetime earnings, delay child marriage, and improve family health—yet conflict, poverty, and period poverty still lock millions out of classrooms.
+                </p>
+              </div>
+              <div class="pano-info-controls">
+                <button type="button" id="pano-next-btn" class="btn-pano-next">
+                  Next Insight &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
          Act 2: The Macro Data Pulse (Chart.js & Verified Indicators)
          ========================================================================== -->
     <section id="macro-data" class="section-wrapper">

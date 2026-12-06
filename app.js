@@ -26,6 +26,7 @@
     setupCharityFilters();
     setupExhibitionDeck();
     setupEmergencyHelplines();
+    setupEqualityPanorama();
     setupScrollChoreography();
 
     // 1. Initialize 3D Hydrangea Purple Flower Showcase (The Main Background Experience)
@@ -622,6 +623,104 @@
   }
 
   /**
+   * Interactive Dotted Equality Panorama
+   */
+  function setupEqualityPanorama() {
+    const dots = Array.from(document.querySelectorAll('.pano-dot'));
+    const tagEl = document.getElementById('pano-info-tag');
+    const sourceEl = document.getElementById('pano-info-source');
+    const statEl = document.getElementById('pano-info-stat');
+    const titleEl = document.getElementById('pano-info-title');
+    const descEl = document.getElementById('pano-info-desc');
+    const nextBtn = document.getElementById('pano-next-btn');
+
+    if (!dots.length) return;
+
+    const insights = [
+      {
+        tag: '01 / 06 • Education & Girls\' Access',
+        source: 'UNESCO, 2024',
+        stat: '122 Million Girls',
+        title: 'Remain Out of School Worldwide',
+        desc: 'Completing secondary education can double a girl\'s lifetime earnings, delay child marriage, and improve family health—yet conflict, poverty, and period poverty still lock millions out of classrooms.'
+      },
+      {
+        tag: '02 / 06 • The Invisible Care Economy',
+        source: 'Oxfam & ILO, 2024',
+        stat: '$10.8 Trillion',
+        title: 'In Unpaid Care Work Performed Annually by Women',
+        desc: 'Women carry out 76% of all unpaid domestic and caregiving labor globally—more than triple the annual value of the global tech industry—limiting time for paid work, rest, and leadership.'
+      },
+      {
+        tag: '03 / 06 • Healthcare & Medical Bias',
+        source: 'University of Copenhagen / WEF, 2024',
+        stat: '4 Years Longer',
+        title: 'Average Delay in Diagnosing Women Across 700+ Diseases',
+        desc: 'Excluded from many clinical trials until the 1990s, women still spend 25% more of their lives in poor health than men due to underfunded research and dismissed pain symptoms.'
+      },
+      {
+        tag: '04 / 06 • Online & Digital Harassment',
+        source: 'Plan International, 2024',
+        stat: '58% of Young Women',
+        title: 'Have Experienced Online Harassment or Abuse',
+        desc: 'Targeted digital abuse, non-consensual deepfakes, and doxxing silence female students, journalists, and public leaders—pushing women out of online debate and digital economies.'
+      },
+      {
+        tag: '05 / 06 • Financial & Land Ownership',
+        source: 'FAO & World Bank, 2024',
+        stat: 'Under 15%',
+        title: 'Of Agricultural Landholders Globally Are Women',
+        desc: 'Despite producing nearly half the world\'s food, discriminatory inheritance laws and credit barriers deny women equal land titles, financial autonomy, and venture funding (under 2% of global VC).'
+      },
+      {
+        tag: '06 / 06 • Closing the Gap Benefits Everyone',
+        source: 'McKinsey Global Institute',
+        stat: '+$12 Trillion',
+        title: 'Potential Boost to Global GDP Through Gender Parity',
+        desc: 'Equal ground is never zero-sum: when women participate equally in classrooms, boardrooms, and parliaments, societies achieve stronger economies, longer-lasting peace, and healthier families.'
+      }
+    ];
+
+    let activeIdx = 0;
+
+    function selectInsight(index, playSound = false) {
+      if (index < 0 || index >= insights.length) return;
+      activeIdx = index;
+      const item = insights[index];
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+        dot.setAttribute('aria-pressed', String(i === index));
+      });
+
+      if (tagEl) tagEl.textContent = item.tag;
+      if (sourceEl) sourceEl.textContent = item.source;
+      if (statEl) statEl.textContent = item.stat;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+
+      if (playSound && window.SoundFX) {
+        window.SoundFX.playTealChime(430 + index * 45);
+      }
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-pano-index'), 10);
+        selectInsight(idx, true);
+      });
+    });
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        selectInsight((activeIdx + 1) % insights.length, true);
+      });
+    }
+
+    selectInsight(0, false);
+  }
+
+  /**
    * Cinematic Scroll Choreography:
    * - Top reading progress beam
    * - Section spotlight focus (active section crisp, receding sections softly dimmed)
@@ -666,6 +765,7 @@
       '.section-title',
       '.section-subtitle',
       '.globe-showcase-box',
+      '.panorama-stage',
       '.chart-editorial-band',
       '.country-explorer-section',
       '.country-comparator-section',
