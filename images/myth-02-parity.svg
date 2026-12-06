@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3eee6"/>
+      <stop offset="50%" stop-color="#fbf7f0"/>
+      <stop offset="100%" stop-color="#e5dfd5"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="46%">
+      <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#f6efe3" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#e5dfd5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tealBeam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="purpleBeam" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#5b21b6" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="stoneTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3c3c42"/>
+      <stop offset="100%" stop-color="#27272c"/>
+    </linearGradient>
+    <linearGradient id="stoneSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222227"/>
+      <stop offset="100%" stop-color="#141418"/>
+    </linearGradient>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <!-- Warm Alabaster Gallery Wall -->
+  <rect width="600" height="800" fill="url(#wall)"/>
+  <rect x="135" y="0" width="330" height="620" fill="#fffdf9" opacity="0.55"/>
+  <rect width="600" height="800" fill="url(#glow)"/>
+
+  <!-- Atmospheric Teal & Purple Horizon Aura -->
+  <ellipse cx="220" cy="340" rx="180" ry="130" fill="#0d9488" opacity="0.22" filter="url(#softBlur)"/>
+  <ellipse cx="410" cy="300" rx="190" ry="140" fill="#7c3aed" opacity="0.22" filter="url(#softBlur)"/>
+
+  <!-- Balanced Glass & Light Planes (Parity Metaphor) -->
+  <path d="M-20 430 Q180 310 340 365 T620 260 L620 355 Q430 435 280 400 T-20 510 Z" fill="url(#tealBeam)" opacity="0.62"/>
+  <path d="M-20 290 Q200 220 360 300 T620 210 L620 280 Q420 365 260 320 T-20 385 Z" fill="url(#purpleBeam)" opacity="0.58"/>
+
+  <!-- Architectural Stepped Basalt Terraces -->
+  <polygon points="0,590 260,555 260,800 0,800" fill="url(#stoneSide)"/>
+  <polygon points="0,590 260,555 320,575 60,615" fill="url(#stoneTop)"/>
+
+  <polygon points="220,640 600,585 600,800 220,800" fill="url(#stoneSide)"/>
+  <polygon points="220,640 600,585 600,625 275,675" fill="url(#stoneTop)"/>
+
+  <polygon points="90,705 510,660 510,800 90,800" fill="#18181d"/>
+  <polygon points="90,705 510,660 560,685 140,735" fill="#323238"/>
+
+  <!-- Subtle Hairline Balance Axis -->
+  <line x1="110" y1="365" x2="490" y2="365" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="300" cy="365" r="5" fill="#ffffff" opacity="0.75"/>
+</svg>

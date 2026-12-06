@@ -993,7 +993,7 @@ p {
 
 .myth-card-container {
   perspective: 1000px;
-  height: 290px;
+  height: 335px;
   cursor: pointer;
 }
 
@@ -1023,23 +1023,76 @@ p {
   justify-content: space-between;
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-card);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.myth-card-front > *,
+.myth-card-back > * {
+  position: relative;
+  z-index: 2;
+}
+
+.myth-card-front::before,
+.myth-card-back::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity 0.3s ease;
 }
 
 .myth-card-front {
-  background: #ffffff;
+  background-color: #1c1922;
+  border-color: rgba(255, 255, 255, 0.14);
   transition: var(--transition-fast);
+}
+
+.myth-card-front::before {
+  background: linear-gradient(180deg, rgba(16, 14, 22, 0.56) 0%, rgba(16, 14, 22, 0.72) 55%, rgba(14, 12, 18, 0.84) 100%);
 }
 
 .myth-card-front:hover {
   border-color: var(--teal-primary);
-  box-shadow: var(--shadow-hover);
+  box-shadow: 0 16px 36px rgba(24, 21, 19, 0.16);
   transform: translateY(-3px);
 }
 
+.myth-card-front:hover::before {
+  background: linear-gradient(180deg, rgba(16, 14, 22, 0.48) 0%, rgba(16, 14, 22, 0.66) 55%, rgba(14, 12, 18, 0.8) 100%);
+}
+
 .myth-card-back {
-  background: var(--bg-surface);
+  background-color: var(--bg-surface);
   border-color: var(--teal-primary);
   transform: rotateY(180deg);
+}
+
+.myth-card-back::before {
+  background: rgba(251, 249, 244, 0.92);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.myth-bg-1 .myth-card-front,
+.myth-bg-1 .myth-card-back {
+  background-image: url('images/myth-01-autonomy.jpg');
+}
+
+.myth-bg-2 .myth-card-front,
+.myth-bg-2 .myth-card-back {
+  background-image: url('images/myth-02-parity.svg');
+}
+
+.myth-bg-3 .myth-card-front,
+.myth-bg-3 .myth-card-back {
+  background-image: url('images/myth-03-safety.svg');
+}
+
+.myth-bg-4 .myth-card-front,
+.myth-bg-4 .myth-card-back {
+  background-image: url('images/myth-04-solidarity.svg');
 }
 
 .myth-tag {
@@ -1047,38 +1100,48 @@ p {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.25rem 0.55rem;
-  border-radius: var(--radius-sm);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
   display: inline-block;
   align-self: flex-start;
 }
 
 .myth-tag-danger {
-  background: rgba(225, 29, 72, 0.1);
-  color: var(--coral-alert);
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
 }
 
 .myth-tag-success {
-  background: rgba(13, 148, 136, 0.12);
-  color: var(--teal-primary);
+  background: rgba(13, 148, 136, 0.14);
+  color: var(--teal-deep);
 }
 
 .myth-title {
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   font-weight: 700;
-  line-height: 1.4;
-  color: var(--text-main);
+  line-height: 1.42;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 .myth-back-text {
-  font-size: 0.88rem;
-  color: var(--text-body);
-  line-height: 1.6;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.62;
+  font-weight: 500;
 }
 
 .myth-hint {
   font-size: 0.75rem;
   color: var(--text-muted);
+}
+
+.myth-card-front .myth-hint {
+  color: rgba(255, 255, 255, 0.84);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
 }
 
 /* Allyship Checklist Box */

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="twilightSky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#221e2e"/>
+      <stop offset="48%" stop-color="#2c3a44"/>
+      <stop offset="82%" stop-color="#3c464f"/>
+      <stop offset="100%" stop-color="#19181f"/>
+    </linearGradient>
+    <radialGradient id="lampHalo1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8e7" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#fde68a" stop-opacity="0.5"/>
+      <stop offset="62%" stop-color="#14b8a6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampHalo2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.88"/>
+      <stop offset="32%" stop-color="#c4b5fd" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#7c3aed" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="avenueLight" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#141419" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="mistBlur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <!-- Twilight Architectural Sky -->
+  <rect width="600" height="800" fill="url(#twilightSky)"/>
+
+  <!-- Soft Teal & Violet Twilight Mist -->
+  <ellipse cx="160" cy="460" rx="230" ry="150" fill="#0d9488" opacity="0.3" filter="url(#mistBlur)"/>
+  <ellipse cx="450" cy="390" rx="220" ry="150" fill="#7c3aed" opacity="0.28" filter="url(#mistBlur)"/>
+
+  <!-- Minimalist Architectural Silhouettes Flanking Open Avenue -->
+  <rect x="0" y="180" width="125" height="470" fill="#181720" opacity="0.65"/>
+  <rect x="475" y="140" width="125" height="510" fill="#181720" opacity="0.65"/>
+
+  <!-- Warm Streetlamp Halos Illuminating Open Path -->
+  <circle cx="170" cy="235" r="155" fill="url(#lampHalo1)"/>
+  <circle cx="170" cy="235" r="10" fill="#fffdf5"/>
+  <rect x="167" y="245" width="5" height="395" fill="#14141a" opacity="0.7"/>
+
+  <circle cx="430" cy="295" r="145" fill="url(#lampHalo2)"/>
+  <circle cx="430" cy="295" r="8" fill="#fffdf5"/>
+  <rect x="428" y="303" width="4" height="340" fill="#14141a" opacity="0.65"/>
+
+  <circle cx="305" cy="385" r="95" fill="url(#lampHalo1)" opacity="0.65"/>
+  <circle cx="305" cy="385" r="5" fill="#fffdf5" opacity="0.9"/>
+
+  <!-- Wide Open Illuminated Avenue Perspective -->
+  <polygon points="220,540 380,540 600,800 0,800" fill="url(#avenueLight)"/>
+  <line x1="255" y1="540" x2="120" y2="800" stroke="#5eead4" stroke-opacity="0.32" stroke-width="2"/>
+  <line x1="345" y1="540" x2="480" y2="800" stroke="#c4b5fd" stroke-opacity="0.32" stroke-width="2"/>
+</svg>
