@@ -152,9 +152,9 @@ const Flower3D = (function () {
         flowerModel.position.y = -center.y;
         flowerModel.position.z = -center.z;
 
-        // Scale to compact, balanced viewing size in Three.js units (target max dimension ~6.2)
+        // Scale to balanced viewing size in Three.js units (target max dimension ~7.4)
         const maxDim = Math.max(size.x, size.y, size.z) || 1;
-        const scaleFactor = 6.2 / maxDim;
+        const scaleFactor = 7.4 / maxDim;
         flowerGroup.scale.set(scaleFactor, scaleFactor, scaleFactor);
 
         // Enhance materials
@@ -210,9 +210,9 @@ const Flower3D = (function () {
       const phi = Math.acos(-1 + (2 * i) / 45);
       const theta = Math.sqrt(45 * Math.PI) * phi;
       mesh.position.set(
-        Math.cos(theta) * Math.sin(phi) * 2.7,
-        Math.sin(theta) * Math.sin(phi) * 2.7,
-        Math.cos(phi) * 2.7
+        Math.cos(theta) * Math.sin(phi) * 3.2,
+        Math.sin(theta) * Math.sin(phi) * 3.2,
+        Math.cos(phi) * 3.2
       );
       mesh.scale.setScalar(0.7 + Math.random() * 0.6);
       group.add(mesh);
