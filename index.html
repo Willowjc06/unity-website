@@ -115,152 +115,223 @@
     </section>
 
     <!-- ==========================================================================
-         Act 1: The Global Pulse — 3D Earth in Tandem with Live APIs
+         Sticky Scrollytelling Chapter 1: Shared Earth — 3D Globe Focus Sequence
          ========================================================================== -->
-    <section id="global-pulse" class="section-wrapper">
-      <div class="container">
+    <section id="global-pulse" class="section-wrapper scrolly-section">
+      <div class="container scrolly-intro">
         <h2 class="section-title">Shared Earth: Unequal Ground Across Borders</h2>
         <p class="section-subtitle">
-          Gender-based violence and inequality know no borders. Interact with the 3D Earth model operating in direct tandem with the <strong>World Bank Open Data API</strong> and international gender statistics repositories.
+          Scroll smoothly through the story below — the 3D Earth stays pinned in focus and automatically rotates to each continent as regional evidence appears.
         </p>
+      </div>
 
-        <!-- 3D Earth Showcase (Unboxed Editorial View) -->
-        <div class="globe-showcase-box">
-          <div class="globe-header-row">
-            <div>
-              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem;">Live Global Telemetry</h3>
-              <p class="stat-subtext" id="earth-api-ping-badge">
-                <span class="status-indicator status-live"></span> Synced with World Bank Open Data &amp; International Equality Indicators
-              </p>
-            </div>
-            <div class="globe-controls-group">
-              <button id="btn-globe-rotate" class="btn-ctrl" title="Toggle Earth Auto-Rotation">
-                Auto-Spin: ON
-              </button>
-            </div>
+      <div class="scrolly-wrapper" id="earth-scrolly-wrapper">
+        <!-- Pinned Full-Viewport 3D Earth Stage -->
+        <div class="scrolly-sticky-stage scrolly-earth-stage">
+          <div class="scrolly-earth-topbar">
+            <p class="stat-subtext" id="earth-api-ping-badge" style="margin: 0;">
+              <span class="status-indicator status-live"></span> Synced with World Bank Open Data &amp; International Equality Indicators
+            </p>
+            <button id="btn-globe-rotate" class="btn-ctrl" title="Toggle Earth Auto-Rotation">Auto-Spin: ON</button>
           </div>
 
-          <div class="globe-layout">
-            <div id="globe-canvas-container">
-              <div id="globe-loader-status" class="canvas-loader-overlay canvas-skeleton-globe" role="status" aria-live="polite">
-                <div class="skeleton-globe-orb" aria-hidden="true"></div>
-                <div class="canvas-loader-pill">
-                  <div class="canvas-loader-spinner"></div>
-                  <div class="canvas-loader-text">Loading 3D Earth Model (<span id="globe-loader-pct">0%</span>)...</div>
-                </div>
-              </div>
-              <!-- Three.js Earth GLB Model Injected Here -->
-            </div>
-
-            <div class="globe-info-panel">
-              <div class="globe-spot-card">
-                <span class="spot-tag">Selected Geolocation Beacon</span>
-                <h4 id="globe-spot-title" class="spot-title">United Kingdom &amp; Western Europe</h4>
-                <div id="globe-spot-stat" class="spot-stat">14.3% Pay Gap &amp; 58% Mobility Gap</div>
-                <p id="globe-spot-quote" class="spot-quote">
-                  "I listened as a group of women and girls in Liverpool shared their personal safety worries when walking after dark. Violence and fear continue to limit women's freedom every day." — Lillian Greenwood, UK Government
-                </p>
-                <p id="globe-spot-detail" class="spot-detail">
-                  1 in 3 women in the UK have experienced street harassment in public transit or sidewalks in the last 12 months.
-                </p>
-              </div>
-
-              <!-- Quick Region Selector Pills -->
-              <div>
-                <span class="stat-subtext" style="display:block; margin-bottom: 0.5rem; font-weight: 600; color: var(--teal-light);">Jump to Region on 3D Earth:</span>
-                <div class="globe-regions-pills">
-                  <button class="globe-region-pill active" data-index="0">UK &amp; Europe</button>
-                  <button class="globe-region-pill" data-index="1">North America</button>
-                  <button class="globe-region-pill" data-index="2">Sub-Saharan Africa</button>
-                  <button class="globe-region-pill" data-index="3">South Asia</button>
-                  <button class="globe-region-pill" data-index="4">Latin America</button>
-                  <button class="globe-region-pill" data-index="5">East Asia</button>
-                  <button class="globe-region-pill" data-index="6">Oceania</button>
-                </div>
+          <div id="globe-canvas-container" class="scrolly-globe-canvas">
+            <div id="globe-loader-status" class="canvas-loader-overlay canvas-skeleton-globe" role="status" aria-live="polite">
+              <div class="skeleton-globe-orb" aria-hidden="true"></div>
+              <div class="canvas-loader-pill">
+                <div class="canvas-loader-spinner"></div>
+                <div class="canvas-loader-text">Loading 3D Earth Model (<span id="globe-loader-pct">0%</span>)...</div>
               </div>
             </div>
+            <!-- Three.js Earth GLB Model Injected Here -->
           </div>
+
+          <!-- Quick Region Jump Bar Pinned at Bottom Right -->
+          <div class="scrolly-earth-pills-bar">
+            <button class="globe-region-pill active" data-index="0">UK &amp; Europe</button>
+            <button class="globe-region-pill" data-index="1">North America</button>
+            <button class="globe-region-pill" data-index="2">Sub-Saharan Africa</button>
+            <button class="globe-region-pill" data-index="3">South Asia</button>
+            <button class="globe-region-pill" data-index="4">Latin America</button>
+            <button class="globe-region-pill" data-index="5">East Asia</button>
+            <button class="globe-region-pill" data-index="6">Oceania</button>
+          </div>
+        </div>
+
+        <!-- Floating Scrollytelling Narrative Cards Gliding Over Pinned 3D Earth -->
+        <div class="scrolly-steps-column container">
+          <article class="scrolly-step scrolly-card is-active" data-earth-region="0">
+            <span class="spot-tag">01 / 05 &bull; United Kingdom &amp; Western Europe</span>
+            <h3 class="scrolly-card-title">14.3% Pay Gap &amp; 58% Mobility Gap</h3>
+            <p class="spot-quote">
+              "I listened as a group of women and girls in Liverpool shared their personal safety worries when walking after dark. Violence and fear continue to limit women's freedom every day." — Lillian Greenwood, UK Government
+            </p>
+            <p class="scrolly-card-body">
+              1 in 3 women in the UK have experienced street harassment in public transit or sidewalks in the last 12 months, despite strong statutory equality laws on paper.
+            </p>
+          </article>
+
+          <article class="scrolly-step scrolly-card" data-earth-region="1">
+            <span class="spot-tag">02 / 05 &bull; North America</span>
+            <h3 class="scrolly-card-title">16.9% Wage Gap &amp; 81% Public Harassment</h3>
+            <p class="scrolly-card-body">
+              Over 81% of US women report experiencing sexual harassment in public spaces, while women hold 28.7% of national parliamentary seats and face a persistent 16.9% unadjusted wage gap.
+            </p>
+          </article>
+
+          <article class="scrolly-step scrolly-card" data-earth-region="2">
+            <span class="spot-tag">03 / 05 &bull; Sub-Saharan Africa</span>
+            <h3 class="scrolly-card-title">33.0% Lifetime Violence Prevalence</h3>
+            <p class="scrolly-card-body">
+              1 in 3 women experience intimate partner violence alongside heavy unpaid care burdens—yet countries like Rwanda lead the world in parliamentary parity at 61.3% female representation.
+            </p>
+          </article>
+
+          <article class="scrolly-step scrolly-card" data-earth-region="3">
+            <span class="spot-tag">04 / 05 &bull; South Asia</span>
+            <h3 class="scrolly-card-title">35.0% Lifetime Violence &amp; Transit Barriers</h3>
+            <p class="scrolly-card-body">
+              Deep structural norms and public transit intimidation depress formal female workforce participation—making safe public infrastructure and rapid legal accountability vital.
+            </p>
+          </article>
+
+          <article class="scrolly-step scrolly-card" data-earth-region="4">
+            <span class="spot-tag">05 / 05 &bull; Latin America &amp; Caribbean</span>
+            <h3 class="scrolly-card-title">25.0% Partner Violence &amp; Grassroots Resistance</h3>
+            <p class="scrolly-card-body">
+              Facing an acute femicide crisis and a 32% evening safety perception rate, grassroots movements like Ni Una Menos have galvanized historic legal reforms across the continent.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         Interactive Visual Panorama: Dotted Equality Facts Across an Image Canvas
+         Sticky Scrollytelling Chapter 2: Equality Landscape Zoom-and-Focus Panorama
          ========================================================================== -->
-    <section id="equality-landscape" class="section-wrapper">
-      <div class="container">
+    <section id="equality-landscape" class="section-wrapper scrolly-section">
+      <div class="container scrolly-intro">
         <h2 class="section-title">Beyond the Headline: The Full Landscape of Equality</h2>
         <p class="section-subtitle">
-          Gender inequality reaches far beyond a single statistic. Press any glowing point dotted across the canvas below to uncover how education, unpaid care, healthcare, digital safety, and land rights shape everyday footing.
+          Keep scrolling to zoom into six interconnected pillars of Equal Ground — each focal point illuminates in sequence as its story glides into view.
         </p>
+      </div>
 
-        <div class="panorama-stage" id="equality-panorama-stage">
-          <!-- Full-Bleed Editorial Image Canvas with Dotted Interactive Nodes -->
-          <div class="panorama-canvas" role="region" aria-label="Interactive Gender Equality Panorama">
-            <!-- Dot 1: Education -->
-            <button type="button" class="pano-dot active" data-pano-index="0" style="left: 15%; top: 30%;" aria-label="Education and Girls Access">
+      <div class="scrolly-wrapper scrolly-panorama-wrapper" id="panorama-scrolly-wrapper">
+        <!-- Pinned Full-Viewport Zooming Panorama Canvas -->
+        <div class="scrolly-sticky-stage scrolly-pano-stage">
+          <div class="pano-zoom-layer" id="pano-zoom-layer">
+            <button type="button" class="pano-dot active" data-pano-index="0" data-x="16" data-y="32" style="left: 16%; top: 32%;" aria-label="Education and Girls Access">
               <span class="pano-dot-ring"></span>
               <span class="pano-dot-core">1</span>
               <span class="pano-dot-label">Education &amp; Access</span>
             </button>
 
-            <!-- Dot 2: Care Economy -->
-            <button type="button" class="pano-dot" data-pano-index="1" style="left: 33%; top: 56%;" aria-label="Unpaid Care Economy">
+            <button type="button" class="pano-dot" data-pano-index="1" data-x="35" data-y="58" style="left: 35%; top: 58%;" aria-label="Unpaid Care Economy">
               <span class="pano-dot-ring"></span>
               <span class="pano-dot-core">2</span>
               <span class="pano-dot-label">Unpaid Care Work</span>
             </button>
 
-            <!-- Dot 3: Medical & Health Gap -->
-            <button type="button" class="pano-dot" data-pano-index="2" style="left: 51%; top: 24%;" aria-label="Healthcare and Medical Bias">
+            <button type="button" class="pano-dot" data-pano-index="2" data-x="52" data-y="26" style="left: 52%; top: 26%;" aria-label="Healthcare and Medical Bias">
               <span class="pano-dot-ring"></span>
               <span class="pano-dot-core">3</span>
               <span class="pano-dot-label">Healthcare Bias</span>
             </button>
 
-            <!-- Dot 4: Digital Safety -->
-            <button type="button" class="pano-dot" data-pano-index="3" style="left: 69%; top: 52%;" aria-label="Online and Digital Harassment">
+            <button type="button" class="pano-dot" data-pano-index="3" data-x="68" data-y="54" style="left: 68%; top: 54%;" aria-label="Online and Digital Harassment">
               <span class="pano-dot-ring"></span>
               <span class="pano-dot-core">4</span>
               <span class="pano-dot-label">Digital Safety</span>
             </button>
 
-            <!-- Dot 5: Financial & Land Rights -->
-            <button type="button" class="pano-dot" data-pano-index="4" style="left: 84%; top: 28%;" aria-label="Financial and Land Ownership">
+            <button type="button" class="pano-dot" data-pano-index="4" data-x="82" data-y="30" style="left: 82%; top: 30%;" aria-label="Financial and Land Ownership">
               <span class="pano-dot-ring"></span>
               <span class="pano-dot-core">5</span>
               <span class="pano-dot-label">Land &amp; Capital</span>
             </button>
 
-            <!-- Dot 6: Shared Prosperity -->
-            <button type="button" class="pano-dot" data-pano-index="5" style="left: 22%; top: 72%;" aria-label="Closing the Gap Benefits Everyone">
+            <button type="button" class="pano-dot" data-pano-index="5" data-x="26" data-y="72" style="left: 26%; top: 72%;" aria-label="Closing the Gap Benefits Everyone">
               <span class="pano-dot-ring"></span>
               <span class="pano-dot-core">6</span>
               <span class="pano-dot-label">Shared Prosperity</span>
             </button>
-
-            <!-- Frosted Editorial Insight Reading Card (Pinned cleanly at bottom of panorama) -->
-            <div class="pano-info-card" id="pano-info-card" aria-live="polite">
-              <div class="pano-info-main">
-                <div class="pano-info-meta">
-                  <span class="pano-info-tag" id="pano-info-tag">01 / 06 &bull; Education &amp; Girls' Access</span>
-                  <span class="pano-info-source" id="pano-info-source">UNESCO, 2024</span>
-                </div>
-                <div class="pano-info-stat-row">
-                  <div class="pano-info-stat" id="pano-info-stat">122 Million Girls</div>
-                  <h3 class="pano-info-title" id="pano-info-title">Remain Out of School Worldwide</h3>
-                </div>
-                <p class="pano-info-desc" id="pano-info-desc">
-                  Completing secondary education can double a girl's lifetime earnings, delay child marriage, and improve family health—yet conflict, poverty, and period poverty still lock millions out of classrooms.
-                </p>
-              </div>
-              <div class="pano-info-controls">
-                <button type="button" id="pano-next-btn" class="btn-pano-next">
-                  Next Insight &rarr;
-                </button>
-              </div>
-            </div>
           </div>
+        </div>
+
+        <!-- Floating Pop-Up Story Cards Driven by Fluid Scroll -->
+        <div class="scrolly-steps-column scrolly-steps-right container">
+          <article class="scrolly-step scrolly-card pano-story-card is-active" data-pano-step="0">
+            <div class="pano-info-meta">
+              <span class="pano-info-tag">01 / 06 &bull; Education &amp; Girls' Access</span>
+              <span class="pano-info-source">UNESCO, 2024</span>
+            </div>
+            <div class="pano-info-stat">122 Million Girls</div>
+            <h3 class="scrolly-card-title">Remain Out of School Worldwide</h3>
+            <p class="scrolly-card-body">
+              Completing secondary education can double a girl's lifetime earnings, delay child marriage, and improve family health—yet conflict, poverty, and period poverty still lock millions out of classrooms.
+            </p>
+          </article>
+
+          <article class="scrolly-step scrolly-card pano-story-card" data-pano-step="1">
+            <div class="pano-info-meta">
+              <span class="pano-info-tag">02 / 06 &bull; The Invisible Care Economy</span>
+              <span class="pano-info-source">Oxfam &amp; ILO, 2024</span>
+            </div>
+            <div class="pano-info-stat">$10.8 Trillion</div>
+            <h3 class="scrolly-card-title">In Unpaid Care Work Performed Annually by Women</h3>
+            <p class="scrolly-card-body">
+              Women carry out 76% of all unpaid domestic and caregiving labor globally—more than triple the annual value of the global tech industry—limiting time for paid work, rest, and leadership.
+            </p>
+          </article>
+
+          <article class="scrolly-step scrolly-card pano-story-card" data-pano-step="2">
+            <div class="pano-info-meta">
+              <span class="pano-info-tag">03 / 06 &bull; Healthcare &amp; Medical Bias</span>
+              <span class="pano-info-source">Univ. of Copenhagen / WEF, 2024</span>
+            </div>
+            <div class="pano-info-stat">4 Years Longer</div>
+            <h3 class="scrolly-card-title">Average Delay in Diagnosing Women Across 700+ Diseases</h3>
+            <p class="scrolly-card-body">
+              Excluded from many clinical trials until the 1990s, women still spend 25% more of their lives in poor health than men due to underfunded research and dismissed pain symptoms.
+            </p>
+          </article>
+
+          <article class="scrolly-step scrolly-card pano-story-card" data-pano-step="3">
+            <div class="pano-info-meta">
+              <span class="pano-info-tag">04 / 06 &bull; Online &amp; Digital Harassment</span>
+              <span class="pano-info-source">Plan International, 2024</span>
+            </div>
+            <div class="pano-info-stat">58% of Young Women</div>
+            <h3 class="scrolly-card-title">Have Experienced Online Harassment or Abuse</h3>
+            <p class="scrolly-card-body">
+              Targeted digital abuse, non-consensual deepfakes, and doxxing silence female students, journalists, and public leaders—pushing women out of online debate and digital economies.
+            </p>
+          </article>
+
+          <article class="scrolly-step scrolly-card pano-story-card" data-pano-step="4">
+            <div class="pano-info-meta">
+              <span class="pano-info-tag">05 / 06 &bull; Financial &amp; Land Ownership</span>
+              <span class="pano-info-source">FAO &amp; World Bank, 2024</span>
+            </div>
+            <div class="pano-info-stat">Under 15%</div>
+            <h3 class="scrolly-card-title">Of Agricultural Landholders Globally Are Women</h3>
+            <p class="scrolly-card-body">
+              Despite producing nearly half the world's food, discriminatory inheritance laws and credit barriers deny women equal land titles, financial autonomy, and venture funding (under 2% of global VC).
+            </p>
+          </article>
+
+          <article class="scrolly-step scrolly-card pano-story-card" data-pano-step="5">
+            <div class="pano-info-meta">
+              <span class="pano-info-tag">06 / 06 &bull; Closing the Gap Benefits Everyone</span>
+              <span class="pano-info-source">McKinsey Global Institute</span>
+            </div>
+            <div class="pano-info-stat">+$12 Trillion</div>
+            <h3 class="scrolly-card-title">Potential Boost to Global GDP Through Gender Parity</h3>
+            <p class="scrolly-card-body">
+              Equal ground is never zero-sum: when women participate equally in classrooms, boardrooms, and parliaments, societies achieve stronger economies, longer-lasting peace, and healthier families.
+            </p>
+          </article>
         </div>
       </div>
     </section>

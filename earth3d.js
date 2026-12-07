@@ -86,12 +86,12 @@ const Earth3D = (function () {
     if (existingCanvas) existingCanvas.remove();
     container.appendChild(renderer.domElement);
 
-    // 3. OrbitControls
+    // 3. OrbitControls (zoom disabled so sticky scrollytelling flows fluidly)
     if (typeof THREE.OrbitControls !== 'undefined') {
       controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.05;
-      controls.enableZoom = true;
+      controls.enableZoom = false;
       controls.minDistance = 120;
       controls.maxDistance = 350;
       controls.autoRotate = true;

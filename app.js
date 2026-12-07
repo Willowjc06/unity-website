@@ -622,101 +622,108 @@
   }
 
   /**
-   * Interactive Dotted Equality Panorama
+   * Citizen Lab-Style Sticky Scrollytelling:
+   * 1. Pinned 3D Earth automatically swoops & focuses on each continent as narrative cards glide up.
+   * 2. Pinned Equality Panorama smoothly zooms & pans directly onto each dot as story cards enter focus.
    */
   function setupEqualityPanorama() {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // A. Sticky 3D Earth Scrollytelling Steps
+    const earthSteps = Array.from(document.querySelectorAll('.scrolly-step[data-earth-region]'));
+    let activeEarthRegion = -1;
+
+    if (earthSteps.length && 'IntersectionObserver' in window) {
+      const earthObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = parseInt(entry.target.getAttribute('data-earth-region'), 10);
+            if (!isNaN(idx) && idx !== activeEarthRegion) {
+              activeEarthRegion = idx;
+              earthSteps.forEach((s) => s.classList.toggle('is-active', s === entry.target));
+              if (window.Earth3D && typeof window.Earth3D.focusRegion === 'function') {
+                window.Earth3D.focusRegion(idx, true);
+              }
+            }
+          }
+        });
+      }, {
+        rootMargin: '-38% 0px -38% 0px',
+        threshold: 0.05
+      });
+
+      earthSteps.forEach((step) => earthObserver.observe(step));
+    }
+
+    // B. Sticky Zoom-and-Focus Equality Panorama Scrollytelling
+    const zoomLayer = document.getElementById('pano-zoom-layer');
     const dots = Array.from(document.querySelectorAll('.pano-dot'));
-    const tagEl = document.getElementById('pano-info-tag');
-    const sourceEl = document.getElementById('pano-info-source');
-    const statEl = document.getElementById('pano-info-stat');
-    const titleEl = document.getElementById('pano-info-title');
-    const descEl = document.getElementById('pano-info-desc');
-    const nextBtn = document.getElementById('pano-next-btn');
+    const panoSteps = Array.from(document.querySelectorAll('.scrolly-step[data-pano-step]'));
 
-    if (!dots.length) return;
+    if (!zoomLayer || !dots.length || !panoSteps.length) return;
 
-    const insights = [
-      {
-        tag: '01 / 06 • Education & Girls\' Access',
-        source: 'UNESCO, 2024',
-        stat: '122 Million Girls',
-        title: 'Remain Out of School Worldwide',
-        desc: 'Completing secondary education can double a girl\'s lifetime earnings, delay child marriage, and improve family health—yet conflict, poverty, and period poverty still lock millions out of classrooms.'
-      },
-      {
-        tag: '02 / 06 • The Invisible Care Economy',
-        source: 'Oxfam & ILO, 2024',
-        stat: '$10.8 Trillion',
-        title: 'In Unpaid Care Work Performed Annually by Women',
-        desc: 'Women carry out 76% of all unpaid domestic and caregiving labor globally—more than triple the annual value of the global tech industry—limiting time for paid work, rest, and leadership.'
-      },
-      {
-        tag: '03 / 06 • Healthcare & Medical Bias',
-        source: 'University of Copenhagen / WEF, 2024',
-        stat: '4 Years Longer',
-        title: 'Average Delay in Diagnosing Women Across 700+ Diseases',
-        desc: 'Excluded from many clinical trials until the 1990s, women still spend 25% more of their lives in poor health than men due to underfunded research and dismissed pain symptoms.'
-      },
-      {
-        tag: '04 / 06 • Online & Digital Harassment',
-        source: 'Plan International, 2024',
-        stat: '58% of Young Women',
-        title: 'Have Experienced Online Harassment or Abuse',
-        desc: 'Targeted digital abuse, non-consensual deepfakes, and doxxing silence female students, journalists, and public leaders—pushing women out of online debate and digital economies.'
-      },
-      {
-        tag: '05 / 06 • Financial & Land Ownership',
-        source: 'FAO & World Bank, 2024',
-        stat: 'Under 15%',
-        title: 'Of Agricultural Landholders Globally Are Women',
-        desc: 'Despite producing nearly half the world\'s food, discriminatory inheritance laws and credit barriers deny women equal land titles, financial autonomy, and venture funding (under 2% of global VC).'
-      },
-      {
-        tag: '06 / 06 • Closing the Gap Benefits Everyone',
-        source: 'McKinsey Global Institute',
-        stat: '+$12 Trillion',
-        title: 'Potential Boost to Global GDP Through Gender Parity',
-        desc: 'Equal ground is never zero-sum: when women participate equally in classrooms, boardrooms, and parliaments, societies achieve stronger economies, longer-lasting peace, and healthier families.'
-      }
-    ];
+    let activePanoIdx = -1;
 
-    let activeIdx = 0;
-
-    function selectInsight(index, playSound = false) {
-      if (index < 0 || index >= insights.length) return;
-      activeIdx = index;
-      const item = insights[index];
+    function focusPanoramaDot(index) {
+      if (index < 0 || index >= dots.length || index === activePanoIdx) return;
+      activePanoIdx = index;
 
       dots.forEach((dot, i) => {
         dot.classList.toggle('active', i === index);
-        dot.setAttribute('aria-pressed', String(i === index));
+        dot.classList.toggle('is-dimmed', i !== index);
+      });
+      panoSteps.forEach((step, i) => {
+        step.classList.toggle('is-active', i === index);
       });
 
-      if (tagEl) tagEl.textContent = item.tag;
-      if (sourceEl) sourceEl.textContent = item.source;
-      if (statEl) statEl.textContent = item.stat;
-      if (titleEl) titleEl.textContent = item.title;
-      if (descEl) descEl.textContent = item.desc;
+      // Smoothly zoom & pan the pinned panorama right onto the active dot
+      const activeDot = dots[index];
+      const xPct = parseFloat(activeDot.getAttribute('data-x')) || 50;
+      const yPct = parseFloat(activeDot.getAttribute('data-y')) || 50;
 
-      if (playSound && window.SoundFX) {
-        window.SoundFX.playTealChime(430 + index * 45);
+      if (!prefersReducedMotion && window.innerWidth > 768) {
+        const scale = 1.28;
+        // Shift focal dot slightly left of center so it sits cleanly beside the right-hand floating story card
+        const targetX = 36;
+        const targetY = 48;
+        const shiftX = (targetX - xPct) * 0.42;
+        const shiftY = (targetY - yPct) * 0.42;
+        zoomLayer.style.transform = `scale(${scale}) translate3d(${shiftX.toFixed(1)}%, ${shiftY.toFixed(1)}%, 0)`;
+      } else {
+        zoomLayer.style.transform = 'scale(1) translate3d(0, 0, 0)';
       }
     }
 
+    if ('IntersectionObserver' in window) {
+      const panoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = parseInt(entry.target.getAttribute('data-pano-step'), 10);
+            if (!isNaN(idx)) {
+              focusPanoramaDot(idx);
+            }
+          }
+        });
+      }, {
+        rootMargin: '-38% 0px -38% 0px',
+        threshold: 0.05
+      });
+
+      panoSteps.forEach((step) => panoObserver.observe(step));
+    }
+
+    // Clicking any glowing dot smoothly scrolls to its matching story card
     dots.forEach((dot) => {
       dot.addEventListener('click', () => {
         const idx = parseInt(dot.getAttribute('data-pano-index'), 10);
-        selectInsight(idx, true);
+        if (panoSteps[idx]) {
+          panoSteps[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        focusPanoramaDot(idx);
       });
     });
 
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        selectInsight((activeIdx + 1) % insights.length, true);
-      });
-    }
-
-    selectInsight(0, false);
+    focusPanoramaDot(0);
   }
 
   /**
@@ -736,10 +743,8 @@
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Enable gentle proximity section focus snap on desktop
-    if (!prefersReducedMotion && window.innerWidth > 900) {
-      document.documentElement.classList.add('focus-snap-enabled');
-    }
+    // Fluid continuous scrolling (no scroll-snap resistance during sticky scrollytelling)
+    document.documentElement.classList.remove('focus-snap-enabled');
 
     // 2. Tag key editorial blocks for choreographed staggered reveal
     const revealSelectors = [
