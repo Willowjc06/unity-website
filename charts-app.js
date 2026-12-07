@@ -615,21 +615,65 @@ const ChartsApp = (function () {
       return `${codeA} ${rawDiff > 0 ? '+' : ''}${formatted} ${unit} vs ${codeB}`;
     }
 
+    function computeParityScore(d) {
+      // Composite Equal Ground Index (0-100) across all 5 indicators
+      const payScore = Math.max(0, 100 - d.payGap * 2.5);
+      const laborScore = Math.min(100, (d.femaleLabor / 80) * 100);
+      const parlScore = Math.min(100, (d.parliament / 50) * 100);
+      const safetyScore = Math.min(100, d.safetyWalkWomen);
+      const lawScore = d.lawScore || 85.0;
+      return Math.round((payScore + laborScore + parlScore + safetyScore + lawScore) / 5);
+    }
+
+    function setDuelWinner(rowId, aWins, isTie) {
+      const row = document.getElementById(rowId);
+      if (!row) return;
+      row.classList.toggle('leads-a', !isTie && aWins);
+      row.classList.toggle('leads-b', !isTie && !aWins);
+    }
+
     function renderComparison() {
       const codeA = selectA.value;
       const codeB = selectB.value;
       const dataA = countries.find(c => c.code === codeA) || countries[0];
       const dataB = countries.find(c => c.code === codeB) || countries[1];
 
-      // Update live country labels & legend
-      const labelA = document.getElementById('comp-label-a');
-      const labelB = document.getElementById('comp-label-b');
-      const legendA = document.getElementById('comp-legend-name-a');
-      const legendB = document.getElementById('comp-legend-name-b');
-      if (labelA) labelA.textContent = dataA.country;
-      if (labelB) labelB.textContent = dataB.country;
-      if (legendA) legendA.textContent = `${dataA.country} (${dataA.code})`;
-      if (legendB) legendB.textContent = `${dataB.country} (${dataB.code})`;
+      // Update Composite Parity Scores & Live Animated Balance Beam
+      const parityA = computeParityScore(dataA);
+      const parityB = computeParityScore(dataB);
+      const elScoreA = document.getElementById('comp-score-a');
+      const elScoreB = document.getElementById('comp-score-b');
+      const elCodeA = document.getElementById('comp-beam-code-a');
+      const elCodeB = document.getElementById('comp-beam-code-b');
+      const beam = document.getElementById('comp-balance-beam');
+      const verdict = document.getElementById('comp-scale-verdict');
+
+      if (elScoreA) elScoreA.textContent = parityA;
+      if (elScoreB) elScoreB.textContent = parityB;
+      if (elCodeA) elCodeA.textContent = dataA.code;
+      if (elCodeB) elCodeB.textContent = dataB.code;
+
+      const scoreDiff = parityA - parityB;
+      // Tilt beam smoothly toward the stronger parity side (clamped to +/- 14deg)
+      const tiltDeg = Math.max(-14, Math.min(14, -scoreDiff * 0.75));
+      if (beam) {
+        beam.style.transform = `rotate(${tiltDeg.toFixed(1)}deg)`;
+      }
+      if (verdict) {
+        if (Math.abs(scoreDiff) < 1) {
+          verdict.textContent = `Level Footing: ${dataA.country} & ${dataB.country} are tied at ${parityA}/100`;
+        } else if (scoreDiff > 0) {
+          verdict.textContent = `${dataA.country} leads by +${scoreDiff} pts on Equal Ground`;
+        } else {
+          verdict.textContent = `${dataB.country} leads by +${Math.abs(scoreDiff)} pts on Equal Ground`;
+        }
+      }
+
+      // Sync active preset pills
+      document.querySelectorAll('.comp-preset-pill').forEach((pill) => {
+        const match = pill.getAttribute('data-a') === dataA.code && pill.getAttribute('data-b') === dataB.code;
+        pill.classList.toggle('active', match);
+      });
 
       // Pay Gap (Lower is better)
       const diffPay = dataA.payGap - dataB.payGap;
@@ -640,12 +684,13 @@ const ChartsApp = (function () {
       const valPayB = document.getElementById('comp-val-pay-b');
       if (elDeltaPay) {
         elDeltaPay.textContent = formatDelta(dataA.payGap, dataB.payGap, dataA.code, dataB.code, 'pp', 1);
-        elDeltaPay.style.color = diffPay <= 0 ? 'var(--teal-primary)' : 'var(--coral-urgent, #e11d48)';
+        elDeltaPay.style.color = diffPay <= 0 ? 'var(--teal-primary)' : 'var(--purple-primary)';
       }
       if (barPayA) barPayA.style.width = `${Math.min((dataA.payGap / 35) * 100, 100)}%`;
       if (barPayB) barPayB.style.width = `${Math.min((dataB.payGap / 35) * 100, 100)}%`;
-      if (valPayA) valPayA.textContent = `${dataA.country}: ${dataA.payGap}%`;
-      if (valPayB) valPayB.textContent = `${dataB.country}: ${dataB.payGap}%`;
+      if (valPayA) valPayA.textContent = `${dataA.payGap}%`;
+      if (valPayB) valPayB.textContent = `${dataB.payGap}%`;
+      setDuelWinner('duel-row-pay', diffPay < 0, Math.abs(diffPay) < 0.05);
 
       // Female Labor
       const diffLabor = dataA.femaleLabor - dataB.femaleLabor;
@@ -660,8 +705,9 @@ const ChartsApp = (function () {
       }
       if (barLaborA) barLaborA.style.width = `${Math.min(dataA.femaleLabor, 100)}%`;
       if (barLaborB) barLaborB.style.width = `${Math.min(dataB.femaleLabor, 100)}%`;
-      if (valLaborA) valLaborA.textContent = `${dataA.country}: ${dataA.femaleLabor}%`;
-      if (valLaborB) valLaborB.textContent = `${dataB.country}: ${dataB.femaleLabor}%`;
+      if (valLaborA) valLaborA.textContent = `${dataA.femaleLabor}%`;
+      if (valLaborB) valLaborB.textContent = `${dataB.femaleLabor}%`;
+      setDuelWinner('duel-row-labor', diffLabor > 0, Math.abs(diffLabor) < 0.05);
 
       // Parliament
       const diffParl = dataA.parliament - dataB.parliament;
@@ -676,8 +722,9 @@ const ChartsApp = (function () {
       }
       if (barParlA) barParlA.style.width = `${Math.min((dataA.parliament / 65) * 100, 100)}%`;
       if (barParlB) barParlB.style.width = `${Math.min((dataB.parliament / 65) * 100, 100)}%`;
-      if (valParlA) valParlA.textContent = `${dataA.country}: ${dataA.parliament}%`;
-      if (valParlB) valParlB.textContent = `${dataB.country}: ${dataB.parliament}%`;
+      if (valParlA) valParlA.textContent = `${dataA.parliament}%`;
+      if (valParlB) valParlB.textContent = `${dataB.parliament}%`;
+      setDuelWinner('duel-row-parl', diffParl > 0, Math.abs(diffParl) < 0.05);
 
       // Night Safety
       const diffSafety = dataA.safetyWalkWomen - dataB.safetyWalkWomen;
@@ -692,8 +739,9 @@ const ChartsApp = (function () {
       }
       if (barSafetyA) barSafetyA.style.width = `${Math.min(dataA.safetyWalkWomen, 100)}%`;
       if (barSafetyB) barSafetyB.style.width = `${Math.min(dataB.safetyWalkWomen, 100)}%`;
-      if (valSafetyA) valSafetyA.textContent = `${dataA.country}: ${dataA.safetyWalkWomen}%`;
-      if (valSafetyB) valSafetyB.textContent = `${dataB.country}: ${dataB.safetyWalkWomen}%`;
+      if (valSafetyA) valSafetyA.textContent = `${dataA.safetyWalkWomen}%`;
+      if (valSafetyB) valSafetyB.textContent = `${dataB.safetyWalkWomen}%`;
+      setDuelWinner('duel-row-safety', diffSafety > 0, Math.abs(diffSafety) < 0.05);
 
       // Legal Protection
       const scoreA = dataA.lawScore || 85.0;
@@ -710,19 +758,50 @@ const ChartsApp = (function () {
       }
       if (barLawA) barLawA.style.width = `${Math.min(scoreA, 100)}%`;
       if (barLawB) barLawB.style.width = `${Math.min(scoreB, 100)}%`;
-      if (valLawA) valLawA.textContent = `${dataA.country}: ${scoreA}/100`;
-      if (valLawB) valLawB.textContent = `${dataB.country}: ${scoreB}/100`;
+      if (valLawA) valLawA.textContent = `${scoreA}/100`;
+      if (valLawB) valLawB.textContent = `${scoreB}/100`;
+      setDuelWinner('duel-row-law', diffLaw > 0, Math.abs(diffLaw) < 0.05);
     }
 
-    selectA.addEventListener('change', () => {
-      renderComparison();
-      if (window.SoundFX) window.SoundFX.playTealChime(420);
+    selectA.addEventListener('change', renderComparison);
+    selectB.addEventListener('change', renderComparison);
+
+    // Quick Preset Matchups
+    document.querySelectorAll('.comp-preset-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const a = pill.getAttribute('data-a');
+        const b = pill.getAttribute('data-b');
+        if (a) selectA.value = a;
+        if (b) selectB.value = b;
+        renderComparison();
+      });
     });
 
-    selectB.addEventListener('change', () => {
-      renderComparison();
-      if (window.SoundFX) window.SoundFX.playTealChime(500);
-    });
+    // Swap Sides button
+    const swapBtn = document.getElementById('btn-comp-swap');
+    if (swapBtn) {
+      swapBtn.addEventListener('click', () => {
+        const tmp = selectA.value;
+        selectA.value = selectB.value;
+        selectB.value = tmp;
+        renderComparison();
+      });
+    }
+
+    // Surprise Matchup (Randomize two distinct countries)
+    const randBtn = document.getElementById('btn-comp-random');
+    if (randBtn && countries.length >= 2) {
+      randBtn.addEventListener('click', () => {
+        const idxA = Math.floor(Math.random() * countries.length);
+        let idxB = Math.floor(Math.random() * countries.length);
+        while (idxB === idxA) {
+          idxB = Math.floor(Math.random() * countries.length);
+        }
+        selectA.value = countries[idxA].code;
+        selectB.value = countries[idxB].code;
+        renderComparison();
+      });
+    }
 
     renderComparison();
   }
