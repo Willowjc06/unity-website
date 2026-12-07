@@ -21,7 +21,6 @@
     setupSmoothNavigation();
     setupMythBusters();
     setupMythCardTilt();
-    setupAllyshipPledge();
     setupStatCounters();
     setupCharityFilters();
     setupExhibitionDeck();

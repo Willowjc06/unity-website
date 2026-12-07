@@ -154,7 +154,8 @@ const Charts3D = (function () {
   }
 
   /* =========================================================================
-     GRAPH 1: 3D RADIAL CYLINDRICAL AMPHITHEATER (Global Violence Prevalence)
+     GRAPH 1: 360° ROTATING 3D RADIAL AMPHITHEATER (Global Violence Prevalence)
+     Info appears and updates dynamically as each region rotates to the front.
      ========================================================================= */
   function initViolenceRadial3D() {
     const data = window.DataService ? window.DataService.getRegionalViolence() : [];
@@ -162,25 +163,30 @@ const Charts3D = (function () {
 
     const stage = createStage(
       'chart-3d-violence',
-      new THREE.Vector3(0, 8.8, 15.2),
-      new THREE.Vector3(0, 1.4, 0.2)
+      new THREE.Vector3(0, 7.6, 15.8),
+      new THREE.Vector3(0, 1.5, 0)
     );
     if (!stage) return;
     wireReset('btn-reset-3d-violence', stage);
 
-    const hudTitle = document.getElementById('hud-violence-title');
-    const hudDetail = document.getElementById('hud-violence-detail');
+    const spinBtn = document.getElementById('btn-spin-3d-violence');
+    const revealCard = document.getElementById('violence-live-reveal');
+    const revealRegion = document.getElementById('violence-reveal-region');
+    const revealDesc = document.getElementById('violence-reveal-desc');
+    const revealIpv = document.getElementById('violence-reveal-ipv');
+    const revealNpv = document.getElementById('violence-reveal-npv');
+
     const root = new THREE.Group();
     stage.scene.add(root);
 
     // Subtle concentric hairline rings floating directly on warm cream canvas
-    [3.2, 5.4, 7.2].forEach((r, i) => {
-      const ringGeo = new THREE.RingGeometry(r - 0.03, r + 0.03, 64);
+    [3.0, 4.9, 6.6].forEach((r, i) => {
+      const ringGeo = new THREE.RingGeometry(r - 0.035, r + 0.035, 72);
       const ringMat = new THREE.MeshBasicMaterial({
         color: i === 0 ? 0x0d9488 : 0xcbc2b4,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: i === 0 ? 0.45 : 0.65
+        opacity: i === 0 ? 0.5 : 0.6
       });
       const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.rotation.x = -Math.PI / 2;
@@ -205,21 +211,17 @@ const Charts3D = (function () {
     const maxVal = 42;
     const maxH = 5.6;
 
-    // Arrange in an open 210-degree horseshoe arc facing the viewer
-    const startAngle = -Math.PI * 0.85;
-    const endAngle = -Math.PI * 0.15;
-
+    // Distribute all 7 regions evenly around a full 360° 3D carousel ring
     data.forEach((d, idx) => {
-      const t = count > 1 ? idx / (count - 1) : 0.5;
-      const angle = startAngle + t * (endAngle - startAngle);
-      const cosA = Math.cos(angle);
+      const angle = (idx / count) * Math.PI * 2;
       const sinA = Math.sin(angle);
+      const cosA = Math.cos(angle);
 
       const ipv = d.intimatePartnerRate || d.rate;
       const npv = d.nonPartnerRate || 8.0;
 
       // Inner Hydrangea Purple Cylindrical Column (Intimate Partner Violence)
-      const hPurple = Math.max(0.4, (ipv / maxVal) * maxH);
+      const hPurple = Math.max(0.45, (ipv / maxVal) * maxH);
       const geoP = new THREE.CylinderGeometry(0.44, 0.48, hPurple, 28);
       geoP.translate(0, hPurple / 2, 0);
       const matP = new MatClass({
@@ -231,14 +233,14 @@ const Charts3D = (function () {
         ...(THREE.MeshPhysicalMaterial ? { clearcoat: 0.55, clearcoatRoughness: 0.18 } : {})
       });
       const colP = new THREE.Mesh(geoP, matP);
-      colP.position.set(cosA * 4.5, 0, -sinA * 4.5);
+      colP.position.set(sinA * 4.4, 0, cosA * 4.4);
       colP.scale.y = 0.001;
       colP.userData = { idx, item: d, ipv, npv, delay: idx * 0.07 };
       root.add(colP);
       interactiveMeshes.push(colP);
 
       // Outer Survivor Teal Cylindrical Column (Non-Partner Sexual Violence)
-      const hTeal = Math.max(0.35, (npv / maxVal) * maxH);
+      const hTeal = Math.max(0.38, (npv / maxVal) * maxH);
       const geoT = new THREE.CylinderGeometry(0.34, 0.38, hTeal, 28);
       geoT.translate(0, hTeal / 2, 0);
       const matT = new MatClass({
@@ -250,54 +252,91 @@ const Charts3D = (function () {
         ...(THREE.MeshPhysicalMaterial ? { clearcoat: 0.55, clearcoatRoughness: 0.18 } : {})
       });
       const colT = new THREE.Mesh(geoT, matT);
-      colT.position.set(cosA * 5.85, 0, -sinA * 5.85);
+      colT.position.set(sinA * 5.75, 0, cosA * 5.75);
       colT.scale.y = 0.001;
       colT.userData = { idx, item: d, ipv, npv, delay: idx * 0.07 + 0.05 };
       root.add(colT);
       interactiveMeshes.push(colT);
 
-      // Crisp Projected HTML Label directly above the pair
+      // Crisp Projected HTML Label
       const labelEl = document.createElement('button');
       labelEl.type = 'button';
       labelEl.className = 'chart3d-pin-label';
       labelEl.innerHTML = `<span class="pin-name">${shortNames[d.region] || d.region}</span><span class="pin-vals"><em class="v-purple">${ipv}%</em> / <em class="v-teal">${npv}%</em></span>`;
-      labelEl.addEventListener('mouseenter', () => highlightIndex(idx));
-      labelEl.addEventListener('click', () => highlightIndex(idx));
-      labelEl.addEventListener('mouseleave', () => highlightIndex(-1));
+      labelEl.addEventListener('click', () => rotateToRegion(idx));
       stage.labelLayer.appendChild(labelEl);
 
-      const anchor = new THREE.Vector3(cosA * 5.3, hPurple + 0.75, -sinA * 5.3);
-      labelBindings.push({ anchor, el: labelEl, idx, colP, colT });
+      // Local anchor inside rotating root
+      const localAnchor = new THREE.Vector3(sinA * 5.15, hPurple + 0.85, cosA * 5.15);
+      labelBindings.push({ localAnchor, worldAnchor: new THREE.Vector3(), el: labelEl, idx, angle });
     });
 
-    let activeIdx = -1;
-    function highlightIndex(idx) {
-      activeIdx = idx;
-      labelBindings.forEach((b) => b.el.classList.toggle('is-active', b.idx === idx));
-      if (idx === -1) {
-        if (hudTitle) hudTitle.textContent = 'Drag to orbit 3D radial sculpture • Hover any region';
-        if (hudDetail) hudDetail.textContent = 'Purple columns: Intimate Partner Violence  •  Teal columns: Non-Partner Sexual Violence';
-      } else {
-        const d = data[idx];
-        const ipv = d.intimatePartnerRate || d.rate;
-        const npv = d.nonPartnerRate || 8.0;
-        if (hudTitle) hudTitle.textContent = `${d.region}`;
-        if (hudDetail) hudDetail.textContent = `Intimate Partner: ${ipv}%  •  Non-Partner Sexual Violence: ${npv}%`;
-      }
+    let isAutoSpinning = true;
+    let isDragging = false;
+    let focusedIdx = -1;
+
+    if (stage.controls) {
+      stage.controls.addEventListener('start', () => { isDragging = true; });
+      stage.controls.addEventListener('end', () => { isDragging = false; });
     }
 
+    if (spinBtn) {
+      spinBtn.addEventListener('click', () => {
+        isAutoSpinning = !isAutoSpinning;
+        spinBtn.textContent = isAutoSpinning ? 'Pause Spin' : 'Resume Spin';
+      });
+    }
+
+    function rotateToRegion(idx) {
+      const targetRotY = -((idx / count) * Math.PI * 2);
+      // Shortest angular path
+      let diff = targetRotY - root.rotation.y;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      const finalRot = root.rotation.y + diff;
+
+      if (typeof gsap !== 'undefined') {
+        gsap.to(root.rotation, { y: finalRot, duration: 0.9, ease: 'power2.out' });
+      } else {
+        root.rotation.y = finalRot;
+      }
+      updateLiveReveal(idx);
+    }
+
+    function updateLiveReveal(idx) {
+      if (idx === focusedIdx || !data[idx]) return;
+      focusedIdx = idx;
+      const d = data[idx];
+      const ipv = d.intimatePartnerRate || d.rate;
+      const npv = d.nonPartnerRate || 8.0;
+
+      if (revealRegion) revealRegion.textContent = d.region;
+      if (revealDesc) revealDesc.textContent = d.description || 'Verified WHO regional lifetime prevalence data.';
+      if (revealIpv) revealIpv.textContent = `${ipv}%`;
+      if (revealNpv) revealNpv.textContent = `${npv}%`;
+
+      if (revealCard) {
+        revealCard.classList.remove('is-switching');
+        void revealCard.offsetWidth;
+        revealCard.classList.add('is-switching');
+      }
+
+      labelBindings.forEach((b) => b.el.classList.toggle('is-active', b.idx === idx));
+    }
+
+    // Clicking a 3D column rotates that region smoothly to the front
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    stage.renderer.domElement.addEventListener('mousemove', (e) => {
+    stage.renderer.domElement.addEventListener('click', (e) => {
       const rect = stage.renderer.domElement.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, stage.camera);
       const hits = raycaster.intersectObjects(interactiveMeshes, false);
-      highlightIndex(hits.length > 0 ? hits[0].object.userData.idx : -1);
-      stage.renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+      if (hits.length > 0) {
+        rotateToRegion(hits[0].object.userData.idx);
+      }
     }, { passive: true });
-    stage.renderer.domElement.addEventListener('mouseleave', () => highlightIndex(-1), { passive: true });
 
     let isVisible = false;
     let hasAnimated = false;
@@ -310,30 +349,65 @@ const Charts3D = (function () {
       }
     });
 
+    const camDir = new THREE.Vector3();
+    const itemDir = new THREE.Vector3();
+
     function animate() {
       requestAnimationFrame(animate);
       if (!isVisible) return;
 
       const now = performance.now() * 0.001;
+
+      // Gentle continuous 360° rotation unless paused or being dragged
+      if (isAutoSpinning && !isDragging) {
+        root.rotation.y += 0.0038;
+      }
+
+      root.updateMatrixWorld();
+
+      // Find which region is currently rotated closest to the front camera
+      camDir.copy(stage.camera.position).setY(0).normalize();
+      let bestIdx = 0;
+      let bestDot = -Infinity;
+
+      labelBindings.forEach((b) => {
+        b.worldAnchor.copy(b.localAnchor).applyMatrix4(root.matrixWorld);
+        itemDir.set(b.worldAnchor.x, 0, b.worldAnchor.z).normalize();
+        const dot = itemDir.dot(camDir);
+        if (dot > bestDot) {
+          bestDot = dot;
+          bestIdx = b.idx;
+        }
+        // Subtle 3D depth fade for labels rotated toward the back of the ring
+        const depthAlpha = Math.max(0.32, Math.min(1, (dot + 0.55) / 1.35));
+        stage.projectLabel(b.worldAnchor, b.el);
+        if (b.el.style.opacity !== '0') {
+          b.el.style.opacity = b.idx === focusedIdx ? '1' : depthAlpha.toFixed(2);
+        }
+      });
+
+      if (bestIdx !== focusedIdx) {
+        updateLiveReveal(bestIdx);
+      }
+
       if (hasAnimated) {
         const elapsed = now - startTime;
         interactiveMeshes.forEach((m) => {
           const t = Math.max(0, Math.min(1, (elapsed - m.userData.delay) / 0.85));
           m.scale.y = Math.max(0.001, 1 - Math.pow(1 - t, 3));
-          const isAct = m.userData.idx === activeIdx;
-          const targetXZ = isAct ? 1.18 : 1.0;
-          m.scale.x += (targetXZ - m.scale.x) * 0.15;
-          m.scale.z += (targetXZ - m.scale.z) * 0.15;
-          m.material.emissiveIntensity += ((isAct ? 0.38 : 0.06) - m.material.emissiveIntensity) * 0.15;
+          const isFront = m.userData.idx === focusedIdx;
+          const targetXZ = isFront ? 1.22 : 0.94;
+          m.scale.x += (targetXZ - m.scale.x) * 0.12;
+          m.scale.z += (targetXZ - m.scale.z) * 0.12;
+          m.material.emissiveIntensity += ((isFront ? 0.36 : 0.05) - m.material.emissiveIntensity) * 0.12;
         });
       }
 
       if (stage.controls) stage.controls.update();
       stage.renderer.render(stage.scene, stage.camera);
-      labelBindings.forEach((b) => stage.projectLabel(b.anchor, b.el));
     }
     animate();
-    highlightIndex(-1);
+    updateLiveReveal(0);
   }
 
   /* =========================================================================

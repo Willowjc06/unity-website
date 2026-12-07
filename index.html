@@ -275,27 +275,42 @@
           Presented with empirical clarity in survivor teal and purple tones. Sourced directly from WHO, United Nations Women, and World Bank indicators.
         </p>
 
-        <!-- 3D Chart 1 Spotlight: Regional Violence Prevalence -->
-        <div class="chart-editorial-band">
-          <div class="chart-band-narrative">
-            <span class="spot-tag">01 &bull; 3D Prevalence Sculpture</span>
-            <h3 class="chart-card-title">1 in 3: Global Violence Against Women</h3>
-            <p class="chart-card-subtitle">Lifetime prevalence of intimate partner violence (Purple) vs. non-partner sexual violence (Teal) across WHO regions.</p>
-            <p class="chart-band-note">No region or income bracket is exempt—interpersonal violence remains a pervasive global reality across every continent.</p>
-            <div class="chart3d-legend">
-              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-purple"></span>Intimate Partner Violence</span>
-              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-teal"></span>Non-Partner Sexual Violence</span>
+        <!-- 3D Chart 1 Spotlight: Full-Width 360° Rotating Regional Violence Sculpture -->
+        <div class="chart-editorial-showcase">
+          <div class="chart-showcase-top">
+            <div>
+              <span class="spot-tag">01 &bull; 360° Rotating 3D Sculpture</span>
+              <h3 class="chart-card-title">1 in 3: Global Violence Against Women</h3>
             </div>
-          </div>
-          <div class="chart3d-stage">
-            <div class="chart3d-hud">
-              <div class="chart3d-hud-copy">
-                <div id="hud-violence-title" class="chart3d-hud-title">Hover any 3D pillar to inspect regional rates</div>
-                <div id="hud-violence-detail" class="chart3d-hud-detail">Drag to orbit 3D view &bull; Purple: Intimate Partner &bull; Teal: Non-Partner</div>
-              </div>
+            <div class="chart-showcase-controls">
+              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-purple"></span>Intimate Partner</span>
+              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-teal"></span>Non-Partner</span>
+              <button type="button" id="btn-spin-3d-violence" class="btn-chart3d-reset">Pause Spin</button>
               <button type="button" id="btn-reset-3d-violence" class="btn-chart3d-reset">Reset View</button>
             </div>
-            <div id="chart-3d-violence" class="chart3d-canvas" aria-label="Interactive 3D bar chart of global violence against women across WHO regions"></div>
+          </div>
+
+          <div id="chart-3d-violence" class="chart3d-canvas chart3d-canvas-hero" aria-label="Rotating 3D radial chart of global violence against women across WHO regions"></div>
+
+          <!-- Rotation-Driven Live Regional Info Reveal (Updates automatically as the 3D sculpture rotates) -->
+          <div class="violence-live-reveal" id="violence-live-reveal" aria-live="polite">
+            <div class="reveal-region-col">
+              <span class="spot-tag" style="margin-bottom: 0.2rem;">In Front Focus</span>
+              <h4 id="violence-reveal-region" class="reveal-region-name">Sub-Saharan Africa</h4>
+              <p id="violence-reveal-desc" class="reveal-region-desc">
+                Drag or let the 3D ring rotate — regional statistics and context appear automatically as each region turns into view.
+              </p>
+            </div>
+            <div class="reveal-metrics-col">
+              <div class="reveal-metric">
+                <span class="reveal-metric-val v-purple" id="violence-reveal-ipv">33.0%</span>
+                <span class="reveal-metric-lbl">Intimate Partner Violence</span>
+              </div>
+              <div class="reveal-metric">
+                <span class="reveal-metric-val v-teal" id="violence-reveal-npv">11.0%</span>
+                <span class="reveal-metric-lbl">Non-Partner Sexual Violence</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -592,71 +607,6 @@
                 <div class="myth-hint">White Ribbon Campaign Ethos</div>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Everyday Allyship Interactive Checklist -->
-        <div class="allyship-pledge-box">
-          <div class="allyship-header">
-            <div>
-              <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.25rem;">Everyday Allyship: Leveling the Ground Together</h3>
-              <p class="stat-subtext">Check the actions you commit to practicing in your daily routine.</p>
-            </div>
-            <div class="ally-score-wrap">
-              <div class="ally-score-top-row">
-                <div id="ally-score-text" style="font-weight: 700; font-size: 0.92rem; text-align: right; color: var(--teal-vibrant);">0% Commitment</div>
-                <button type="button" id="btn-ally-reset" class="btn-ally-reset" title="Clear all checked commitments" aria-label="Reset Allyship Checklist">Reset</button>
-              </div>
-              <div class="ally-score-bar-bg">
-                <div id="ally-score-bar" class="ally-score-bar-fill"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="ally-checklist">
-            <label class="ally-check-item">
-              <input type="checkbox" class="ally-check-input">
-              <div class="ally-check-content">
-                <h4>Call out casual misogyny and locker-room jokes</h4>
-                <p>Do not remain passive when peers make demeaning comments or share non-consensual media in group chats.</p>
-              </div>
-            </label>
-
-            <label class="ally-check-item">
-              <input type="checkbox" class="ally-check-input">
-              <div class="ally-check-content">
-                <h4>Give space and cross the street at night</h4>
-                <p>When walking behind a woman in the evening, cross to the other side of the road or slow down so you do not impose an intimidating silhouette.</p>
-              </div>
-            </label>
-
-            <label class="ally-check-item">
-              <input type="checkbox" class="ally-check-input">
-              <div class="ally-check-content">
-                <h4>Practice Active Bystander Intervention (The 5 Ds)</h4>
-                <p>Direct, Distract, Delegate, Delay, or Document when witnessing harassment on public transit or sidewalks.</p>
-              </div>
-            </label>
-
-            <label class="ally-check-item">
-              <input type="checkbox" class="ally-check-input">
-              <div class="ally-check-content">
-                <h4>Champion equal pay and salary transparency in your workplace</h4>
-                <p>Support transparent pay audits, mentor junior female colleagues, and advocate for equitable wage bands.</p>
-              </div>
-            </label>
-
-            <label class="ally-check-item">
-              <input type="checkbox" class="ally-check-input">
-              <div class="ally-check-content">
-                <h4>Share the mental load and domestic responsibilities</h4>
-                <p>Proactively manage household planning, childcare, and elderly support rather than waiting to be delegated to.</p>
-              </div>
-            </label>
-          </div>
-
-          <div id="ally-feedback-text" class="ally-feedback-alert">
-            The Journey Begins: Small conscious shifts in everyday habits create safer public spaces for everyone.
           </div>
         </div>
       </div>

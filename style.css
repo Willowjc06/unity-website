@@ -1176,6 +1176,112 @@ html.focus-snap-enabled .chart-editorial-band {
   height: 360px;
 }
 
+/* Full-Width 360° Rotating 3D Showcase (Graph 1 — Unboxed, Info Reveals on Rotation) */
+.chart-editorial-showcase {
+  padding: 2.75rem 0 3.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.chart-showcase-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.chart-showcase-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.chart3d-canvas-hero {
+  height: 460px;
+}
+
+.violence-live-reveal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.violence-live-reveal.is-switching {
+  animation: revealFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes revealFadeIn {
+  from { opacity: 0.35; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal-region-col {
+  flex: 1;
+  min-width: 260px;
+  max-width: 640px;
+}
+
+.reveal-region-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0.2rem 0 0.4rem;
+  letter-spacing: -0.03em;
+}
+
+.reveal-region-desc {
+  font-size: 0.92rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.reveal-metrics-col {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.reveal-metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.reveal-metric-val {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.reveal-metric-val.v-purple {
+  color: var(--purple-primary);
+}
+
+.reveal-metric-val.v-teal {
+  color: var(--teal-primary);
+}
+
+.reveal-metric-lbl {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
 /* Three.js Unboxed Seamless 3D Chart Stages & Projected HTML Labels */
 .chart3d-stage {
   background: transparent;
