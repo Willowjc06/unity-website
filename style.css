@@ -1176,13 +1176,13 @@ html.focus-snap-enabled .chart-editorial-band {
   height: 360px;
 }
 
-/* Three.js Interactive 3D Chart Stages */
+/* Three.js Unboxed Seamless 3D Chart Stages & Projected HTML Labels */
 .chart3d-stage {
-  background: radial-gradient(circle at 50% 32%, #fdfaf4 0%, var(--bg-surface) 100%);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
 }
@@ -1192,9 +1192,10 @@ html.focus-snap-enabled .chart-editorial-band {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem 1.25rem;
-  background: rgba(255, 255, 255, 0.86);
+  padding: 0 0 0.75rem;
+  background: transparent;
   border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 0.25rem;
 }
 
 .chart3d-hud-copy {
@@ -1203,26 +1204,26 @@ html.focus-snap-enabled .chart-editorial-band {
 
 .chart3d-hud-title {
   font-family: var(--font-display);
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--text-main);
   line-height: 1.3;
 }
 
 .chart3d-hud-detail {
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   margin-top: 0.15rem;
 }
 
 .btn-chart3d-reset {
-  background: #ffffff;
+  background: transparent;
   border: 1px solid var(--border-card);
-  color: var(--text-main);
+  color: var(--text-muted);
   font-family: var(--font-body);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 0.35rem 0.75rem;
+  padding: 0.3rem 0.75rem;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
@@ -1232,17 +1233,82 @@ html.focus-snap-enabled .chart-editorial-band {
 .btn-chart3d-reset:hover {
   border-color: var(--teal-primary);
   color: var(--teal-primary);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .chart3d-canvas {
   width: 100%;
-  height: 390px;
+  height: 440px;
   cursor: grab;
   position: relative;
+  overflow: visible;
 }
 
 .chart3d-canvas:active {
   cursor: grabbing;
+}
+
+.chart3d-label-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+}
+
+.chart3d-pin-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  padding: 0.26rem 0.58rem;
+  border-radius: 8px;
+  background: rgba(251, 249, 244, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(24, 21, 19, 0.1);
+  box-shadow: 0 3px 10px rgba(24, 21, 19, 0.06);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chart3d-pin-label .pin-name {
+  font-family: var(--font-body);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.15;
+}
+
+.chart3d-pin-label .pin-vals {
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1.15;
+}
+
+.chart3d-pin-label .v-teal {
+  font-style: normal;
+  color: var(--teal-primary);
+}
+
+.chart3d-pin-label .v-purple {
+  font-style: normal;
+  color: var(--purple-primary);
+}
+
+.chart3d-pin-label:hover,
+.chart3d-pin-label.is-active {
+  background: #ffffff;
+  border-color: var(--teal-primary);
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.2);
+  z-index: 10;
 }
 
 .chart3d-legend {
@@ -1290,13 +1356,25 @@ html.focus-snap-enabled .chart-editorial-band {
 
 @media (max-width: 768px) {
   .chart3d-canvas {
-    height: 300px;
+    height: 330px;
+  }
+
+  .chart3d-pin-label {
+    padding: 0.18rem 0.42rem;
+  }
+
+  .chart3d-pin-label .pin-name {
+    font-size: 0.65rem;
+  }
+
+  .chart3d-pin-label .pin-vals {
+    font-size: 0.58rem;
   }
 
   .chart3d-hud {
     flex-direction: column;
     align-items: flex-start;
-    padding: 0.75rem 1rem;
+    padding: 0 0 0.65rem;
   }
 }
 

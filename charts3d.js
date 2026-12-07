@@ -1,70 +1,30 @@
 /**
  * charts3d.js
- * Three.js Interactive 3D Data Sculptures for Equal Ground.
- * Replaces flat 2D bar charts with tactile, orbitable 3D architectural bar charts
- * styled in Survivor Teal (#0d9488) and Hydrangea Purple (#7c3aed) on warm ivory.
- * Features:
- * - Staggered scroll-triggered 3D pillar growth animation
- * - Smooth OrbitControls 3D rotation (zoom disabled to preserve page scrolling)
- * - Raycast hover spotlight + live frosted HUD telemetry readout
- * - Crisp high-DPI CanvasTexture labels along base and elevation axis
- * - Viewport IntersectionObserver pause/resume for 60fps efficiency
+ * Three distinct, unboxed Three.js 3D data sculptures seamlessly integrated
+ * onto the warm cream canvas of Equal Ground — each with razor-sharp
+ * screen-projected HTML labels so every country, region, and percentage is
+ * immediately readable at any orbit angle.
+ *
+ * 1. Violence Prevalence: 3D Radial Cylindrical Amphitheater (WHO Regions)
+ * 2. Wage Gap & Leadership: 3D Floating Constellation of Spheres & Stems (Economies)
+ * 3. Night Safety Divide: 3D Twin Sculptural Ribbon Waves & Gap Bridges (Countries)
  */
 
 const Charts3D = (function () {
   'use strict';
 
-  const instances = [];
-
-  function createTextTexture(text, opts = {}) {
-    const {
-      width = 256,
-      height = 64,
-      font = '700 24px "Plus Jakarta Sans", sans-serif',
-      color = '#181513',
-      align = 'center'
-    } = opts;
-
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, width, height);
-
-    ctx.font = font;
-    ctx.fillStyle = color;
-    ctx.textAlign = align;
-    ctx.textBaseline = 'middle';
-    const x = align === 'left' ? 8 : align === 'right' ? width - 8 : width / 2;
-    ctx.fillText(text, x, height / 2);
-
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.anisotropy = 4;
-    tex.minFilter = THREE.LinearFilter;
-    return tex;
-  }
-
-  function create3DBarChart(config) {
-    const container = document.getElementById(config.containerId);
+  function createStage(containerId, defaultCamPos, defaultTarget) {
+    const container = document.getElementById(containerId);
     if (!container || typeof THREE === 'undefined') return null;
 
-    const hudTitle = document.getElementById(config.hudTitleId);
-    const hudDetail = document.getElementById(config.hudDetailId);
-    const resetBtn = document.getElementById(config.resetBtnId);
-
     const width = container.clientWidth || 720;
-    const height = container.clientHeight || 420;
+    const height = container.clientHeight || 440;
 
-    // 1. Renderer with graceful WebGL fallback
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch (e) {
-      container.innerHTML = `
-        <div class="chart3d-fallback">
-          <p>3D chart view is unavailable on this device (WebGL disabled).</p>
-        </div>
-      `;
+      container.innerHTML = `<div class="chart3d-fallback"><p>3D visualization unavailable on this device.</p></div>`;
       return null;
     }
 
@@ -72,28 +32,21 @@ const Charts3D = (function () {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputEncoding = THREE.sRGBEncoding || 3001;
     renderer.toneMapping = THREE.ACESFilmicToneMapping || 4;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.1;
     renderer.setClearColor(0x000000, 0);
 
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    // 2. Scene & Camera
+    // Crisp HTML Label Overlay Layer (projects 3D coordinates to razor-sharp DOM labels)
+    const labelLayer = document.createElement('div');
+    labelLayer.className = 'chart3d-label-layer';
+    container.appendChild(labelLayer);
+
     const scene = new THREE.Scene();
-
-    const itemCount = config.items.length;
-    const groupSpacing = config.groupSpacing || 2.55;
-    const totalSpan = (itemCount - 1) * groupSpacing;
-    const maxHeight = 6.8;
-    const maxVal = config.maxValue || 100;
-
-    const defaultCamPos = new THREE.Vector3(0, 6.2, Math.max(15.5, totalSpan * 1.08));
-    const defaultTarget = new THREE.Vector3(0, 2.3, 0);
-
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 200);
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 200);
     camera.position.copy(defaultCamPos);
 
-    // 3. OrbitControls (smooth 3D inspection without blocking vertical scroll)
     let controls = null;
     if (typeof THREE.OrbitControls !== 'undefined') {
       controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -102,241 +55,42 @@ const Charts3D = (function () {
       controls.enableZoom = false;
       controls.enablePan = false;
       controls.target.copy(defaultTarget);
-      controls.minPolarAngle = Math.PI * 0.16;
-      controls.maxPolarAngle = Math.PI * 0.48;
-      controls.minAzimuthAngle = -Math.PI * 0.38;
-      controls.maxAzimuthAngle = Math.PI * 0.38;
+      controls.minPolarAngle = Math.PI * 0.14;
+      controls.maxPolarAngle = Math.PI * 0.49;
       controls.update();
     }
 
-    // 4. Warm Editorial Studio Lighting
-    const hemi = new THREE.HemisphereLight(0xfffdf8, 0xe8dfd1, 1.05);
-    scene.add(hemi);
+    // Warm Editorial Studio Lighting
+    scene.add(new THREE.HemisphereLight(0xfffdf8, 0xe8dfd1, 1.15));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
     keyLight.position.set(10, 18, 14);
     scene.add(keyLight);
 
-    const rimTeal = new THREE.DirectionalLight(0x14b8a6, 0.45);
+    const rimTeal = new THREE.DirectionalLight(0x14b8a6, 0.5);
     rimTeal.position.set(-14, 10, -8);
     scene.add(rimTeal);
 
-    const rimPurple = new THREE.DirectionalLight(0x8b5cf6, 0.38);
+    const rimPurple = new THREE.DirectionalLight(0x8b5cf6, 0.45);
     rimPurple.position.set(14, 8, -10);
     scene.add(rimPurple);
 
-    // 5. Architectural Warm Ivory Plinth Base
-    const chartRoot = new THREE.Group();
-    scene.add(chartRoot);
+    const tempVec = new THREE.Vector3();
 
-    const plinthWidth = totalSpan + 4.2;
-    const plinthDepth = 6.2;
-    const plinthGeo = new THREE.BoxGeometry(plinthWidth, 0.28, plinthDepth);
-    const plinthMat = new THREE.MeshStandardMaterial({
-      color: 0xf0e9dc,
-      roughness: 0.72,
-      metalness: 0.04
-    });
-    const plinth = new THREE.Mesh(plinthGeo, plinthMat);
-    plinth.position.set(0, -0.14, 0.2);
-    chartRoot.add(plinth);
-
-    // Subtle hairline top border on plinth
-    const edgeGeo = new THREE.EdgesGeometry(plinthGeo);
-    const edgeMat = new THREE.LineBasicMaterial({ color: 0xd6cdc0, transparent: true, opacity: 0.85 });
-    const plinthEdges = new THREE.LineSegments(edgeGeo, edgeMat);
-    plinthEdges.position.copy(plinth.position);
-    chartRoot.add(plinthEdges);
-
-    // 6. Back Elevation Reference Rails & Percentage Ticks
-    const tickValues = config.ticks || [0, 25, 50, 75, 100];
-    const backZ = -2.4;
-    tickValues.forEach((val) => {
-      const y = (val / maxVal) * maxHeight;
-      const lineGeo = new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(-plinthWidth / 2 + 0.5, y, backZ),
-        new THREE.Vector3(plinthWidth / 2 - 0.5, y, backZ)
-      ]);
-      const lineMat = new THREE.LineBasicMaterial({
-        color: val === 0 ? 0x9c9286 : 0xd5ccc0,
-        transparent: true,
-        opacity: val === 0 ? 0.6 : 0.75
-      });
-      chartRoot.add(new THREE.Line(lineGeo, lineMat));
-
-      if (val > 0) {
-        const tickTex = createTextTexture(`${val}%`, {
-          width: 128,
-          height: 48,
-          font: '700 22px "Plus Jakarta Sans", sans-serif',
-          color: '#6b645c',
-          align: 'right'
-        });
-        const tickMat = new THREE.MeshBasicMaterial({ map: tickTex, transparent: true, depthWrite: false });
-        const tickPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.52), tickMat);
-        tickPlane.position.set(-plinthWidth / 2 - 0.15, y, backZ);
-        chartRoot.add(tickPlane);
-      }
-    });
-
-    // 7. Build 3D Paired Data Pillars + Axis Labels
-    const bars = [];
-    const MatClass = THREE.MeshPhysicalMaterial || THREE.MeshStandardMaterial;
-    const barW = 0.74;
-    const barD = 0.74;
-
-    config.items.forEach((item, idx) => {
-      const xBase = -totalSpan / 2 + idx * groupSpacing;
-
-      // Series A Pillar (Back-Left / Primary)
-      const hA = Math.max(0.18, (item.valA / maxVal) * maxHeight);
-      const geoA = new THREE.BoxGeometry(barW, hA, barD);
-      geoA.translate(0, hA / 2, 0);
-      const matA = new MatClass({
-        color: config.seriesA.color,
-        emissive: config.seriesA.color,
-        emissiveIntensity: 0.04,
-        roughness: 0.28,
-        metalness: 0.12,
-        ...(THREE.MeshPhysicalMaterial ? { clearcoat: 0.45, clearcoatRoughness: 0.2 } : {})
-      });
-      const meshA = new THREE.Mesh(geoA, matA);
-      meshA.position.set(xBase - 0.42, 0, -0.32);
-      meshA.scale.y = 0.001;
-      meshA.userData = {
-        idx,
-        series: 'A',
-        label: item.fullLabel || item.label,
-        seriesName: config.seriesA.name,
-        value: item.valA,
-        pairText: `${config.seriesA.shortName}: ${item.valA}%  •  ${config.seriesB.shortName}: ${item.valB}%`,
-        note: item.note || '',
-        baseEmissive: 0.04,
-        targetScaleY: 1.0,
-        delay: idx * 0.07
-      };
-      chartRoot.add(meshA);
-      bars.push(meshA);
-
-      // Series B Pillar (Front-Right / Secondary)
-      const hB = Math.max(0.18, (item.valB / maxVal) * maxHeight);
-      const geoB = new THREE.BoxGeometry(barW, hB, barD);
-      geoB.translate(0, hB / 2, 0);
-      const matB = new MatClass({
-        color: config.seriesB.color,
-        emissive: config.seriesB.color,
-        emissiveIntensity: 0.04,
-        roughness: 0.28,
-        metalness: 0.12,
-        ...(THREE.MeshPhysicalMaterial ? { clearcoat: 0.45, clearcoatRoughness: 0.2 } : {})
-      });
-      const meshB = new THREE.Mesh(geoB, matB);
-      meshB.position.set(xBase + 0.42, 0, 0.36);
-      meshB.scale.y = 0.001;
-      meshB.userData = {
-        idx,
-        series: 'B',
-        label: item.fullLabel || item.label,
-        seriesName: config.seriesB.name,
-        value: item.valB,
-        pairText: `${config.seriesA.shortName}: ${item.valA}%  •  ${config.seriesB.shortName}: ${item.valB}%`,
-        note: item.note || '',
-        baseEmissive: 0.04,
-        targetScaleY: 1.0,
-        delay: idx * 0.07 + 0.05
-      };
-      chartRoot.add(meshB);
-      bars.push(meshB);
-
-      // Front Category Label Plane
-      const labelTex = createTextTexture(item.label, {
-        width: 320,
-        height: 76,
-        font: '700 28px "Plus Jakarta Sans", sans-serif',
-        color: '#2c2723',
-        align: 'center'
-      });
-      const labelMat = new THREE.MeshBasicMaterial({ map: labelTex, transparent: true, depthWrite: false });
-      const labelPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 0.56), labelMat);
-      labelPlane.position.set(xBase, 0.04, 2.25);
-      labelPlane.rotation.x = -Math.PI / 2.6;
-      chartRoot.add(labelPlane);
-    });
-
-    // 8. Raycasting Hover & Click Inspection
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2(-10, -10);
-    let hoveredBar = null;
-    let isVisible = false;
-    let hasAnimatedIn = false;
-    let animStartTime = 0;
-
-    function updateHud(bar) {
-      if (!hudTitle || !hudDetail) return;
-      if (!bar) {
-        hudTitle.textContent = config.defaultHudTitle;
-        hudDetail.textContent = config.defaultHudDetail;
+    function projectLabel(anchorVec3, el) {
+      tempVec.copy(anchorVec3).project(camera);
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (tempVec.z > 1) {
+        el.style.opacity = '0';
         return;
       }
-      const d = bar.userData;
-      hudTitle.textContent = `${d.label} — ${d.seriesName}: ${d.value}%`;
-      hudDetail.textContent = d.pairText;
+      const x = (tempVec.x * 0.5 + 0.5) * w;
+      const y = (-tempVec.y * 0.5 + 0.5) * h;
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      el.style.opacity = '1';
     }
 
-    function onPointerMove(e) {
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(bars, false);
-      const nextBar = hits.length > 0 ? hits[0].object : null;
-
-      if (nextBar !== hoveredBar) {
-        hoveredBar = nextBar;
-        renderer.domElement.style.cursor = hoveredBar ? 'pointer' : 'grab';
-        updateHud(hoveredBar);
-      }
-    }
-
-    function onPointerLeave() {
-      hoveredBar = null;
-      renderer.domElement.style.cursor = 'grab';
-      updateHud(null);
-    }
-
-    renderer.domElement.addEventListener('mousemove', onPointerMove, { passive: true });
-    renderer.domElement.addEventListener('mouseleave', onPointerLeave, { passive: true });
-    renderer.domElement.addEventListener('click', onPointerMove, { passive: true });
-
-    // Reset Camera View button
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        if (typeof gsap !== 'undefined') {
-          gsap.to(camera.position, {
-            x: defaultCamPos.x,
-            y: defaultCamPos.y,
-            z: defaultCamPos.z,
-            duration: 0.9,
-            ease: 'power2.out'
-          });
-          if (controls) {
-            gsap.to(controls.target, {
-              x: defaultTarget.x,
-              y: defaultTarget.y,
-              z: defaultTarget.z,
-              duration: 0.9,
-              ease: 'power2.out'
-            });
-          }
-        } else {
-          camera.position.copy(defaultCamPos);
-          if (controls) controls.target.copy(defaultTarget);
-        }
-      });
-    }
-
-    // 9. Resize Handler
     function onResize() {
       const w = container.clientWidth;
       const h = container.clientHeight;
@@ -347,142 +101,604 @@ const Charts3D = (function () {
     }
     window.addEventListener('resize', onResize, false);
 
-    // 10. Visibility Observer (Triggers rise animation & pauses off-screen rendering)
-    if ('IntersectionObserver' in window) {
-      const visObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          isVisible = entry.isIntersecting;
-          if (isVisible && !hasAnimatedIn) {
-            hasAnimatedIn = true;
-            animStartTime = performance.now() * 0.001;
-          }
+    return {
+      container,
+      renderer,
+      scene,
+      camera,
+      controls,
+      labelLayer,
+      defaultCamPos: defaultCamPos.clone(),
+      defaultTarget: defaultTarget.clone(),
+      projectLabel
+    };
+  }
+
+  function wireReset(btnId, stage) {
+    const btn = document.getElementById(btnId);
+    if (!btn || !stage) return;
+    btn.addEventListener('click', () => {
+      if (typeof gsap !== 'undefined') {
+        gsap.to(stage.camera.position, {
+          x: stage.defaultCamPos.x,
+          y: stage.defaultCamPos.y,
+          z: stage.defaultCamPos.z,
+          duration: 0.85,
+          ease: 'power2.out'
         });
-      }, { threshold: 0.12 });
-      visObserver.observe(container);
+        if (stage.controls) {
+          gsap.to(stage.controls.target, {
+            x: stage.defaultTarget.x,
+            y: stage.defaultTarget.y,
+            z: stage.defaultTarget.z,
+            duration: 0.85,
+            ease: 'power2.out'
+          });
+        }
+      } else {
+        stage.camera.position.copy(stage.defaultCamPos);
+        if (stage.controls) stage.controls.target.copy(stage.defaultTarget);
+      }
+    });
+  }
+
+  function observeVisibility(container, onVisChange) {
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => onVisChange(e.isIntersecting));
+      }, { threshold: 0.1 });
+      obs.observe(container);
     } else {
-      isVisible = true;
-      hasAnimatedIn = true;
-      animStartTime = performance.now() * 0.001;
+      onVisChange(true);
+    }
+  }
+
+  /* =========================================================================
+     GRAPH 1: 3D RADIAL CYLINDRICAL AMPHITHEATER (Global Violence Prevalence)
+     ========================================================================= */
+  function initViolenceRadial3D() {
+    const data = window.DataService ? window.DataService.getRegionalViolence() : [];
+    if (!data.length) return;
+
+    const stage = createStage(
+      'chart-3d-violence',
+      new THREE.Vector3(0, 8.8, 15.2),
+      new THREE.Vector3(0, 1.4, 0.2)
+    );
+    if (!stage) return;
+    wireReset('btn-reset-3d-violence', stage);
+
+    const hudTitle = document.getElementById('hud-violence-title');
+    const hudDetail = document.getElementById('hud-violence-detail');
+    const root = new THREE.Group();
+    stage.scene.add(root);
+
+    // Subtle concentric hairline rings floating directly on warm cream canvas
+    [3.2, 5.4, 7.2].forEach((r, i) => {
+      const ringGeo = new THREE.RingGeometry(r - 0.03, r + 0.03, 64);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: i === 0 ? 0x0d9488 : 0xcbc2b4,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: i === 0 ? 0.45 : 0.65
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.02;
+      root.add(ring);
+    });
+
+    const shortNames = {
+      'Sub-Saharan Africa': 'Sub-Saharan Africa',
+      'South Asia': 'South Asia',
+      'Latin America & Caribbean': 'Latin America',
+      'Middle East & North Africa': 'Middle East & N. Africa',
+      'Northern America': 'North America',
+      'Europe & Central Asia': 'Europe & C. Asia',
+      'East Asia & Pacific': 'East Asia & Pacific'
+    };
+
+    const MatClass = THREE.MeshPhysicalMaterial || THREE.MeshStandardMaterial;
+    const interactiveMeshes = [];
+    const labelBindings = [];
+    const count = data.length;
+    const maxVal = 42;
+    const maxH = 5.6;
+
+    // Arrange in an open 210-degree horseshoe arc facing the viewer
+    const startAngle = -Math.PI * 0.85;
+    const endAngle = -Math.PI * 0.15;
+
+    data.forEach((d, idx) => {
+      const t = count > 1 ? idx / (count - 1) : 0.5;
+      const angle = startAngle + t * (endAngle - startAngle);
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+
+      const ipv = d.intimatePartnerRate || d.rate;
+      const npv = d.nonPartnerRate || 8.0;
+
+      // Inner Hydrangea Purple Cylindrical Column (Intimate Partner Violence)
+      const hPurple = Math.max(0.4, (ipv / maxVal) * maxH);
+      const geoP = new THREE.CylinderGeometry(0.44, 0.48, hPurple, 28);
+      geoP.translate(0, hPurple / 2, 0);
+      const matP = new MatClass({
+        color: 0x7c3aed,
+        emissive: 0x7c3aed,
+        emissiveIntensity: 0.06,
+        roughness: 0.24,
+        metalness: 0.12,
+        ...(THREE.MeshPhysicalMaterial ? { clearcoat: 0.55, clearcoatRoughness: 0.18 } : {})
+      });
+      const colP = new THREE.Mesh(geoP, matP);
+      colP.position.set(cosA * 4.5, 0, -sinA * 4.5);
+      colP.scale.y = 0.001;
+      colP.userData = { idx, item: d, ipv, npv, delay: idx * 0.07 };
+      root.add(colP);
+      interactiveMeshes.push(colP);
+
+      // Outer Survivor Teal Cylindrical Column (Non-Partner Sexual Violence)
+      const hTeal = Math.max(0.35, (npv / maxVal) * maxH);
+      const geoT = new THREE.CylinderGeometry(0.34, 0.38, hTeal, 28);
+      geoT.translate(0, hTeal / 2, 0);
+      const matT = new MatClass({
+        color: 0x0d9488,
+        emissive: 0x0d9488,
+        emissiveIntensity: 0.06,
+        roughness: 0.24,
+        metalness: 0.12,
+        ...(THREE.MeshPhysicalMaterial ? { clearcoat: 0.55, clearcoatRoughness: 0.18 } : {})
+      });
+      const colT = new THREE.Mesh(geoT, matT);
+      colT.position.set(cosA * 5.85, 0, -sinA * 5.85);
+      colT.scale.y = 0.001;
+      colT.userData = { idx, item: d, ipv, npv, delay: idx * 0.07 + 0.05 };
+      root.add(colT);
+      interactiveMeshes.push(colT);
+
+      // Crisp Projected HTML Label directly above the pair
+      const labelEl = document.createElement('button');
+      labelEl.type = 'button';
+      labelEl.className = 'chart3d-pin-label';
+      labelEl.innerHTML = `<span class="pin-name">${shortNames[d.region] || d.region}</span><span class="pin-vals"><em class="v-purple">${ipv}%</em> / <em class="v-teal">${npv}%</em></span>`;
+      labelEl.addEventListener('mouseenter', () => highlightIndex(idx));
+      labelEl.addEventListener('click', () => highlightIndex(idx));
+      labelEl.addEventListener('mouseleave', () => highlightIndex(-1));
+      stage.labelLayer.appendChild(labelEl);
+
+      const anchor = new THREE.Vector3(cosA * 5.3, hPurple + 0.75, -sinA * 5.3);
+      labelBindings.push({ anchor, el: labelEl, idx, colP, colT });
+    });
+
+    let activeIdx = -1;
+    function highlightIndex(idx) {
+      activeIdx = idx;
+      labelBindings.forEach((b) => b.el.classList.toggle('is-active', b.idx === idx));
+      if (idx === -1) {
+        if (hudTitle) hudTitle.textContent = 'Drag to orbit 3D radial sculpture • Hover any region';
+        if (hudDetail) hudDetail.textContent = 'Purple columns: Intimate Partner Violence  •  Teal columns: Non-Partner Sexual Violence';
+      } else {
+        const d = data[idx];
+        const ipv = d.intimatePartnerRate || d.rate;
+        const npv = d.nonPartnerRate || 8.0;
+        if (hudTitle) hudTitle.textContent = `${d.region}`;
+        if (hudDetail) hudDetail.textContent = `Intimate Partner: ${ipv}%  •  Non-Partner Sexual Violence: ${npv}%`;
+      }
     }
 
-    // 11. Render Loop
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    stage.renderer.domElement.addEventListener('mousemove', (e) => {
+      const rect = stage.renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, stage.camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      highlightIndex(hits.length > 0 ? hits[0].object.userData.idx : -1);
+      stage.renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+    }, { passive: true });
+    stage.renderer.domElement.addEventListener('mouseleave', () => highlightIndex(-1), { passive: true });
+
+    let isVisible = false;
+    let hasAnimated = false;
+    let startTime = 0;
+    observeVisibility(stage.container, (vis) => {
+      isVisible = vis;
+      if (vis && !hasAnimated) {
+        hasAnimated = true;
+        startTime = performance.now() * 0.001;
+      }
+    });
+
     function animate() {
       requestAnimationFrame(animate);
       if (!isVisible) return;
 
       const now = performance.now() * 0.001;
-
-      if (hasAnimatedIn) {
-        const elapsed = now - animStartTime;
-        bars.forEach((bar) => {
-          const t = Math.max(0, Math.min(1, (elapsed - bar.userData.delay) / 0.85));
-          const ease = 1 - Math.pow(1 - t, 3);
-          const targetY = Math.max(0.001, ease);
-          bar.scale.y = targetY;
-
-          const isHovered = bar === hoveredBar;
-          const targetXZ = isHovered ? 1.12 : 1.0;
-          bar.scale.x += (targetXZ - bar.scale.x) * 0.16;
-          bar.scale.z += (targetXZ - bar.scale.z) * 0.16;
-
-          const targetEmissive = isHovered ? 0.34 : bar.userData.baseEmissive;
-          bar.material.emissiveIntensity += (targetEmissive - bar.material.emissiveIntensity) * 0.16;
+      if (hasAnimated) {
+        const elapsed = now - startTime;
+        interactiveMeshes.forEach((m) => {
+          const t = Math.max(0, Math.min(1, (elapsed - m.userData.delay) / 0.85));
+          m.scale.y = Math.max(0.001, 1 - Math.pow(1 - t, 3));
+          const isAct = m.userData.idx === activeIdx;
+          const targetXZ = isAct ? 1.18 : 1.0;
+          m.scale.x += (targetXZ - m.scale.x) * 0.15;
+          m.scale.z += (targetXZ - m.scale.z) * 0.15;
+          m.material.emissiveIntensity += ((isAct ? 0.38 : 0.06) - m.material.emissiveIntensity) * 0.15;
         });
       }
 
-      if (controls) controls.update();
-      renderer.render(scene, camera);
+      if (stage.controls) stage.controls.update();
+      stage.renderer.render(stage.scene, stage.camera);
+      labelBindings.forEach((b) => stage.projectLabel(b.anchor, b.el));
+    }
+    animate();
+    highlightIndex(-1);
+  }
+
+  /* =========================================================================
+     GRAPH 2: 3D FLOATING SPHERE CONSTELLATION (Wage Gap vs. Leadership)
+     ========================================================================= */
+  function initPayGapConstellation3D() {
+    const raw = window.DataService ? window.DataService.getPayGapComparison() : [];
+    const featured = ['KOR', 'IND', 'JPN', 'ZAF', 'BRA', 'USA', 'GBR', 'SWE']
+      .map((code) => raw.find((c) => c.code === code))
+      .filter(Boolean);
+    if (!featured.length) return;
+
+    const stage = createStage(
+      'chart-3d-paygap',
+      new THREE.Vector3(0, 4.6, 17.2),
+      new THREE.Vector3(0, 2.5, 0)
+    );
+    if (!stage) return;
+    wireReset('btn-reset-3d-paygap', stage);
+
+    const hudTitle = document.getElementById('hud-paygap-title');
+    const hudDetail = document.getElementById('hud-paygap-detail');
+    const root = new THREE.Group();
+    stage.scene.add(root);
+
+    const spacing = 2.15;
+    const span = (featured.length - 1) * spacing;
+    const maxH = 5.6;
+
+    // Minimalist floating horizon baseline wire
+    const baseLineGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-span / 2 - 1.2, 0, 0),
+      new THREE.Vector3(span / 2 + 1.2, 0, 0)
+    ]);
+    root.add(new THREE.Line(baseLineGeo, new THREE.LineBasicMaterial({ color: 0xc2b8a8, transparent: true, opacity: 0.7 })));
+
+    const MatClass = THREE.MeshPhysicalMaterial || THREE.MeshStandardMaterial;
+    const interactiveMeshes = [];
+    const labelBindings = [];
+    const tealPoints = [];
+    const purplePoints = [];
+
+    featured.forEach((c, idx) => {
+      const x = -span / 2 + idx * spacing;
+      const yParl = Math.max(0.6, (c.parliament / 52) * maxH);
+      const yPay = Math.max(0.6, (c.payGap / 35) * maxH);
+
+      tealPoints.push(new THREE.Vector3(x, yParl, -0.75));
+      purplePoints.push(new THREE.Vector3(x, yPay, 0.75));
+
+      // Slender vertical architectural needles to the ground plane
+      const stemTGeo = new THREE.CylinderGeometry(0.03, 0.03, yParl, 8);
+      stemTGeo.translate(0, yParl / 2, 0);
+      const stemT = new THREE.Mesh(stemTGeo, new THREE.MeshBasicMaterial({ color: 0x0d9488, transparent: true, opacity: 0.45 }));
+      stemT.position.set(x, 0, -0.75);
+      root.add(stemT);
+
+      const stemPGeo = new THREE.CylinderGeometry(0.03, 0.03, yPay, 8);
+      stemPGeo.translate(0, yPay / 2, 0);
+      const stemP = new THREE.Mesh(stemPGeo, new THREE.MeshBasicMaterial({ color: 0x7c3aed, transparent: true, opacity: 0.45 }));
+      stemP.position.set(x, 0, 0.75);
+      root.add(stemP);
+
+      // Luminous Survivor Teal Sphere (Women in Parliament %)
+      const rTeal = 0.36 + (c.parliament / 100) * 0.35;
+      const orbT = new THREE.Mesh(
+        new THREE.SphereGeometry(rTeal, 28, 28),
+        new MatClass({
+          color: 0x0d9488,
+          emissive: 0x0d9488,
+          emissiveIntensity: 0.08,
+          roughness: 0.16,
+          metalness: 0.18,
+          ...(THREE.MeshPhysicalMaterial ? { clearcoat: 0.8, clearcoatRoughness: 0.1 } : {})
+        })
+      );
+      orbT.position.set(x, yParl, -0.75);
+      orbT.userData = { idx, item: c, baseY: yParl, phase: idx * 0.7 };
+      root.add(orbT);
+      interactiveMeshes.push(orbT);
+
+      // Luminous Hydrangea Purple Sphere (National Wage Gap %)
+      const rPurple = 0.36 + (c.payGap / 50) * 0.35;
+      const orbP = new THREE.Mesh(
+        new THREE.SphereGeometry(rPurple, 28, 28),
+        new MatClass({
+          color: 0x7c3aed,
+          emissive: 0x7c3aed,
+          emissiveIntensity: 0.08,
+          roughness: 0.16,
+          metalness: 0.18,
+          ...(THREE.MeshPhysicalMaterial ? { clearcoat: 0.8, clearcoatRoughness: 0.1 } : {})
+        })
+      );
+      orbP.position.set(x, yPay, 0.75);
+      orbP.userData = { idx, item: c, baseY: yPay, phase: idx * 0.7 + 1.2 };
+      root.add(orbP);
+      interactiveMeshes.push(orbP);
+
+      // Crisp Projected HTML Label at the base + highest node
+      const shortCountry = c.code === 'GBR' ? 'UK' : c.code === 'USA' ? 'USA' : c.code === 'ZAF' ? 'S. Africa' : c.code === 'KOR' ? 'S. Korea' : c.country;
+      const labelEl = document.createElement('button');
+      labelEl.type = 'button';
+      labelEl.className = 'chart3d-pin-label';
+      labelEl.innerHTML = `<span class="pin-name">${shortCountry}</span><span class="pin-vals"><em class="v-purple">${c.payGap}% gap</em> · <em class="v-teal">${c.parliament}% parl</em></span>`;
+      labelEl.addEventListener('mouseenter', () => highlightIndex(idx));
+      labelEl.addEventListener('click', () => highlightIndex(idx));
+      labelEl.addEventListener('mouseleave', () => highlightIndex(-1));
+      stage.labelLayer.appendChild(labelEl);
+
+      const anchor = new THREE.Vector3(x, Math.max(yParl, yPay) + 1.0, 0);
+      labelBindings.push({ anchor, el: labelEl, idx });
+    });
+
+    // Connect constellation orbs with delicate luminous curves
+    const curveTeal = new THREE.CatmullRomCurve3(tealPoints);
+    root.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(curveTeal.getPoints(64)),
+      new THREE.LineBasicMaterial({ color: 0x0d9488, transparent: true, opacity: 0.45 })
+    ));
+
+    const curvePurple = new THREE.CatmullRomCurve3(purplePoints);
+    root.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(curvePurple.getPoints(64)),
+      new THREE.LineBasicMaterial({ color: 0x7c3aed, transparent: true, opacity: 0.45 })
+    ));
+
+    let activeIdx = -1;
+    function highlightIndex(idx) {
+      activeIdx = idx;
+      labelBindings.forEach((b) => b.el.classList.toggle('is-active', b.idx === idx));
+      if (idx === -1) {
+        if (hudTitle) hudTitle.textContent = 'Drag to orbit 3D constellation • Hover any country';
+        if (hudDetail) hudDetail.textContent = 'Purple spheres: National Unadjusted Wage Gap  •  Teal spheres: Women in Parliament';
+      } else {
+        const c = featured[idx];
+        if (hudTitle) hudTitle.textContent = `${c.country} (${c.code})`;
+        if (hudDetail) hudDetail.textContent = `National Wage Gap: ${c.payGap}%  •  Women in Parliament: ${c.parliament}%`;
+      }
     }
 
-    animate();
-    updateHud(null);
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    stage.renderer.domElement.addEventListener('mousemove', (e) => {
+      const rect = stage.renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, stage.camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      highlightIndex(hits.length > 0 ? hits[0].object.userData.idx : -1);
+      stage.renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+    }, { passive: true });
+    stage.renderer.domElement.addEventListener('mouseleave', () => highlightIndex(-1), { passive: true });
 
-    return { onResize };
+    let isVisible = false;
+    observeVisibility(stage.container, (vis) => { isVisible = vis; });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!isVisible) return;
+
+      const t = performance.now() * 0.0014;
+      interactiveMeshes.forEach((orb) => {
+        const isAct = orb.userData.idx === activeIdx;
+        orb.position.y = orb.userData.baseY + Math.sin(t + orb.userData.phase) * 0.1;
+        const targetS = isAct ? 1.32 : 1.0;
+        orb.scale.x += (targetS - orb.scale.x) * 0.16;
+        orb.scale.y += (targetS - orb.scale.y) * 0.16;
+        orb.scale.z += (targetS - orb.scale.z) * 0.16;
+        orb.material.emissiveIntensity += ((isAct ? 0.45 : 0.08) - orb.material.emissiveIntensity) * 0.16;
+      });
+
+      if (stage.controls) stage.controls.update();
+      stage.renderer.render(stage.scene, stage.camera);
+      labelBindings.forEach((b) => stage.projectLabel(b.anchor, b.el));
+    }
+    animate();
+    highlightIndex(-1);
+  }
+
+  /* =========================================================================
+     GRAPH 3: 3D TWIN SCULPTURAL RIBBON WAVES (Night Safety Perception Divide)
+     ========================================================================= */
+  function initSafetyRibbons3D() {
+    const data = window.DataService ? window.DataService.getStreetSafetyData() : [];
+    if (!data.length) return;
+
+    const stage = createStage(
+      'chart-3d-safety',
+      new THREE.Vector3(-2.8, 5.2, 16.5),
+      new THREE.Vector3(0, 2.6, 0)
+    );
+    if (!stage) return;
+    wireReset('btn-reset-3d-safety', stage);
+
+    const hudTitle = document.getElementById('hud-safety-title');
+    const hudDetail = document.getElementById('hud-safety-detail');
+    const root = new THREE.Group();
+    stage.scene.add(root);
+
+    const spacing = 2.1;
+    const span = (data.length - 1) * spacing;
+    const maxH = 5.6;
+
+    // Build smooth vertical ribbon wall geometry from a 1D array of heights
+    function buildRibbonWall(heights, zPos, colorHex, opacityVal) {
+      const pts = heights.map((h, i) => new THREE.Vector3(-span / 2 + i * spacing, h, zPos));
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const samples = 72;
+      const sampled = curve.getPoints(samples);
+
+      const positions = [];
+      const indices = [];
+      for (let i = 0; i <= samples; i++) {
+        const p = sampled[i];
+        positions.push(p.x, 0, zPos);
+        positions.push(p.x, p.y, zPos);
+      }
+      for (let i = 0; i < samples; i++) {
+        const a = i * 2;
+        const b = a + 1;
+        const c = a + 2;
+        const d = a + 3;
+        indices.push(a, b, c, b, d, c);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        transparent: true,
+        opacity: opacityVal,
+        roughness: 0.35,
+        metalness: 0.08,
+        side: THREE.DoubleSide
+      });
+      const wall = new THREE.Mesh(geo, mat);
+      root.add(wall);
+
+      // Thick luminous top ridge tube
+      const tubeGeo = new THREE.TubeGeometry(curve, 72, 0.09, 10, false);
+      const tubeMat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        emissive: colorHex,
+        emissiveIntensity: 0.2,
+        roughness: 0.25
+      });
+      root.add(new THREE.Mesh(tubeGeo, tubeMat));
+    }
+
+    const menHeights = data.map((d) => (d.maleSafe / 100) * maxH);
+    const womenHeights = data.map((d) => (d.femaleSafe / 100) * maxH);
+
+    // Back Wave: Men Feeling Safe (Hydrangea Purple)
+    buildRibbonWall(menHeights, -1.0, 0x7c3aed, 0.32);
+    // Front Wave: Women Feeling Safe (Survivor Teal)
+    buildRibbonWall(womenHeights, 1.0, 0x0d9488, 0.45);
+
+    const interactiveMeshes = [];
+    const labelBindings = [];
+
+    data.forEach((d, idx) => {
+      const x = -span / 2 + idx * spacing;
+      const yMen = menHeights[idx];
+      const yWomen = womenHeights[idx];
+
+      // Glowing gap bridge connecting Men's wave to Women's wave
+      const bridgeGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(x, yMen, -1.0),
+        new THREE.Vector3(x, yWomen, 1.0)
+      ]);
+      root.add(new THREE.Line(bridgeGeo, new THREE.LineBasicMaterial({ color: 0x181513, transparent: true, opacity: 0.38 })));
+
+      // Node markers on both ridges
+      const nodeM = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 20, 20),
+        new THREE.MeshStandardMaterial({ color: 0x7c3aed, emissive: 0x7c3aed, emissiveIntensity: 0.15, roughness: 0.2 })
+      );
+      nodeM.position.set(x, yMen, -1.0);
+      nodeM.userData = { idx, item: d };
+      root.add(nodeM);
+      interactiveMeshes.push(nodeM);
+
+      const nodeW = new THREE.Mesh(
+        new THREE.SphereGeometry(0.26, 20, 20),
+        new THREE.MeshStandardMaterial({ color: 0x0d9488, emissive: 0x0d9488, emissiveIntensity: 0.18, roughness: 0.2 })
+      );
+      nodeW.position.set(x, yWomen, 1.0);
+      nodeW.userData = { idx, item: d };
+      root.add(nodeW);
+      interactiveMeshes.push(nodeW);
+
+      const shortCountry = d.country === 'United Kingdom' ? 'UK' : d.country === 'United States' ? 'USA' : d.country === 'South Africa' ? 'S. Africa' : d.country;
+      const labelEl = document.createElement('button');
+      labelEl.type = 'button';
+      labelEl.className = 'chart3d-pin-label';
+      labelEl.innerHTML = `<span class="pin-name">${shortCountry}</span><span class="pin-vals"><em class="v-teal">${d.femaleSafe}% W</em> vs <em class="v-purple">${d.maleSafe}% M</em></span>`;
+      labelEl.addEventListener('mouseenter', () => highlightIndex(idx));
+      labelEl.addEventListener('click', () => highlightIndex(idx));
+      labelEl.addEventListener('mouseleave', () => highlightIndex(-1));
+      stage.labelLayer.appendChild(labelEl);
+
+      const anchor = new THREE.Vector3(x, yMen + 0.85, -0.3);
+      labelBindings.push({ anchor, el: labelEl, idx });
+    });
+
+    let activeIdx = -1;
+    function highlightIndex(idx) {
+      activeIdx = idx;
+      labelBindings.forEach((b) => b.el.classList.toggle('is-active', b.idx === idx));
+      if (idx === -1) {
+        if (hudTitle) hudTitle.textContent = 'Drag to orbit 3D safety waves • Hover any country';
+        if (hudDetail) hudDetail.textContent = 'Front Teal wave: Women feeling safe after dark  •  Back Purple wave: Men feeling safe';
+      } else {
+        const d = data[idx];
+        const gap = d.maleSafe - d.femaleSafe;
+        if (hudTitle) hudTitle.textContent = `${d.country} — ${gap} percentage-point safety gap`;
+        if (hudDetail) hudDetail.textContent = `Women: ${d.femaleSafe}% feel safe  •  Men: ${d.maleSafe}% feel safe`;
+      }
+    }
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    stage.renderer.domElement.addEventListener('mousemove', (e) => {
+      const rect = stage.renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, stage.camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      highlightIndex(hits.length > 0 ? hits[0].object.userData.idx : -1);
+      stage.renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+    }, { passive: true });
+    stage.renderer.domElement.addEventListener('mouseleave', () => highlightIndex(-1), { passive: true });
+
+    let isVisible = false;
+    observeVisibility(stage.container, (vis) => { isVisible = vis; });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!isVisible) return;
+
+      interactiveMeshes.forEach((node) => {
+        const isAct = node.userData.idx === activeIdx;
+        const s = isAct ? 1.45 : 1.0;
+        node.scale.x += (s - node.scale.x) * 0.16;
+        node.scale.y += (s - node.scale.y) * 0.16;
+        node.scale.z += (s - node.scale.z) * 0.16;
+        node.material.emissiveIntensity += ((isAct ? 0.55 : 0.16) - node.material.emissiveIntensity) * 0.16;
+      });
+
+      if (stage.controls) stage.controls.update();
+      stage.renderer.render(stage.scene, stage.camera);
+      labelBindings.forEach((b) => stage.projectLabel(b.anchor, b.el));
+    }
+    animate();
+    highlightIndex(-1);
   }
 
   function init() {
     if (typeof THREE === 'undefined' || !window.DataService) return;
-
-    // 1. 3D Violence Prevalence Sculpture (WHO Regions)
-    const violenceRaw = window.DataService.getRegionalViolence();
-    const shortRegionNames = {
-      'Sub-Saharan Africa': 'Sub-Sah. Africa',
-      'South Asia': 'South Asia',
-      'Latin America & Caribbean': 'Latin America',
-      'Middle East & North Africa': 'MENA',
-      'Northern America': 'N. America',
-      'Europe & Central Asia': 'Europe & C. Asia',
-      'East Asia & Pacific': 'East Asia'
-    };
-
-    instances.push(create3DBarChart({
-      containerId: 'chart-3d-violence',
-      hudTitleId: 'hud-violence-title',
-      hudDetailId: 'hud-violence-detail',
-      resetBtnId: 'btn-reset-3d-violence',
-      maxValue: 45,
-      ticks: [0, 15, 30, 45],
-      groupSpacing: 2.55,
-      defaultHudTitle: 'Hover any 3D pillar to inspect regional rates',
-      defaultHudDetail: 'Drag to orbit 3D view  •  Purple: Intimate Partner  •  Teal: Non-Partner Sexual Violence',
-      seriesA: { name: 'Intimate Partner Violence', shortName: 'Partner Violence', color: 0x7c3aed },
-      seriesB: { name: 'Non-Partner Sexual Violence', shortName: 'Non-Partner', color: 0x0d9488 },
-      items: violenceRaw.map((d) => ({
-        label: shortRegionNames[d.region] || d.region,
-        fullLabel: d.region,
-        valA: d.intimatePartnerRate || d.rate,
-        valB: d.nonPartnerRate || 8.0
-      }))
-    }));
-
-    // 2. 3D Wage Disparity & Leadership Sculpture (Key Economies)
-    const payRaw = window.DataService.getPayGapComparison();
-    const featuredCodes = ['KOR', 'IND', 'JPN', 'ZAF', 'BRA', 'USA', 'GBR', 'SWE'];
-    const paySelected = featuredCodes
-      .map((code) => payRaw.find((c) => c.code === code))
-      .filter(Boolean);
-
-    instances.push(create3DBarChart({
-      containerId: 'chart-3d-paygap',
-      hudTitleId: 'hud-paygap-title',
-      hudDetailId: 'hud-paygap-detail',
-      resetBtnId: 'btn-reset-3d-paygap',
-      maxValue: 55,
-      ticks: [0, 15, 30, 45],
-      groupSpacing: 2.35,
-      defaultHudTitle: 'Hover any 3D pillar to compare wage gap & leadership',
-      defaultHudDetail: 'Drag to orbit 3D view  •  Purple: National Wage Gap  •  Teal: Women in Parliament',
-      seriesA: { name: 'National Unadjusted Wage Gap', shortName: 'Wage Gap', color: 0x7c3aed },
-      seriesB: { name: 'Women in National Parliament', shortName: 'Parliament', color: 0x0d9488 },
-      items: paySelected.map((c) => ({
-        label: c.code === 'GBR' ? 'UK' : c.code === 'USA' ? 'USA' : c.code === 'ZAF' ? 'S. Africa' : c.code === 'KOR' ? 'S. Korea' : c.country,
-        fullLabel: c.country,
-        valA: c.payGap,
-        valB: c.parliament
-      }))
-    }));
-
-    // 3. 3D Night Safety Perception Divide Sculpture
-    const safetyRaw = window.DataService.getStreetSafetyData();
-    instances.push(create3DBarChart({
-      containerId: 'chart-3d-safety',
-      hudTitleId: 'hud-safety-title',
-      hudDetailId: 'hud-safety-detail',
-      resetBtnId: 'btn-reset-3d-safety',
-      maxValue: 100,
-      ticks: [0, 25, 50, 75, 100],
-      groupSpacing: 2.35,
-      defaultHudTitle: 'Hover any 3D pillar to inspect the evening safety divide',
-      defaultHudDetail: 'Drag to orbit 3D view  •  Teal: Women Feeling Safe  •  Purple: Men Feeling Safe',
-      seriesA: { name: 'Women Feeling Safe After Dark', shortName: 'Women', color: 0x0d9488 },
-      seriesB: { name: 'Men Feeling Safe After Dark', shortName: 'Men', color: 0x7c3aed },
-      items: safetyRaw.map((d) => ({
-        label: d.country === 'United Kingdom' ? 'UK' : d.country === 'United States' ? 'USA' : d.country === 'South Africa' ? 'S. Africa' : d.country,
-        fullLabel: d.country,
-        valA: d.femaleSafe,
-        valB: d.maleSafe
-      }))
-    }));
+    initViolenceRadial3D();
+    initPayGapConstellation3D();
+    initSafetyRibbons3D();
   }
 
   return { init };
