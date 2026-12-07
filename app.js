@@ -23,7 +23,6 @@
     setupMythCardTilt();
     setupStatCounters();
     setupCharityFilters();
-    setupExhibitionDeck();
     setupEmergencyHelplines();
     setupEqualityPanorama();
     setupScrollChoreography();
