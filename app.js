@@ -39,7 +39,12 @@
       window.Earth3D.init();
     }
 
-    // 3. Initialize Chart.js Data Visualizations
+    // 3. Initialize Three.js 3D Data Visualizations
+    if (window.Charts3D && typeof window.Charts3D.init === 'function') {
+      window.Charts3D.init();
+    }
+
+    // 4. Initialize Country Explorer & Dual-Country Comparator
     if (window.ChartsApp && typeof window.ChartsApp.init === 'function') {
       window.ChartsApp.init();
     }

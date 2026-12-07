@@ -275,16 +275,27 @@
           Presented with empirical clarity in survivor teal and purple tones. Sourced directly from WHO, United Nations Women, and World Bank indicators.
         </p>
 
-        <!-- Chart 1 Spotlight: Regional Violence Prevalence -->
+        <!-- 3D Chart 1 Spotlight: Regional Violence Prevalence -->
         <div class="chart-editorial-band">
           <div class="chart-band-narrative">
-            <span class="spot-tag">01 &bull; Prevalence Metric</span>
+            <span class="spot-tag">01 &bull; 3D Prevalence Sculpture</span>
             <h3 class="chart-card-title">1 in 3: Global Violence Against Women</h3>
             <p class="chart-card-subtitle">Lifetime prevalence of intimate partner violence (Purple) vs. non-partner sexual violence (Teal) across WHO regions.</p>
             <p class="chart-band-note">No region or income bracket is exempt—interpersonal violence remains a pervasive global reality across every continent.</p>
+            <div class="chart3d-legend">
+              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-purple"></span>Intimate Partner Violence</span>
+              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-teal"></span>Non-Partner Sexual Violence</span>
+            </div>
           </div>
-          <div class="chart-canvas-wrap chart-canvas-tall">
-            <canvas id="chart-violence-canvas"></canvas>
+          <div class="chart3d-stage">
+            <div class="chart3d-hud">
+              <div class="chart3d-hud-copy">
+                <div id="hud-violence-title" class="chart3d-hud-title">Hover any 3D pillar to inspect regional rates</div>
+                <div id="hud-violence-detail" class="chart3d-hud-detail">Drag to orbit 3D view &bull; Purple: Intimate Partner &bull; Teal: Non-Partner</div>
+              </div>
+              <button type="button" id="btn-reset-3d-violence" class="btn-chart3d-reset">Reset View</button>
+            </div>
+            <div id="chart-3d-violence" class="chart3d-canvas" aria-label="Interactive 3D bar chart of global violence against women across WHO regions"></div>
           </div>
         </div>
 
@@ -330,16 +341,27 @@
           </div>
         </div>
 
-        <!-- Chart 2 Spotlight: The Gender Pay & Leadership Gap -->
+        <!-- 3D Chart 2 Spotlight: The Gender Pay & Leadership Gap -->
         <div class="chart-editorial-band">
           <div class="chart-band-narrative">
-            <span class="spot-tag">02 &bull; Economic &amp; Power Parity</span>
+            <span class="spot-tag">02 &bull; 3D Economic &amp; Power Parity</span>
             <h3 class="chart-card-title">Wage Disparity &amp; Leadership Representation</h3>
             <p class="chart-card-subtitle">Benchmarking national unadjusted Gender Wage Gaps (%) against female parliamentary representation across representative economies.</p>
             <p class="chart-band-note">Economic inequality and underrepresentation in decision-making reinforce one another across both developed and emerging economies.</p>
+            <div class="chart3d-legend">
+              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-purple"></span>National Wage Gap (%)</span>
+              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-teal"></span>Women in Parliament (%)</span>
+            </div>
           </div>
-          <div class="chart-canvas-wrap chart-canvas-tall">
-            <canvas id="chart-paygap-canvas"></canvas>
+          <div class="chart3d-stage">
+            <div class="chart3d-hud">
+              <div class="chart3d-hud-copy">
+                <div id="hud-paygap-title" class="chart3d-hud-title">Hover any 3D pillar to compare wage gap &amp; leadership</div>
+                <div id="hud-paygap-detail" class="chart3d-hud-detail">Drag to orbit 3D view &bull; Purple: Wage Gap &bull; Teal: Women in Parliament</div>
+              </div>
+              <button type="button" id="btn-reset-3d-paygap" class="btn-chart3d-reset">Reset View</button>
+            </div>
+            <div id="chart-3d-paygap" class="chart3d-canvas" aria-label="Interactive 3D bar chart comparing gender wage gap and female parliamentary representation"></div>
           </div>
         </div>
 
@@ -462,66 +484,27 @@
           </div>
         </div>
 
-        <!-- Chart 3 Spotlight: Street Safety Perception Gap -->
+        <!-- 3D Chart 3 Spotlight: Street Safety Perception Gap -->
         <div class="chart-editorial-band">
           <div class="chart-band-narrative">
-            <span class="spot-tag">03 &bull; Public Mobility Divide</span>
+            <span class="spot-tag">03 &bull; 3D Public Mobility Divide</span>
             <h3 class="chart-card-title">Night Safety Perception Divide</h3>
             <p class="chart-card-subtitle">Empirical comparison of women (Teal) vs. men (Purple) feeling safe walking in public after dark (Gallup &amp; ONS).</p>
             <p class="chart-band-note">Across every surveyed nation, women experience a sharp evening safety gap—reflecting the daily cost of unaddressed street harassment.</p>
-          </div>
-          <div class="chart-canvas-wrap chart-canvas-tall">
-            <canvas id="chart-safety-canvas"></canvas>
-          </div>
-        </div>
-
-        <!-- Chart 4 Spotlight: Safety & Justice Index -->
-        <div class="chart-editorial-band">
-          <div class="chart-band-narrative">
-            <span class="spot-tag">04 &bull; Legal Frameworks vs. Reality</span>
-            <h3 class="chart-card-title">Statutory Protections vs. Lived Reality</h3>
-            <p class="chart-card-subtitle">World Bank Women, Business &amp; Law Index (0&ndash;100) benchmarked against female evening safety perceptions (%).</p>
-            <p class="chart-band-note">Even where statutory legal protections score above 90/100 on paper, lived public safety lags far behind without cultural accountability.</p>
-          </div>
-          <div class="chart-canvas-wrap chart-canvas-tall">
-            <canvas id="chart-justice-canvas"></canvas>
-          </div>
-        </div>
-
-        <!-- Longitudinal Progress Timeline (Unboxed) -->
-        <div class="timeline-open-section">
-          <div class="timeline-header">
-            <div>
-              <span class="spot-tag" style="color: var(--teal-vibrant);">Longitudinal Parity Telemetry</span>
-              <h3 style="font-size: 1.35rem; font-weight: 700; margin-top: 0.25rem;">20-Year Retrospective (2004 &ndash; 2024)</h3>
-              <p class="stat-subtext">Observe how fundamental indicators of gender parity have progressed, stagnated, or accelerated over two decades.</p>
-            </div>
-            <div class="slider-year-badge">
-              Year: <span id="timeline-year-display">2024</span>
+            <div class="chart3d-legend">
+              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-teal"></span>Women Feeling Safe After Dark</span>
+              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-purple"></span>Men Feeling Safe After Dark</span>
             </div>
           </div>
-
-          <div class="timeline-slider-controls">
-            <div class="slider-label-row">
-              <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">Milestone Timeline:</span>
-              <span style="font-size: 0.82rem; color: var(--teal-light); font-weight: 600;">20-Year Empirical Progression</span>
+          <div class="chart3d-stage">
+            <div class="chart3d-hud">
+              <div class="chart3d-hud-copy">
+                <div id="hud-safety-title" class="chart3d-hud-title">Hover any 3D pillar to inspect the evening safety divide</div>
+                <div id="hud-safety-detail" class="chart3d-hud-detail">Drag to orbit 3D view &bull; Teal: Women &bull; Purple: Men</div>
+              </div>
+              <button type="button" id="btn-reset-3d-safety" class="btn-chart3d-reset">Reset View</button>
             </div>
-            <input type="range" id="sdg-time-slider" class="sdg-slider-input" min="0" max="4" step="1" value="4" aria-label="Gender Parity Timeline Year Slider">
-            <div class="slider-ticks-row">
-              <span>2004</span>
-              <span>2009</span>
-              <span>2014</span>
-              <span>2019</span>
-              <span>2024</span>
-            </div>
-          </div>
-
-          <div id="timeline-note-display" class="timeline-milestone-card">
-            2024 Current Telemetry: Legal protections have climbed to 77.9/100, but evening public safety and equal pay require intensified male allyship.
-          </div>
-
-          <div class="chart-canvas-wrap" style="height: 340px;">
-            <canvas id="chart-timeline-canvas"></canvas>
+            <div id="chart-3d-safety" class="chart3d-canvas" aria-label="Interactive 3D bar chart comparing women and men feeling safe walking alone after dark"></div>
           </div>
         </div>
       </div>
@@ -1003,9 +986,10 @@
   <!-- Data Services -->
   <script src="data-service.js"></script>
 
-  <!-- 3D Interactive Model Visualizers -->
+  <!-- 3D Interactive Model Visualizers & 3D Charts -->
   <script src="flower3d.js"></script>
   <script src="earth3d.js"></script>
+  <script src="charts3d.js"></script>
 
   <!-- Data Analytics & Master Application Controller -->
   <script src="charts-app.js"></script>
