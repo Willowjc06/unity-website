@@ -657,6 +657,67 @@
       earthSteps.forEach((step) => earthObserver.observe(step));
     }
 
+    // 1b. Sticky Zoom-and-Focus Equality Panorama Scrollytelling
+    const zoomLayer = document.getElementById('pano-zoom-layer');
+    const panoDots = Array.from(document.querySelectorAll('.pano-dot'));
+    const panoSteps = Array.from(document.querySelectorAll('.scrolly-step[data-pano-step]'));
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (zoomLayer && panoDots.length && panoSteps.length) {
+      let activePanoIdx = -1;
+
+      function focusPanoramaDot(index) {
+        if (index < 0 || index >= panoDots.length || index === activePanoIdx) return;
+        activePanoIdx = index;
+
+        panoDots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === index);
+          dot.classList.toggle('is-dimmed', i !== index);
+        });
+        panoSteps.forEach((step, i) => {
+          step.classList.toggle('is-active', i === index);
+        });
+
+        const activeDot = panoDots[index];
+        const xPct = parseFloat(activeDot.getAttribute('data-x')) || 50;
+        const yPct = parseFloat(activeDot.getAttribute('data-y')) || 50;
+
+        if (!prefersReducedMotion && window.innerWidth > 768) {
+          const scale = 1.28;
+          const shiftX = (36 - xPct) * 0.42;
+          const shiftY = (48 - yPct) * 0.42;
+          zoomLayer.style.transform = `scale(${scale}) translate3d(${shiftX.toFixed(1)}%, ${shiftY.toFixed(1)}%, 0)`;
+        } else {
+          zoomLayer.style.transform = 'scale(1) translate3d(0, 0, 0)';
+        }
+      }
+
+      const panoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = parseInt(entry.target.getAttribute('data-pano-step'), 10);
+            if (!isNaN(idx)) {
+              focusPanoramaDot(idx);
+            }
+          }
+        });
+      }, focusBand);
+
+      panoSteps.forEach((step) => panoObserver.observe(step));
+
+      panoDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = parseInt(dot.getAttribute('data-pano-index'), 10);
+          if (panoSteps[idx]) {
+            panoSteps[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          focusPanoramaDot(idx);
+        });
+      });
+
+      focusPanoramaDot(0);
+    }
+
     // 2. Smooth Focus Pop-In for Data Showcase Blocks
     const focusBlocks = Array.from(document.querySelectorAll('.scrolly-focus-block'));
     if (focusBlocks.length) {
