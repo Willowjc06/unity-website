@@ -24,6 +24,7 @@
     setupStatCounters();
     setupCharityFilters();
     setupEmergencyHelplines();
+    setupStickyScrollytelling();
     setupScrollChoreography();
 
     // 1. Initialize 3D Hydrangea Purple Flower Showcase (The Main Background Experience)
@@ -581,6 +582,7 @@
     }
 
     selectHelpline(activeHelpline.id);
+    window._equalGroundSelectHelpline = selectHelpline;
   }
 
   /**
@@ -620,18 +622,23 @@
   }
 
   /**
-   * Citizen Lab-Style Sticky Scrollytelling:
-   * 1. Pinned 3D Earth automatically swoops & focuses on each continent as narrative cards glide up.
-   * 2. Pinned Equality Panorama smoothly zooms & pans directly onto each dot as story cards enter focus.
+   * Full-Page Citizen Lab-Style Sticky Scrollytelling:
+   * Continues fluid pinned-stage scrollytelling from the 3D Earth all the way through
+   * The Data (pinned Big Seesaw), Myths & Reality, Emergency Helplines, and Take Action.
    */
-  function setupEqualityPanorama() {
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setupStickyScrollytelling() {
+    if (!('IntersectionObserver' in window)) return;
 
-    // A. Sticky 3D Earth Scrollytelling Steps
+    const focusBand = {
+      rootMargin: '-38% 0px -38% 0px',
+      threshold: 0.05
+    };
+
+    // 1. Sticky 3D Earth Scrollytelling Steps
     const earthSteps = Array.from(document.querySelectorAll('.scrolly-step[data-earth-region]'));
     let activeEarthRegion = -1;
 
-    if (earthSteps.length && 'IntersectionObserver' in window) {
+    if (earthSteps.length) {
       const earthObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -645,83 +652,103 @@
             }
           }
         });
-      }, {
-        rootMargin: '-38% 0px -38% 0px',
-        threshold: 0.05
-      });
+      }, focusBand);
 
       earthSteps.forEach((step) => earthObserver.observe(step));
     }
 
-    // B. Sticky Zoom-and-Focus Equality Panorama Scrollytelling
-    const zoomLayer = document.getElementById('pano-zoom-layer');
-    const dots = Array.from(document.querySelectorAll('.pano-dot'));
-    const panoSteps = Array.from(document.querySelectorAll('.scrolly-step[data-pano-step]'));
-
-    if (!zoomLayer || !dots.length || !panoSteps.length) return;
-
-    let activePanoIdx = -1;
-
-    function focusPanoramaDot(index) {
-      if (index < 0 || index >= dots.length || index === activePanoIdx) return;
-      activePanoIdx = index;
-
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === index);
-        dot.classList.toggle('is-dimmed', i !== index);
+    // 2. Smooth Focus Pop-In for Data Showcase Blocks
+    const focusBlocks = Array.from(document.querySelectorAll('.scrolly-focus-block'));
+    if (focusBlocks.length) {
+      const blockObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-in-focus', entry.isIntersecting);
+        });
+      }, {
+        rootMargin: '-12% 0px -12% 0px',
+        threshold: 0.12
       });
-      panoSteps.forEach((step, i) => {
-        step.classList.toggle('is-active', i === index);
-      });
-
-      // Smoothly zoom & pan the pinned panorama right onto the active dot
-      const activeDot = dots[index];
-      const xPct = parseFloat(activeDot.getAttribute('data-x')) || 50;
-      const yPct = parseFloat(activeDot.getAttribute('data-y')) || 50;
-
-      if (!prefersReducedMotion && window.innerWidth > 768) {
-        const scale = 1.28;
-        // Shift focal dot slightly left of center so it sits cleanly beside the right-hand floating story card
-        const targetX = 36;
-        const targetY = 48;
-        const shiftX = (targetX - xPct) * 0.42;
-        const shiftY = (targetY - yPct) * 0.42;
-        zoomLayer.style.transform = `scale(${scale}) translate3d(${shiftX.toFixed(1)}%, ${shiftY.toFixed(1)}%, 0)`;
-      } else {
-        zoomLayer.style.transform = 'scale(1) translate3d(0, 0, 0)';
-      }
+      focusBlocks.forEach((block) => blockObserver.observe(block));
     }
 
-    if ('IntersectionObserver' in window) {
-      const panoObserver = new IntersectionObserver((entries) => {
+    // 3. Sticky Big Seesaw Comparator Scrollytelling Matchups
+    const compSteps = Array.from(document.querySelectorAll('.comp-scrolly-card[data-comp-a]'));
+    let activeCompKey = '';
+    if (compSteps.length) {
+      const compObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const idx = parseInt(entry.target.getAttribute('data-pano-step'), 10);
-            if (!isNaN(idx)) {
-              focusPanoramaDot(idx);
+            const a = entry.target.getAttribute('data-comp-a');
+            const b = entry.target.getAttribute('data-comp-b');
+            const key = `${a}-${b}`;
+            compSteps.forEach((s) => s.classList.toggle('is-active', s === entry.target));
+            if (key !== activeCompKey) {
+              activeCompKey = key;
+              if (window.ChartsApp && typeof window.ChartsApp.comparePair === 'function') {
+                window.ChartsApp.comparePair(a, b);
+              }
             }
           }
         });
-      }, {
-        rootMargin: '-38% 0px -38% 0px',
-        threshold: 0.05
-      });
+      }, focusBand);
 
-      panoSteps.forEach((step) => panoObserver.observe(step));
+      compSteps.forEach((step) => {
+        compObserver.observe(step);
+        step.addEventListener('click', () => {
+          const a = step.getAttribute('data-comp-a');
+          const b = step.getAttribute('data-comp-b');
+          compSteps.forEach((s) => s.classList.toggle('is-active', s === step));
+          if (window.ChartsApp && typeof window.ChartsApp.comparePair === 'function') {
+            window.ChartsApp.comparePair(a, b);
+          }
+        });
+      });
     }
 
-    // Clicking any glowing dot smoothly scrolls to its matching story card
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        const idx = parseInt(dot.getAttribute('data-pano-index'), 10);
-        if (panoSteps[idx]) {
-          panoSteps[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        focusPanoramaDot(idx);
-      });
-    });
+    // 4. Sticky Split Myths & Reality Scrollytelling
+    const mythSteps = Array.from(document.querySelectorAll('.scrolly-myth-step'));
+    const mythKicker = document.getElementById('myth-scrolly-kicker');
+    const mythFact = document.getElementById('myth-scrolly-fact');
+    if (mythSteps.length) {
+      const mythObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = parseInt(entry.target.getAttribute('data-myth-index'), 10);
+            const fact = entry.target.getAttribute('data-myth-fact');
+            mythSteps.forEach((s) => s.classList.toggle('is-active', s === entry.target));
+            if (mythKicker && !isNaN(idx)) {
+              mythKicker.textContent = `Myth 0${idx + 1} of 0${mythSteps.length}`;
+            }
+            if (mythFact && fact) {
+              mythFact.textContent = fact;
+            }
+          }
+        });
+      }, focusBand);
 
-    focusPanoramaDot(0);
+      mythSteps.forEach((step) => mythObserver.observe(step));
+    }
+
+    // 5. Sticky Emergency Helplines Scrollytelling
+    const helplineSteps = Array.from(document.querySelectorAll('.scrolly-helpline-step[data-helpline-id]'));
+    let activeHelplineId = '';
+    if (helplineSteps.length) {
+      const helplineObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('data-helpline-id');
+            if (id && id !== activeHelplineId) {
+              activeHelplineId = id;
+              if (typeof window._equalGroundSelectHelpline === 'function') {
+                window._equalGroundSelectHelpline(id);
+              }
+            }
+          }
+        });
+      }, focusBand);
+
+      helplineSteps.forEach((step) => helplineObserver.observe(step));
+    }
   }
 
   /**

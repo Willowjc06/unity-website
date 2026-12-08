@@ -185,7 +185,7 @@
     <!-- ==========================================================================
          Act 2: The Macro Data Pulse (Chart.js & Verified Indicators)
          ========================================================================== -->
-    <section id="macro-data" class="section-wrapper">
+    <section id="macro-data" class="section-wrapper scrolly-section">
       <div class="container">
         <h2 class="section-title">The Data</h2>
         <p class="section-subtitle">
@@ -193,7 +193,7 @@
         </p>
 
         <!-- 3D Chart 1 Spotlight: Full-Width 360° Rotating Regional Violence Sculpture -->
-        <div class="chart-editorial-showcase">
+        <div class="chart-editorial-showcase scrolly-focus-block">
           <div class="chart-showcase-top">
             <div>
               <span class="spot-tag">01 &bull; 360° 3D Chart</span>
@@ -232,7 +232,7 @@
         </div>
 
         <!-- Open Editorial Country Explorer Scorecard (Unboxed Breather) -->
-        <div class="country-explorer-section">
+        <div class="country-explorer-section scrolly-focus-block">
           <div class="explorer-header">
             <div>
               <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.25rem;">Country Explorer</h3>
@@ -274,7 +274,7 @@
         </div>
 
         <!-- 3D Chart 2 Spotlight: The Gender Pay & Leadership Gap -->
-        <div class="chart-editorial-band">
+        <div class="chart-editorial-band scrolly-focus-block">
           <div class="chart-band-narrative">
             <span class="spot-tag">02 &bull; 3D Chart</span>
             <h3 class="chart-card-title">Pay &amp; Leadership</h3>
@@ -297,121 +297,248 @@
           </div>
         </div>
 
-        <!-- Interactive Dual-Country Parity Comparator: The Equal Ground Balance Arena -->
-        <div class="country-comparator-section" id="country-comparator">
-          <div class="comparator-top-bar">
-            <div>
-              <span class="spot-tag" style="color: var(--purple-primary);">Parity Scale</span>
-              <h3 style="font-size: 1.5rem; font-weight: 800; margin-top: 0.2rem; letter-spacing: -0.03em;">Compare Countries</h3>
-              <p class="stat-subtext" style="margin-bottom: 0;">Pick any two nations and watch the balance beam tilt.</p>
-            </div>
-            <div class="comp-quick-actions">
-              <button type="button" class="btn-comp-action" id="btn-comp-swap" title="Swap Nation A and Nation B">Swap Sides</button>
-              <button type="button" class="btn-comp-action btn-comp-random" id="btn-comp-random" title="Pick two random nations">Surprise Matchup</button>
-            </div>
-          </div>
-
-          <!-- Quick Matchup Presets -->
-          <div class="comp-presets-row" aria-label="Quick country comparison presets">
-            <span class="comp-presets-label">Try a face-off:</span>
-            <button type="button" class="comp-preset-pill active" data-a="GBR" data-b="USA">UK vs USA</button>
-            <button type="button" class="comp-preset-pill" data-a="SWE" data-b="JPN">Sweden vs Japan</button>
-            <button type="button" class="comp-preset-pill" data-a="NOR" data-b="KOR">Norway vs S. Korea</button>
-            <button type="button" class="comp-preset-pill" data-a="RWA" data-b="DEU">Rwanda vs Germany</button>
-          </div>
-
-          <!-- Head-to-Head Nation Selectors -->
-          <div class="comp-selectors-row">
-            <div class="comp-nation-card comp-nation-a">
-              <div class="comp-nation-badge">Nation A &bull; Teal</div>
-              <label for="comp-country-a" class="sr-only">Select Nation A</label>
-              <select id="comp-country-a" class="comp-arena-select" aria-label="Select Nation A"></select>
-              <div class="comp-nation-score-wrap">
-                <span class="comp-nation-score" id="comp-score-a">72</span>
-                <span class="comp-nation-score-lbl">Parity Index / 100</span>
-              </div>
-            </div>
-
-            <div class="comp-nation-card comp-nation-b">
-              <div class="comp-nation-badge">Nation B &bull; Purple</div>
-              <label for="comp-country-b" class="sr-only">Select Nation B</label>
-              <select id="comp-country-b" class="comp-arena-select" aria-label="Select Nation B"></select>
-              <div class="comp-nation-score-wrap">
-                <span class="comp-nation-score" id="comp-score-b">69</span>
-                <span class="comp-nation-score-lbl">Parity Index / 100</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Big Live Animated Equal Ground Seesaw -->
-          <div class="comp-scale-stage" aria-live="polite">
-            <div class="comp-scale-beam-wrap">
-              <div class="comp-scale-beam" id="comp-balance-beam">
-                <div class="scale-pan scale-pan-a">
-                  <span class="scale-pan-code" id="comp-beam-code-a">GBR</span>
-                  <span class="scale-pan-score" id="comp-beam-score-a">72</span>
+        <!-- Sticky Scrollytelling Dual-Country Parity Comparator -->
+        <div class="comp-scrolly-wrapper" id="comp-scrolly-wrapper">
+          <div class="comp-scrolly-sticky">
+            <div class="country-comparator-section" id="country-comparator">
+              <div class="comparator-top-bar">
+                <div>
+                  <span class="spot-tag" style="color: var(--purple-primary);">Parity Scale</span>
+                  <h3 style="font-size: 1.5rem; font-weight: 800; margin-top: 0.2rem; letter-spacing: -0.03em;">Compare Countries</h3>
+                  <p class="stat-subtext" style="margin-bottom: 0;">Scroll through global matchups or pick any two nations to tilt the seesaw.</p>
                 </div>
-                <div class="scale-pan scale-pan-b">
-                  <span class="scale-pan-code" id="comp-beam-code-b">USA</span>
-                  <span class="scale-pan-score" id="comp-beam-score-b">69</span>
+                <div class="comp-quick-actions">
+                  <button type="button" class="btn-comp-action" id="btn-comp-swap" title="Swap Nation A and Nation B">Swap Sides</button>
+                  <button type="button" class="btn-comp-action btn-comp-random" id="btn-comp-random" title="Pick two random nations">Surprise Matchup</button>
                 </div>
               </div>
-              <div class="comp-scale-fulcrum"></div>
-              <div class="comp-scale-base"></div>
+
+              <!-- Quick Matchup Presets -->
+              <div class="comp-presets-row" aria-label="Quick country comparison presets">
+                <span class="comp-presets-label">Try a face-off:</span>
+                <button type="button" class="comp-preset-pill active" data-a="GBR" data-b="USA">UK vs USA</button>
+                <button type="button" class="comp-preset-pill" data-a="SWE" data-b="JPN">Sweden vs Japan</button>
+                <button type="button" class="comp-preset-pill" data-a="NOR" data-b="KOR">Norway vs S. Korea</button>
+                <button type="button" class="comp-preset-pill" data-a="RWA" data-b="DEU">Rwanda vs Germany</button>
+              </div>
+
+              <!-- Head-to-Head Nation Selectors -->
+              <div class="comp-selectors-row">
+                <div class="comp-nation-card comp-nation-a">
+                  <div class="comp-nation-badge">Nation A &bull; Teal</div>
+                  <label for="comp-country-a" class="sr-only">Select Nation A</label>
+                  <select id="comp-country-a" class="comp-arena-select" aria-label="Select Nation A"></select>
+                  <div class="comp-nation-score-wrap">
+                    <span class="comp-nation-score" id="comp-score-a">72</span>
+                    <span class="comp-nation-score-lbl">Parity Index / 100</span>
+                  </div>
+                </div>
+
+                <div class="comp-nation-card comp-nation-b">
+                  <div class="comp-nation-badge">Nation B &bull; Purple</div>
+                  <label for="comp-country-b" class="sr-only">Select Nation B</label>
+                  <select id="comp-country-b" class="comp-arena-select" aria-label="Select Nation B"></select>
+                  <div class="comp-nation-score-wrap">
+                    <span class="comp-nation-score" id="comp-score-b">69</span>
+                    <span class="comp-nation-score-lbl">Parity Index / 100</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Big Live Animated Equal Ground Seesaw -->
+              <div class="comp-scale-stage" aria-live="polite">
+                <div class="comp-scale-beam-wrap">
+                  <div class="comp-scale-beam" id="comp-balance-beam">
+                    <div class="scale-pan scale-pan-a">
+                      <span class="scale-pan-code" id="comp-beam-code-a">GBR</span>
+                      <span class="scale-pan-score" id="comp-beam-score-a">72</span>
+                    </div>
+                    <div class="scale-pan scale-pan-b">
+                      <span class="scale-pan-code" id="comp-beam-code-b">USA</span>
+                      <span class="scale-pan-score" id="comp-beam-score-b">69</span>
+                    </div>
+                  </div>
+                  <div class="comp-scale-fulcrum"></div>
+                  <div class="comp-scale-base"></div>
+                </div>
+                <div class="comp-scale-verdict" id="comp-scale-verdict">United Kingdom leads by +3 pts</div>
+              </div>
+
+              <!-- Compact 5-Metric Statistics Strip -->
+              <div class="comp-stats-strip">
+                <div class="comp-stat-cell" id="duel-row-pay">
+                  <span class="comp-stat-label">Wage Gap</span>
+                  <div class="comp-stat-values">
+                    <span class="comp-duel-val comp-duel-val-a" id="comp-val-pay-a">14.3%</span>
+                    <span class="comp-stat-vs">vs</span>
+                    <span class="comp-duel-val comp-duel-val-b" id="comp-val-pay-b">16.9%</span>
+                  </div>
+                  <span class="comp-metric-delta" id="comp-delta-paygap">GBR -2.6 pp</span>
+                </div>
+
+                <div class="comp-stat-cell" id="duel-row-labor">
+                  <span class="comp-stat-label">Labor Force</span>
+                  <div class="comp-stat-values">
+                    <span class="comp-duel-val comp-duel-val-a" id="comp-val-labor-a">59.1%</span>
+                    <span class="comp-stat-vs">vs</span>
+                    <span class="comp-duel-val comp-duel-val-b" id="comp-val-labor-b">56.8%</span>
+                  </div>
+                  <span class="comp-metric-delta" id="comp-delta-labor">GBR +2.3 pp</span>
+                </div>
+
+                <div class="comp-stat-cell" id="duel-row-parl">
+                  <span class="comp-stat-label">Parliament</span>
+                  <div class="comp-stat-values">
+                    <span class="comp-duel-val comp-duel-val-a" id="comp-val-parl-a">34.6%</span>
+                    <span class="comp-stat-vs">vs</span>
+                    <span class="comp-duel-val comp-duel-val-b" id="comp-val-parl-b">28.7%</span>
+                  </div>
+                  <span class="comp-metric-delta" id="comp-delta-parl">GBR +5.9 pp</span>
+                </div>
+
+                <div class="comp-stat-cell" id="duel-row-safety">
+                  <span class="comp-stat-label">Night Safety</span>
+                  <div class="comp-stat-values">
+                    <span class="comp-duel-val comp-duel-val-a" id="comp-val-safety-a">42%</span>
+                    <span class="comp-stat-vs">vs</span>
+                    <span class="comp-duel-val comp-duel-val-b" id="comp-val-safety-b">52%</span>
+                  </div>
+                  <span class="comp-metric-delta" id="comp-delta-safety">GBR -10 pp</span>
+                </div>
+
+                <div class="comp-stat-cell" id="duel-row-law">
+                  <span class="comp-stat-label">Legal Score</span>
+                  <div class="comp-stat-values">
+                    <span class="comp-duel-val comp-duel-val-a" id="comp-val-law-a">97.5</span>
+                    <span class="comp-stat-vs">vs</span>
+                    <span class="comp-duel-val comp-duel-val-b" id="comp-val-law-b">91.3</span>
+                  </div>
+                  <span class="comp-metric-delta" id="comp-delta-law">GBR +6.2 pts</span>
+                </div>
+              </div>
             </div>
-            <div class="comp-scale-verdict" id="comp-scale-verdict">United Kingdom leads by +3 pts</div>
           </div>
 
-          <!-- Compact 5-Metric Statistics Strip -->
-          <div class="comp-stats-strip">
-            <div class="comp-stat-cell" id="duel-row-pay">
-              <span class="comp-stat-label">Wage Gap</span>
-              <div class="comp-stat-values">
-                <span class="comp-duel-val comp-duel-val-a" id="comp-val-pay-a">14.3%</span>
-                <span class="comp-stat-vs">vs</span>
-                <span class="comp-duel-val comp-duel-val-b" id="comp-val-pay-b">16.9%</span>
+          <!-- Scroll-Triggered Matchup Story Cards (Auto-tilt the pinned seesaw as you scroll) -->
+          <div class="comp-scrolly-steps">
+            <article class="scrolly-card comp-scrolly-card is-active" data-comp-a="GBR" data-comp-b="USA">
+              <span class="spot-tag">Matchup &bull; Atlantic Comparison</span>
+              <h4 class="scrolly-card-title">United Kingdom vs United States</h4>
+              <p class="scrolly-card-body">Both economies carry strong statutory laws, yet both still face double-digit wage gaps and evening safety divides.</p>
+            </article>
+            <article class="scrolly-card comp-scrolly-card" data-comp-a="SWE" data-comp-b="JPN">
+              <span class="spot-tag">Matchup &bull; Nordic vs East Asia</span>
+              <h4 class="scrolly-card-title">Sweden vs Japan</h4>
+              <p class="scrolly-card-body">Sweden's high parliamentary parity and shared parental leave tilt the scale sharply against Japan's wider wage and leadership gap.</p>
+            </article>
+            <article class="scrolly-card comp-scrolly-card" data-comp-a="NOR" data-comp-b="KOR">
+              <span class="spot-tag">Matchup &bull; Wage Gap Contrast</span>
+              <h4 class="scrolly-card-title">Norway vs South Korea</h4>
+              <p class="scrolly-card-body">One of the world's narrowest gender pay gaps meets the widest gap among OECD nations—watch the balance beam swing.</p>
+            </article>
+            <article class="scrolly-card comp-scrolly-card" data-comp-a="RWA" data-comp-b="DEU">
+              <span class="spot-tag">Matchup &bull; Parliamentary Parity</span>
+              <h4 class="scrolly-card-title">Rwanda vs Germany</h4>
+              <p class="scrolly-card-body">Rwanda leads the world in female parliamentary representation at over 61%, reshaping assumptions about where political parity leads.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Act 3: Rethinking Stereotypes & Cultural Norms (Sticky Split Scrollytelling)
+         ========================================================================== -->
+    <section id="reflection" class="section-wrapper scrolly-section">
+      <div class="container">
+        <div class="scrolly-split-layout">
+          <!-- Left Pinned Editorial Spotlight -->
+          <div class="scrolly-sticky-aside">
+            <span class="spot-tag" id="myth-scrolly-kicker">Myth 01 of 04</span>
+            <h2 class="section-title">Myths &amp; Reality</h2>
+            <p class="section-subtitle" style="margin-bottom: 1.5rem;">
+              Scroll through each common myth and click any card to flip it and reveal the evidence.
+            </p>
+            <div class="scrolly-aside-callout" id="myth-scrolly-callout">
+              <div class="scrolly-callout-label">Why It Matters</div>
+              <p id="myth-scrolly-fact" class="scrolly-callout-text">
+                Domestic abuse is a calculated pattern of coercive control—never an accidental loss of temper.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Gliding Flippable Myth Cards -->
+          <div class="scrolly-myth-column">
+            <!-- Card 1 -->
+            <div class="myth-card-container myth-bg-1 scrolly-myth-step is-active" data-myth-index="0" data-myth-fact="Domestic abuse is a calculated pattern of coercive control—never an accidental loss of temper.">
+              <div class="myth-card-inner">
+                <div class="myth-card-front">
+                  <span class="myth-tag myth-tag-danger">Myth 01</span>
+                  <h4 class="myth-title">“Domestic abuse is just a sudden loss of temper or domestic argument.”</h4>
+                  <div class="myth-hint">Click or press Enter to flip &amp; reveal fact ↻</div>
+                </div>
+                <div class="myth-card-back">
+                  <span class="myth-tag myth-tag-success">The Empirical Reality</span>
+                  <p class="myth-back-text">
+                    Domestic abuse is a calculated pattern of coercive control, entitlement, and psychological domination. It is never caused by stress, alcohol, or the victim's behavior.
+                  </p>
+                  <div class="myth-hint">Refuge &amp; Women's Aid Research</div>
+                </div>
               </div>
-              <span class="comp-metric-delta" id="comp-delta-paygap">GBR -2.6 pp</span>
             </div>
 
-            <div class="comp-stat-cell" id="duel-row-labor">
-              <span class="comp-stat-label">Labor Force</span>
-              <div class="comp-stat-values">
-                <span class="comp-duel-val comp-duel-val-a" id="comp-val-labor-a">59.1%</span>
-                <span class="comp-stat-vs">vs</span>
-                <span class="comp-duel-val comp-duel-val-b" id="comp-val-labor-b">56.8%</span>
+            <!-- Card 2 -->
+            <div class="myth-card-container myth-bg-2 scrolly-myth-step" data-myth-index="1" data-myth-fact="Even within identical occupations, women face persistent promotion penalties and undervalued care labor.">
+              <div class="myth-card-inner">
+                <div class="myth-card-front">
+                  <span class="myth-tag myth-tag-danger">Myth 02</span>
+                  <h4 class="myth-title">“The gender wage gap is simply women choosing lower-paying career paths.”</h4>
+                  <div class="myth-hint">Click or press Enter to flip &amp; reveal fact ↻</div>
+                </div>
+                <div class="myth-card-back">
+                  <span class="myth-tag myth-tag-success">The Empirical Reality</span>
+                  <p class="myth-back-text">
+                    Even within identical occupations, female professionals face persistent promotion penalties. Unpaid caregiving labor—disproportionately carried by women—remains undervalued.
+                  </p>
+                  <div class="myth-hint">World Bank &amp; ILO Reports</div>
+                </div>
               </div>
-              <span class="comp-metric-delta" id="comp-delta-labor">GBR +2.3 pp</span>
             </div>
 
-            <div class="comp-stat-cell" id="duel-row-parl">
-              <span class="comp-stat-label">Parliament</span>
-              <div class="comp-stat-values">
-                <span class="comp-duel-val comp-duel-val-a" id="comp-val-parl-a">34.6%</span>
-                <span class="comp-stat-vs">vs</span>
-                <span class="comp-duel-val comp-duel-val-b" id="comp-val-parl-b">28.7%</span>
+            <!-- Card 3 -->
+            <div class="myth-card-container myth-bg-3 scrolly-myth-step" data-myth-index="2" data-myth-fact="Over 70% of women report anxiety and altering their daily routes due to street intimidation.">
+              <div class="myth-card-inner">
+                <div class="myth-card-front">
+                  <span class="myth-tag myth-tag-danger">Myth 03</span>
+                  <h4 class="myth-title">“Street catcalling is harmless flattery or innocent banter.”</h4>
+                  <div class="myth-hint">Click or press Enter to flip &amp; reveal fact ↻</div>
+                </div>
+                <div class="myth-card-back">
+                  <span class="myth-tag myth-tag-success">The Empirical Reality</span>
+                  <p class="myth-back-text">
+                    Street harassment is an assertion of dominance and violation of autonomy. Over 70% of women report anxiety and restricting their daily movements due to repeated intimidation.
+                  </p>
+                  <div class="myth-hint">UN Women UK Harassment Study</div>
+                </div>
               </div>
-              <span class="comp-metric-delta" id="comp-delta-parl">GBR +5.9 pp</span>
             </div>
 
-            <div class="comp-stat-cell" id="duel-row-safety">
-              <span class="comp-stat-label">Night Safety</span>
-              <div class="comp-stat-values">
-                <span class="comp-duel-val comp-duel-val-a" id="comp-val-safety-a">42%</span>
-                <span class="comp-stat-vs">vs</span>
-                <span class="comp-duel-val comp-duel-val-b" id="comp-val-safety-b">52%</span>
+            <!-- Card 4 -->
+            <div class="myth-card-container myth-bg-4 scrolly-myth-step" data-myth-index="3" data-myth-fact="Lasting cultural change depends on men and boys refusing silence and challenging everyday misogyny.">
+              <div class="myth-card-inner">
+                <div class="myth-card-front">
+                  <span class="myth-tag myth-tag-danger">Myth 04</span>
+                  <h4 class="myth-title">“Gender equality is only a woman's battle to fight.”</h4>
+                  <div class="myth-hint">Click or press Enter to flip &amp; reveal fact ↻</div>
+                </div>
+                <div class="myth-card-back">
+                  <span class="myth-tag myth-tag-success">The Empirical Reality</span>
+                  <p class="myth-back-text">
+                    Men and boys have vital leverage in eradicating violence by challenging locker-room misogyny, refusing silence, and demanding equitable standards in homes and offices.
+                  </p>
+                  <div class="myth-hint">White Ribbon Campaign Ethos</div>
+                </div>
               </div>
-              <span class="comp-metric-delta" id="comp-delta-safety">GBR -10 pp</span>
-            </div>
-
-            <div class="comp-stat-cell" id="duel-row-law">
-              <span class="comp-stat-label">Legal Score</span>
-              <div class="comp-stat-values">
-                <span class="comp-duel-val comp-duel-val-a" id="comp-val-law-a">97.5</span>
-                <span class="comp-stat-vs">vs</span>
-                <span class="comp-duel-val comp-duel-val-b" id="comp-val-law-b">91.3</span>
-              </div>
-              <span class="comp-metric-delta" id="comp-delta-law">GBR +6.2 pts</span>
             </div>
           </div>
         </div>
@@ -419,146 +546,20 @@
     </section>
 
     <!-- ==========================================================================
-         Act 3: Rethinking Stereotypes & Cultural Norms
+         Act 4: Emergency Helplines & Crisis Support Directory (Sticky Scrollytelling)
          ========================================================================== -->
-    <section id="reflection" class="section-wrapper">
+    <section id="emergency-helplines" class="section-wrapper scrolly-section">
       <div class="container">
-        <h2 class="section-title">Myths &amp; Reality</h2>
-        <p class="section-subtitle">
-          Click any card to flip it and see the evidence behind common myths.
-        </p>
+        <div class="scrolly-split-layout scrolly-helpline-layout">
+          <!-- Left Pinned Live Active Helpline Spotlight -->
+          <div class="scrolly-sticky-aside">
+            <span class="spot-tag" style="color: var(--teal-primary);">24/7 Verified Crisis Lifelines</span>
+            <h2 class="section-title">Emergency Helplines</h2>
+            <p class="section-subtitle" style="margin-bottom: 1.5rem;">
+              Scroll or select any lifeline to load its direct number and call or copy instantly.
+            </p>
 
-        <!-- 4 Flippable Myth vs. Reality Cards with Editorial Background Art -->
-        <div class="myth-cards-grid">
-          <!-- Card 1 -->
-          <div class="myth-card-container myth-bg-1">
-            <div class="myth-card-inner">
-              <div class="myth-card-front">
-                <span class="myth-tag myth-tag-danger">Myth 01</span>
-                <h4 class="myth-title">“Domestic abuse is just a sudden loss of temper or domestic argument.”</h4>
-                <div class="myth-hint">Click or press Enter to flip &amp; reveal fact ↻</div>
-              </div>
-              <div class="myth-card-back">
-                <span class="myth-tag myth-tag-success">The Empirical Reality</span>
-                <p class="myth-back-text">
-                  Domestic abuse is a calculated pattern of coercive control, entitlement, and psychological domination. It is never caused by stress, alcohol, or the victim's behavior.
-                </p>
-                <div class="myth-hint">Refuge &amp; Women's Aid Research</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="myth-card-container myth-bg-2">
-            <div class="myth-card-inner">
-              <div class="myth-card-front">
-                <span class="myth-tag myth-tag-danger">Myth 02</span>
-                <h4 class="myth-title">“The gender wage gap is simply women choosing lower-paying career paths.”</h4>
-                <div class="myth-hint">Click or press Enter to flip &amp; reveal fact ↻</div>
-              </div>
-              <div class="myth-card-back">
-                <span class="myth-tag myth-tag-success">The Empirical Reality</span>
-                <p class="myth-back-text">
-                  Even within identical occupations, female professionals face persistent promotion penalties. Unpaid caregiving labor—disproportionately carried by women—remains undervalued.
-                </p>
-                <div class="myth-hint">World Bank &amp; ILO Reports</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="myth-card-container myth-bg-3">
-            <div class="myth-card-inner">
-              <div class="myth-card-front">
-                <span class="myth-tag myth-tag-danger">Myth 03</span>
-                <h4 class="myth-title">“Street catcalling is harmless flattery or innocent banter.”</h4>
-                <div class="myth-hint">Click or press Enter to flip &amp; reveal fact ↻</div>
-              </div>
-              <div class="myth-card-back">
-                <span class="myth-tag myth-tag-success">The Empirical Reality</span>
-                <p class="myth-back-text">
-                  Street harassment is an assertion of dominance and violation of autonomy. Over 70% of women report anxiety and restricting their daily movements due to repeated intimidation.
-                </p>
-                <div class="myth-hint">UN Women UK Harassment Study</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="myth-card-container myth-bg-4">
-            <div class="myth-card-inner">
-              <div class="myth-card-front">
-                <span class="myth-tag myth-tag-danger">Myth 04</span>
-                <h4 class="myth-title">“Gender equality is only a woman's battle to fight.”</h4>
-                <div class="myth-hint">Click or press Enter to flip &amp; reveal fact ↻</div>
-              </div>
-              <div class="myth-card-back">
-                <span class="myth-tag myth-tag-success">The Empirical Reality</span>
-                <p class="myth-back-text">
-                  Men and boys have vital leverage in eradicating violence by challenging locker-room misogyny, refusing silence, and demanding equitable standards in homes and offices.
-                </p>
-                <div class="myth-hint">White Ribbon Campaign Ethos</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         Act 4: Emergency Helplines & Crisis Support Directory
-         ========================================================================== -->
-    <section id="emergency-helplines" class="section-wrapper">
-      <div class="container">
-        <h2 class="section-title">Emergency Helplines</h2>
-        <p class="section-subtitle">
-          Free, confidential 24/7 support. Select any helpline to view details, call directly, or copy the number.
-        </p>
-
-        <!-- Clean Editorial Emergency Helplines Directory -->
-        <div class="helpline-showcase-box">
-          <div class="helpline-layout">
-            <div class="helpline-list-panel">
-              <div class="phone-panel-top">
-                <span class="spot-tag" style="color: var(--teal-vibrant); margin-bottom: 0;">24/7 Verified Crisis Lifelines</span>
-              </div>
-
-              <!-- Helpline Selector Grid (Primary numbers & availability always visible) -->
-              <div class="helpline-selector-grid">
-                <button type="button" class="helpline-selector-pill active" data-helpline-id="uk-refuge">
-                  <strong>Refuge (UK)</strong>
-                  <span class="helpline-pill-num">0808 2000 247</span>
-                  <span class="helpline-pill-meta">24/7 Free &bull; Domestic Abuse</span>
-                </button>
-                <button type="button" class="helpline-selector-pill" data-helpline-id="us-rainn">
-                  <strong>RAINN (US)</strong>
-                  <span class="helpline-pill-num">1-800-656-4673</span>
-                  <span class="helpline-pill-meta">24/7 Free &bull; Sexual Assault</span>
-                </button>
-                <button type="button" class="helpline-selector-pill" data-helpline-id="us-dv">
-                  <strong>The Hotline (US)</strong>
-                  <span class="helpline-pill-num">1-800-799-7233</span>
-                  <span class="helpline-pill-meta">24/7 Free &bull; Domestic Violence</span>
-                </button>
-                <button type="button" class="helpline-selector-pill" data-helpline-id="global-999">
-                  <strong>Direct Police &amp; EMS</strong>
-                  <span class="helpline-pill-num">999 / 911 / 112</span>
-                  <span class="helpline-pill-meta">Immediate Emergency Response</span>
-                </button>
-                <button type="button" class="helpline-selector-pill" data-helpline-id="silent-55">
-                  <strong>Silent Solution (UK)</strong>
-                  <span class="helpline-pill-num">Dial 999 &gt; Press 55</span>
-                  <span class="helpline-pill-meta">Silent Police Protocol</span>
-                </button>
-                <button type="button" class="helpline-selector-pill" data-helpline-id="text-shout">
-                  <strong>Crisis Text Line</strong>
-                  <span class="helpline-pill-num">Text SHOUT to 85258</span>
-                  <span class="helpline-pill-meta">24/7 Free Silent Text</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="phone-info-panel">
+            <div class="phone-info-panel scrolly-pinned-helpline">
               <!-- Active Helpline Card Display -->
               <div class="phone-active-card">
                 <div id="phone-active-org" class="stat-subtext" style="color: var(--teal-primary); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.45rem;">Refuge (Freephone 24/7) &bull; United Kingdom</div>
@@ -580,22 +581,56 @@
               </div>
             </div>
           </div>
+
+          <!-- Right Gliding Crisis Lifeline Cards -->
+          <div class="scrolly-helpline-column">
+            <button type="button" class="helpline-selector-pill scrolly-helpline-step active" data-helpline-id="uk-refuge">
+              <span class="helpline-pill-meta">24/7 Free &bull; Domestic Abuse</span>
+              <strong>Refuge (UK)</strong>
+              <span class="helpline-pill-num">0808 2000 247</span>
+            </button>
+            <button type="button" class="helpline-selector-pill scrolly-helpline-step" data-helpline-id="us-rainn">
+              <span class="helpline-pill-meta">24/7 Free &bull; Sexual Assault</span>
+              <strong>RAINN (US)</strong>
+              <span class="helpline-pill-num">1-800-656-4673</span>
+            </button>
+            <button type="button" class="helpline-selector-pill scrolly-helpline-step" data-helpline-id="us-dv">
+              <span class="helpline-pill-meta">24/7 Free &bull; Domestic Violence</span>
+              <strong>The Hotline (US)</strong>
+              <span class="helpline-pill-num">1-800-799-7233</span>
+            </button>
+            <button type="button" class="helpline-selector-pill scrolly-helpline-step" data-helpline-id="global-999">
+              <span class="helpline-pill-meta">Immediate Emergency Response</span>
+              <strong>Direct Police &amp; EMS</strong>
+              <span class="helpline-pill-num">999 / 911 / 112</span>
+            </button>
+            <button type="button" class="helpline-selector-pill scrolly-helpline-step" data-helpline-id="silent-55">
+              <span class="helpline-pill-meta">Silent Police Protocol</span>
+              <strong>Silent Solution (UK)</strong>
+              <span class="helpline-pill-num">Dial 999 &gt; Press 55</span>
+            </button>
+            <button type="button" class="helpline-selector-pill scrolly-helpline-step" data-helpline-id="text-shout">
+              <span class="helpline-pill-meta">24/7 Free Silent Text</span>
+              <strong>Crisis Text Line</strong>
+              <span class="helpline-pill-num">Text SHOUT to 85258</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         Act 5: Verified Charities & Taking Action
+         Act 5: Verified Charities & Taking Action (Sticky Filter + Flowing Bento Grid)
          ========================================================================== -->
-    <section id="take-action" class="section-wrapper">
+    <section id="take-action" class="section-wrapper scrolly-section">
       <div class="container">
         <h2 class="section-title">Take Action</h2>
         <p class="section-subtitle">
           Verified charities, shelters, and global advocacy organisations you can support directly.
         </p>
 
-        <!-- Category Filter Tabs -->
-        <div class="charity-filters-row">
+        <!-- Sticky Category Filter Tabs -->
+        <div class="charity-filters-row charity-filters-sticky">
           <button class="charity-filter-btn active" data-category="all">All Organizations</button>
           <button class="charity-filter-btn" data-category="crisis">Crisis &amp; Shelters</button>
           <button class="charity-filter-btn" data-category="men">Men as Allies</button>

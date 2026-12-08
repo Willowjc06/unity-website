@@ -808,6 +808,19 @@ const ChartsApp = (function () {
     }
 
     renderComparison();
+
+    window._equalGroundComparePair = function (codeA, codeB) {
+      if (!selectA || !selectB) return;
+      if (codeA) selectA.value = codeA;
+      if (codeB) selectB.value = codeB;
+      renderComparison();
+    };
+  }
+
+  function comparePair(codeA, codeB) {
+    if (typeof window._equalGroundComparePair === 'function') {
+      window._equalGroundComparePair(codeA, codeB);
+    }
   }
 
   function init() {
@@ -823,7 +836,8 @@ const ChartsApp = (function () {
 
   return {
     init,
-    updateCountryScorecard
+    updateCountryScorecard,
+    comparePair
   };
 })();
 

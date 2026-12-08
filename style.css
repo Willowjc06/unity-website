@@ -1068,6 +1068,227 @@ html.focus-snap-enabled .chart-editorial-band {
 }
 
 /* ==========================================================================
+   Continuous Full-Page Scrollytelling (Data, Seesaw, Myths, Helplines, Action)
+   ========================================================================== */
+.scrolly-focus-block {
+  opacity: 0.55;
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scrolly-focus-block.is-in-focus {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Sticky Big Seesaw Matchup Scrollytelling */
+.comp-scrolly-wrapper {
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin: 2rem 0 2rem;
+}
+
+.comp-scrolly-sticky {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 84px;
+  z-index: 2;
+}
+
+.comp-scrolly-sticky .country-comparator-section {
+  margin: 0;
+  padding: 1.85rem 2rem;
+}
+
+.comp-scrolly-steps {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 6vh 0 18vh;
+  z-index: 4;
+}
+
+.comp-scrolly-card {
+  max-width: 100%;
+  margin-bottom: 30vh;
+  padding: 1.35rem 1.45rem;
+  cursor: pointer;
+}
+
+.comp-scrolly-card:last-child {
+  margin-bottom: 4vh;
+}
+
+/* Split Sticky Scrollytelling (Myths & Reality + Emergency Helplines) */
+.scrolly-split-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.scrolly-sticky-aside {
+  position: sticky;
+  top: 100px;
+  z-index: 2;
+}
+
+.scrolly-aside-callout {
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1px solid var(--border-card);
+  border-left: 4px solid var(--teal-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.scrolly-callout-label {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-primary);
+  margin-bottom: 0.45rem;
+}
+
+.scrolly-callout-text {
+  font-size: 0.94rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.scrolly-myth-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14vh;
+  padding: 4vh 0 14vh;
+}
+
+.scrolly-myth-step {
+  height: 360px;
+  opacity: 0.35;
+  transform: translateY(20px) scale(0.95);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scrolly-myth-step.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Sticky Emergency Helplines Scrollytelling */
+.scrolly-pinned-helpline {
+  padding: 1.85rem;
+  border: 1px solid var(--border-card);
+  border-left: 1px solid var(--border-card);
+  border-top: 3px solid var(--teal-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  background: #ffffff;
+}
+
+.scrolly-helpline-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8vh;
+  padding: 4vh 0 14vh;
+}
+
+.scrolly-helpline-step {
+  width: 100%;
+  padding: 1.65rem 1.85rem;
+  border-radius: var(--radius-lg);
+  opacity: 0.42;
+  transform: translateY(14px) scale(0.97);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scrolly-helpline-step.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  border-color: var(--teal-primary);
+  box-shadow: 0 16px 38px rgba(13, 148, 136, 0.14);
+}
+
+/* Sticky Category Filter Bar in Take Action */
+.charity-filters-sticky {
+  position: sticky;
+  top: 72px;
+  z-index: 8;
+  padding: 0.85rem 0;
+  background: rgba(251, 249, 244, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 1024px) {
+  .comp-scrolly-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .comp-scrolly-sticky {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    top: 0;
+  }
+
+  .comp-scrolly-steps {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .comp-scrolly-card {
+    margin-bottom: 0;
+    opacity: 1;
+    transform: none;
+  }
+
+  .scrolly-split-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .scrolly-sticky-aside {
+    position: relative;
+    top: 0;
+  }
+
+  .scrolly-myth-column,
+  .scrolly-helpline-column {
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .scrolly-myth-step,
+  .scrolly-helpline-step {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .comp-scrolly-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    Interactive Equality Panorama (Dotted Info Nodes on Editorial Image)
    ========================================================================== */
 .panorama-stage {
