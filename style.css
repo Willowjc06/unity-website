@@ -2572,10 +2572,89 @@ html.focus-snap-enabled .chart-editorial-band {
   color: #ffffff;
 }
 
+/* Editorial Bento Grid for All 10 Charities (2 + 3 + 3 + 2 = zero orphans) */
 .charities-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.35rem;
+}
+
+.charities-grid .charity-card {
+  grid-column: span 4;
+}
+
+.charities-grid:not(.is-filtered) .charity-card:nth-child(1),
+.charities-grid:not(.is-filtered) .charity-card:nth-child(2),
+.charities-grid:not(.is-filtered) .charity-card:nth-child(9),
+.charities-grid:not(.is-filtered) .charity-card:nth-child(10) {
+  grid-column: span 6;
+  padding: 2.15rem 2rem;
+}
+
+.charities-grid:not(.is-filtered) .charity-card:nth-child(1) {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.08) 0%, #ffffff 65%);
+  border-top: 3px solid var(--teal-primary);
+}
+
+.charities-grid:not(.is-filtered) .charity-card:nth-child(2) {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, #ffffff 65%);
+  border-top: 3px solid var(--purple-primary);
+}
+
+.charities-grid:not(.is-filtered) .charity-card:nth-child(9) {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.06) 0%, #ffffff 68%);
+  border-bottom: 3px solid var(--purple-primary);
+}
+
+.charities-grid:not(.is-filtered) .charity-card:nth-child(10) {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.06) 0%, #ffffff 68%);
+  border-bottom: 3px solid var(--teal-primary);
+}
+
+.charities-grid:not(.is-filtered) .charity-card:nth-child(1) .charity-name,
+.charities-grid:not(.is-filtered) .charity-card:nth-child(2) .charity-name,
+.charities-grid:not(.is-filtered) .charity-card:nth-child(9) .charity-name,
+.charities-grid:not(.is-filtered) .charity-card:nth-child(10) .charity-name {
+  font-size: 1.4rem;
+}
+
+/* Filtered view: auto-fit so 2 cards fill 50/50 and 3 cards fill 33/33/33 */
+.charities-grid.is-filtered {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.charities-grid.is-filtered .charity-card {
+  grid-column: auto;
+}
+
+@media (max-width: 960px) {
+  .charities-grid,
+  .charities-grid.is-filtered {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .charities-grid .charity-card,
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(1),
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(2),
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(9),
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(10) {
+    grid-column: span 1;
+  }
+
+  .charities-grid .charity-card,
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(1),
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(2),
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(9),
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(10) {
+    grid-column: span 1;
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .charities-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .charity-card {
@@ -2587,11 +2666,11 @@ html.focus-snap-enabled .chart-editorial-band {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: var(--shadow-card);
-  transition: var(--transition-fast);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .charity-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
   border-color: var(--teal-primary);
 }
@@ -3577,8 +3656,17 @@ html.focus-snap-enabled .chart-editorial-band {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .charities-grid {
+  .charities-grid,
+  .charities-grid.is-filtered {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .charities-grid .charity-card,
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(1),
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(2),
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(9),
+  .charities-grid:not(.is-filtered) .charity-card:nth-child(10) {
+    grid-column: span 1;
   }
 
   .helpline-layout {

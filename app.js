@@ -304,6 +304,7 @@
    */
   function setupCharityFilters() {
     const filterBtns = document.querySelectorAll('.charity-filter-btn');
+    const grid = document.querySelector('.charities-grid');
     const cards = document.querySelectorAll('.charity-card');
 
     filterBtns.forEach(btn => {
@@ -312,6 +313,9 @@
         e.currentTarget.classList.add('active');
 
         const cat = e.currentTarget.getAttribute('data-category');
+        if (grid) {
+          grid.classList.toggle('is-filtered', cat !== 'all');
+        }
         cards.forEach(card => {
           const cardCat = card.getAttribute('data-category');
           if (cat === 'all' || cardCat === cat) {
@@ -320,10 +324,6 @@
             card.style.display = 'none';
           }
         });
-
-        if (window.SoundFX) {
-          window.SoundFX.playTealChime(480);
-        }
       });
     });
   }
