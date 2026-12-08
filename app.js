@@ -24,7 +24,6 @@
     setupStatCounters();
     setupCharityFilters();
     setupEmergencyHelplines();
-    setupEqualityPanorama();
     setupScrollChoreography();
 
     // 1. Initialize 3D Hydrangea Purple Flower Showcase (The Main Background Experience)
