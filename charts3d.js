@@ -772,7 +772,6 @@ const Charts3D = (function () {
     if (typeof THREE === 'undefined' || !window.DataService) return;
     initViolenceRadial3D();
     initPayGapConstellation3D();
-    initSafetyRibbons3D();
   }
 
   return { init };

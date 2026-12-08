@@ -609,10 +609,10 @@ const ChartsApp = (function () {
     function formatDelta(valA, valB, codeA, codeB, unit = 'pp', decimals = 1) {
       const rawDiff = valA - valB;
       if (Math.abs(rawDiff) < 0.05) {
-        return `Equal (0.0 ${unit})`;
+        return `Tied (0 ${unit})`;
       }
       const formatted = rawDiff.toFixed(decimals);
-      return `${codeA} ${rawDiff > 0 ? '+' : ''}${formatted} ${unit} vs ${codeB}`;
+      return `${codeA} ${rawDiff > 0 ? '+' : ''}${formatted} ${unit}`;
     }
 
     function computeParityScore(d) {
@@ -652,6 +652,10 @@ const ChartsApp = (function () {
       if (elScoreB) elScoreB.textContent = parityB;
       if (elCodeA) elCodeA.textContent = dataA.code;
       if (elCodeB) elCodeB.textContent = dataB.code;
+      const elBeamScoreA = document.getElementById('comp-beam-score-a');
+      const elBeamScoreB = document.getElementById('comp-beam-score-b');
+      if (elBeamScoreA) elBeamScoreA.textContent = parityA;
+      if (elBeamScoreB) elBeamScoreB.textContent = parityB;
 
       const scoreDiff = parityA - parityB;
       // Tilt beam smoothly toward the stronger parity side (clamped to +/- 14deg)
@@ -758,8 +762,8 @@ const ChartsApp = (function () {
       }
       if (barLawA) barLawA.style.width = `${Math.min(scoreA, 100)}%`;
       if (barLawB) barLawB.style.width = `${Math.min(scoreB, 100)}%`;
-      if (valLawA) valLawA.textContent = `${scoreA}/100`;
-      if (valLawB) valLawB.textContent = `${scoreB}/100`;
+      if (valLawA) valLawA.textContent = `${scoreA}`;
+      if (valLawB) valLawB.textContent = `${scoreB}`;
       setDuelWinner('duel-row-law', diffLaw > 0, Math.abs(diffLaw) < 0.05);
     }
 

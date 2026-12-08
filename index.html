@@ -450,8 +450,8 @@
             <button type="button" class="comp-preset-pill" data-a="RWA" data-b="DEU">Rwanda vs Germany</button>
           </div>
 
-          <!-- Head-to-Head Nation Selector Arena -->
-          <div class="comp-arena-selectors">
+          <!-- Head-to-Head Nation Selectors -->
+          <div class="comp-selectors-row">
             <div class="comp-nation-card comp-nation-a">
               <div class="comp-nation-badge">Nation A &bull; Teal</div>
               <label for="comp-country-a" class="sr-only">Select Nation A</label>
@@ -460,18 +460,6 @@
                 <span class="comp-nation-score" id="comp-score-a">72</span>
                 <span class="comp-nation-score-lbl">Parity Index / 100</span>
               </div>
-            </div>
-
-            <!-- Live Animated Equal Ground Balance Scale -->
-            <div class="comp-scale-stage" aria-live="polite">
-              <div class="comp-scale-beam-wrap">
-                <div class="comp-scale-beam" id="comp-balance-beam">
-                  <div class="scale-pan scale-pan-a"><span id="comp-beam-code-a">GBR</span></div>
-                  <div class="scale-pan scale-pan-b"><span id="comp-beam-code-b">USA</span></div>
-                </div>
-                <div class="comp-scale-fulcrum"></div>
-              </div>
-              <div class="comp-scale-verdict" id="comp-scale-verdict">United Kingdom leads by +3 pts</div>
             </div>
 
             <div class="comp-nation-card comp-nation-b">
@@ -485,136 +473,76 @@
             </div>
           </div>
 
-          <!-- Split Center-Out Tug-of-War Duel Meters -->
-          <div class="comparator-duel-grid">
-            <!-- Metric 1: National Unadjusted Gender Pay Gap -->
-            <div class="comp-duel-row" id="duel-row-pay">
-              <div class="comp-duel-header">
-                <span class="comp-duel-val comp-duel-val-a" id="comp-val-pay-a">14.3%</span>
-                <div class="comp-duel-center-meta">
-                  <span class="comp-metric-title">National Unadjusted Wage Gap</span>
-                  <span class="comp-metric-delta" id="comp-delta-paygap">GBR -2.6 pp vs USA</span>
+          <!-- Big Live Animated Equal Ground Seesaw -->
+          <div class="comp-scale-stage" aria-live="polite">
+            <div class="comp-scale-beam-wrap">
+              <div class="comp-scale-beam" id="comp-balance-beam">
+                <div class="scale-pan scale-pan-a">
+                  <span class="scale-pan-code" id="comp-beam-code-a">GBR</span>
+                  <span class="scale-pan-score" id="comp-beam-score-a">72</span>
                 </div>
+                <div class="scale-pan scale-pan-b">
+                  <span class="scale-pan-code" id="comp-beam-code-b">USA</span>
+                  <span class="scale-pan-score" id="comp-beam-score-b">69</span>
+                </div>
+              </div>
+              <div class="comp-scale-fulcrum"></div>
+              <div class="comp-scale-base"></div>
+            </div>
+            <div class="comp-scale-verdict" id="comp-scale-verdict">United Kingdom leads by +3 pts</div>
+          </div>
+
+          <!-- Compact 5-Metric Statistics Strip -->
+          <div class="comp-stats-strip">
+            <div class="comp-stat-cell" id="duel-row-pay">
+              <span class="comp-stat-label">Wage Gap</span>
+              <div class="comp-stat-values">
+                <span class="comp-duel-val comp-duel-val-a" id="comp-val-pay-a">14.3%</span>
+                <span class="comp-stat-vs">vs</span>
                 <span class="comp-duel-val comp-duel-val-b" id="comp-val-pay-b">16.9%</span>
               </div>
-              <div class="comp-split-track">
-                <div class="comp-split-half comp-split-left">
-                  <div class="comp-bar comp-bar-a" id="comp-bar-pay-a" style="width: 40.9%;"></div>
-                </div>
-                <div class="comp-split-spine"></div>
-                <div class="comp-split-half comp-split-right">
-                  <div class="comp-bar comp-bar-b" id="comp-bar-pay-b" style="width: 48.3%;"></div>
-                </div>
-              </div>
+              <span class="comp-metric-delta" id="comp-delta-paygap">GBR -2.6 pp</span>
             </div>
 
-            <!-- Metric 2: Female Labor Force -->
-            <div class="comp-duel-row" id="duel-row-labor">
-              <div class="comp-duel-header">
+            <div class="comp-stat-cell" id="duel-row-labor">
+              <span class="comp-stat-label">Labor Force</span>
+              <div class="comp-stat-values">
                 <span class="comp-duel-val comp-duel-val-a" id="comp-val-labor-a">59.1%</span>
-                <div class="comp-duel-center-meta">
-                  <span class="comp-metric-title">Female Labor Force Participation</span>
-                  <span class="comp-metric-delta" id="comp-delta-labor">GBR +2.3 pp vs USA</span>
-                </div>
+                <span class="comp-stat-vs">vs</span>
                 <span class="comp-duel-val comp-duel-val-b" id="comp-val-labor-b">56.8%</span>
               </div>
-              <div class="comp-split-track">
-                <div class="comp-split-half comp-split-left">
-                  <div class="comp-bar comp-bar-a" id="comp-bar-labor-a" style="width: 59.1%;"></div>
-                </div>
-                <div class="comp-split-spine"></div>
-                <div class="comp-split-half comp-split-right">
-                  <div class="comp-bar comp-bar-b" id="comp-bar-labor-b" style="width: 56.8%;"></div>
-                </div>
-              </div>
+              <span class="comp-metric-delta" id="comp-delta-labor">GBR +2.3 pp</span>
             </div>
 
-            <!-- Metric 3: Seats in Parliament -->
-            <div class="comp-duel-row" id="duel-row-parl">
-              <div class="comp-duel-header">
+            <div class="comp-stat-cell" id="duel-row-parl">
+              <span class="comp-stat-label">Parliament</span>
+              <div class="comp-stat-values">
                 <span class="comp-duel-val comp-duel-val-a" id="comp-val-parl-a">34.6%</span>
-                <div class="comp-duel-center-meta">
-                  <span class="comp-metric-title">Parliamentary Seats Held by Women</span>
-                  <span class="comp-metric-delta" id="comp-delta-parl">GBR +5.9 pp vs USA</span>
-                </div>
+                <span class="comp-stat-vs">vs</span>
                 <span class="comp-duel-val comp-duel-val-b" id="comp-val-parl-b">28.7%</span>
               </div>
-              <div class="comp-split-track">
-                <div class="comp-split-half comp-split-left">
-                  <div class="comp-bar comp-bar-a" id="comp-bar-parl-a" style="width: 53.2%;"></div>
-                </div>
-                <div class="comp-split-spine"></div>
-                <div class="comp-split-half comp-split-right">
-                  <div class="comp-bar comp-bar-b" id="comp-bar-parl-b" style="width: 44.2%;"></div>
-                </div>
-              </div>
+              <span class="comp-metric-delta" id="comp-delta-parl">GBR +5.9 pp</span>
             </div>
 
-            <!-- Metric 4: Evening Public Safety -->
-            <div class="comp-duel-row" id="duel-row-safety">
-              <div class="comp-duel-header">
+            <div class="comp-stat-cell" id="duel-row-safety">
+              <span class="comp-stat-label">Night Safety</span>
+              <div class="comp-stat-values">
                 <span class="comp-duel-val comp-duel-val-a" id="comp-val-safety-a">42%</span>
-                <div class="comp-duel-center-meta">
-                  <span class="comp-metric-title">Women Feeling Safe After Dark</span>
-                  <span class="comp-metric-delta" id="comp-delta-safety">GBR -10 pp vs USA</span>
-                </div>
+                <span class="comp-stat-vs">vs</span>
                 <span class="comp-duel-val comp-duel-val-b" id="comp-val-safety-b">52%</span>
               </div>
-              <div class="comp-split-track">
-                <div class="comp-split-half comp-split-left">
-                  <div class="comp-bar comp-bar-a" id="comp-bar-safety-a" style="width: 42%;"></div>
-                </div>
-                <div class="comp-split-spine"></div>
-                <div class="comp-split-half comp-split-right">
-                  <div class="comp-bar comp-bar-b" id="comp-bar-safety-b" style="width: 52%;"></div>
-                </div>
-              </div>
+              <span class="comp-metric-delta" id="comp-delta-safety">GBR -10 pp</span>
             </div>
 
-            <!-- Metric 5: Legal Protection Index -->
-            <div class="comp-duel-row" id="duel-row-law">
-              <div class="comp-duel-header">
-                <span class="comp-duel-val comp-duel-val-a" id="comp-val-law-a">97.5/100</span>
-                <div class="comp-duel-center-meta">
-                  <span class="comp-metric-title">Legal Protection Framework (WBL)</span>
-                  <span class="comp-metric-delta" id="comp-delta-law">GBR +6.2 pts vs USA</span>
-                </div>
-                <span class="comp-duel-val comp-duel-val-b" id="comp-val-law-b">91.3/100</span>
+            <div class="comp-stat-cell" id="duel-row-law">
+              <span class="comp-stat-label">Legal Score</span>
+              <div class="comp-stat-values">
+                <span class="comp-duel-val comp-duel-val-a" id="comp-val-law-a">97.5</span>
+                <span class="comp-stat-vs">vs</span>
+                <span class="comp-duel-val comp-duel-val-b" id="comp-val-law-b">91.3</span>
               </div>
-              <div class="comp-split-track">
-                <div class="comp-split-half comp-split-left">
-                  <div class="comp-bar comp-bar-a" id="comp-bar-law-a" style="width: 97.5%;"></div>
-                </div>
-                <div class="comp-split-spine"></div>
-                <div class="comp-split-half comp-split-right">
-                  <div class="comp-bar comp-bar-b" id="comp-bar-law-b" style="width: 91.3%;"></div>
-                </div>
-              </div>
+              <span class="comp-metric-delta" id="comp-delta-law">GBR +6.2 pts</span>
             </div>
-          </div>
-        </div>
-
-        <!-- 3D Chart 3 Spotlight: Street Safety Perception Gap -->
-        <div class="chart-editorial-band">
-          <div class="chart-band-narrative">
-            <span class="spot-tag">03 &bull; 3D Chart</span>
-            <h3 class="chart-card-title">Night Safety</h3>
-            <p class="chart-card-subtitle">Empirical comparison of women (Teal) vs. men (Purple) feeling safe walking in public after dark (Gallup &amp; ONS).</p>
-            <p class="chart-band-note">Across every surveyed nation, women experience a sharp evening safety gap—reflecting the daily cost of unaddressed street harassment.</p>
-            <div class="chart3d-legend">
-              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-teal"></span>Women Feeling Safe After Dark</span>
-              <span class="chart3d-legend-item"><span class="chart3d-swatch swatch-purple"></span>Men Feeling Safe After Dark</span>
-            </div>
-          </div>
-          <div class="chart3d-stage">
-            <div class="chart3d-hud">
-              <div class="chart3d-hud-copy">
-                <div id="hud-safety-title" class="chart3d-hud-title">Hover any 3D pillar to inspect the evening safety divide</div>
-                <div id="hud-safety-detail" class="chart3d-hud-detail">Drag to orbit 3D view &bull; Teal: Women &bull; Purple: Men</div>
-              </div>
-              <button type="button" id="btn-reset-3d-safety" class="btn-chart3d-reset">Reset View</button>
-            </div>
-            <div id="chart-3d-safety" class="chart3d-canvas" aria-label="Interactive 3D bar chart comparing women and men feeling safe walking alone after dark"></div>
           </div>
         </div>
       </div>
