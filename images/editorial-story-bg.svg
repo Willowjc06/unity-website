@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Deep Rich Atmospheric Editorial Base -->
+    <linearGradient id="story-sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1318"/>
+      <stop offset="48%" stop-color="#141324"/>
+      <stop offset="100%" stop-color="#1a1228"/>
+    </linearGradient>
+
+    <!-- Sculpted Luminous Aurora Orbs -->
+    <radialGradient id="aurora-teal" cx="18%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.52"/>
+      <stop offset="45%" stop-color="#0d9488" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="aurora-violet" cx="82%" cy="68%" r="58%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.54"/>
+      <stop offset="45%" stop-color="#7c3aed" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="aurora-rose" cx="56%" cy="22%" r="42%">
+      <stop offset="0%" stop-color="#f5d0fe" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="aurora-gold" cx="42%" cy="84%" r="40%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Translucent Silk Wave Fills -->
+    <linearGradient id="wave-fill-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <linearGradient id="wave-fill-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#2dd4bf" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#141324" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <linearGradient id="silk-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.08"/>
+      <stop offset="35%" stop-color="#5eead4" stop-opacity="0.48"/>
+      <stop offset="68%" stop-color="#c4b5fd" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Seamless Full-Bleed Base -->
+  <rect width="1920" height="1080" fill="url(#story-sky)"/>
+  <rect width="1920" height="1080" fill="url(#aurora-teal)"/>
+  <rect width="1920" height="1080" fill="url(#aurora-violet)"/>
+  <rect width="1920" height="1080" fill="url(#aurora-rose)"/>
+  <rect width="1920" height="1080" fill="url(#aurora-gold)"/>
+
+  <!-- Layered Organic Silk Horizon Forms -->
+  <path d="M-200 680 C 260 470, 680 860, 1140 600 C 1490 400, 1760 560, 2120 420 L 2120 1280 L -200 1280 Z" fill="url(#wave-fill-1)"/>
+  <path d="M-200 340 C 310 520, 740 180, 1210 380 C 1560 530, 1810 300, 2120 440 L 2120 -200 L -200 -200 Z" fill="url(#wave-fill-2)"/>
+
+  <!-- Crisp Luminous Flowing Contour Lines -->
+  <g fill="none" stroke="url(#silk-stroke)" stroke-width="1.8">
+    <path d="M-160 660 C 280 460, 700 840, 1150 585 C 1500 390, 1770 545, 2080 410"/>
+    <path d="M-160 720 C 310 520, 730 890, 1180 645 C 1530 450, 1800 600, 2080 475" opacity="0.65"/>
+    <path d="M-160 355 C 320 530, 750 195, 1220 395 C 1565 540, 1815 315, 2080 450" opacity="0.7"/>
+  </g>
+
+  <!-- Architectural Glass Arcs (Balanced Composition) -->
+  <g fill="none" stroke="#fbf9f4" stroke-opacity="0.09" stroke-width="1.2">
+    <circle cx="960" cy="540" r="280"/>
+    <circle cx="960" cy="540" r="480" stroke-dasharray="4 10"/>
+    <circle cx="960" cy="540" r="690" stroke-opacity="0.06"/>
+  </g>
+
+  <!-- Soft Luminous Floating Bokeh Accents -->
+  <g fill="#5eead4" fill-opacity="0.22">
+    <circle cx="290" cy="240" r="4"/>
+    <circle cx="510" cy="790" r="3"/>
+    <circle cx="1440" cy="210" r="3.5"/>
+    <circle cx="1640" cy="690" r="4"/>
+  </g>
+  <g fill="#c4b5fd" fill-opacity="0.26">
+    <circle cx="720" cy="180" r="3"/>
+    <circle cx="1220" cy="860" r="3.5"/>
+    <circle cx="1520" cy="430" r="3"/>
+    <circle cx="380" cy="540" r="2.5"/>
+  </g>
+</svg>

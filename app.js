@@ -684,8 +684,8 @@
 
         if (!prefersReducedMotion && window.innerWidth > 768) {
           const scale = 1.28;
-          const shiftX = (36 - xPct) * 0.42;
-          const shiftY = (48 - yPct) * 0.42;
+          const shiftX = Math.max(-9, Math.min(9, (36 - xPct) * 0.25));
+          const shiftY = Math.max(-9, Math.min(9, (48 - yPct) * 0.25));
           zoomLayer.style.transform = `scale(${scale}) translate3d(${shiftX.toFixed(1)}%, ${shiftY.toFixed(1)}%, 0)`;
         } else {
           zoomLayer.style.transform = 'scale(1) translate3d(0, 0, 0)';
@@ -716,6 +716,31 @@
       });
 
       focusPanoramaDot(0);
+    }
+
+    // 1c. Atmospheric Editorial Info Section Pop-Up Observer (#the-story)
+    const storyItems = Array.from(document.querySelectorAll('.story-pop-item'));
+    const storyBgArt = document.getElementById('story-bg-art');
+    if (storyItems.length) {
+      const storyObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            const shift = parseInt(entry.target.getAttribute('data-story-shift'), 10);
+            if (storyBgArt && !isNaN(shift) && !prefersReducedMotion) {
+              const scale = 1.02 + shift * 0.018;
+              const tx = (shift % 2 === 0 ? -1.5 : 1.5);
+              const ty = -shift * 0.9;
+              storyBgArt.style.transform = `scale(${scale.toFixed(3)}) translate3d(${tx}%, ${ty}%, 0)`;
+            }
+          }
+        });
+      }, {
+        rootMargin: '-18% 0px -18% 0px',
+        threshold: 0.12
+      });
+
+      storyItems.forEach((item) => storyObserver.observe(item));
     }
 
     // 2. Smooth Focus Pop-In for Data Showcase Blocks
