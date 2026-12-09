@@ -84,7 +84,15 @@ const Earth3D = (function () {
     // Preserve loader overlay while mounting WebGL canvas
     const existingCanvas = container.querySelector('canvas');
     if (existingCanvas) existingCanvas.remove();
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.display = 'block';
     container.appendChild(renderer.domElement);
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => onWindowResize());
+      ro.observe(container);
+    }
 
     // 3. OrbitControls (zoom disabled so sticky scrollytelling flows fluidly)
     if (typeof THREE.OrbitControls !== 'undefined') {
@@ -365,6 +373,14 @@ const Earth3D = (function () {
     });
   }
 
+  function getResponsiveEarthDistance() {
+    if (!container) return 225;
+    const w = container.clientWidth || window.innerWidth || 800;
+    const h = container.clientHeight || window.innerHeight || 600;
+    const aspect = Math.max(0.45, w / Math.max(1, h));
+    return aspect < 1.18 ? Math.min(345, Math.round(225 * (1.18 / aspect))) : 225;
+  }
+
   function focusRegion(index, smoothAnimate = true) {
     const hotspots = window.DataService ? window.DataService.getGlobeHotspots() : [];
     if (!hotspots || !hotspots[index]) return;
@@ -372,8 +388,9 @@ const Earth3D = (function () {
     activeRegionIndex = index;
     const spot = hotspots[index];
 
-    // Compute target camera position to focus directly on coordinates
-    const targetPos = latLonToVector3(spot.lat, spot.lon, 220);
+    // Compute target camera position scaled cleanly for desktop or mobile aspect ratio
+    const dist = getResponsiveEarthDistance();
+    const targetPos = latLonToVector3(spot.lat, spot.lon, dist);
 
     if (smoothAnimate && typeof gsap !== 'undefined') {
       if (controls) controls.autoRotate = false;
@@ -545,9 +562,25 @@ const Earth3D = (function () {
     if (!container || !camera || !renderer) return;
     const width = container.clientWidth;
     const height = container.clientHeight;
+    if (width <= 0 || height <= 0) return;
+
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setSize(width, height);
+    renderer.setSize(width, height, false);
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+
+    // Keep the Earth cleanly scaled & centered as the screen narrows or widens
+    const dist = getResponsiveEarthDistance();
+    const dir = camera.position.clone();
+    if (dir.lengthSq() > 0.001) {
+      dir.normalize().multiplyScalar(dist);
+      camera.position.copy(dir);
+    }
+    if (controls) {
+      controls.maxDistance = Math.max(360, dist + 40);
+      controls.update();
+    }
   }
 
   function animate() {
