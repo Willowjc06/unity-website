@@ -2083,6 +2083,13 @@ html.focus-snap-enabled .chart-editorial-band {
   background: var(--purple-primary);
 }
 
+.chart3d-pin-hover-only {
+  pointer-events: none;
+  padding: 0.42rem 0.78rem;
+  box-shadow: 0 12px 28px rgba(24, 21, 19, 0.18);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
 .chart3d-fallback {
   display: flex;
   align-items: center;

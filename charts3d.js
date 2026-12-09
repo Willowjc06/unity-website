@@ -463,12 +463,14 @@ const Charts3D = (function () {
       stemTGeo.translate(0, yParl / 2, 0);
       const stemT = new THREE.Mesh(stemTGeo, new THREE.MeshBasicMaterial({ color: 0x0d9488, transparent: true, opacity: 0.45 }));
       stemT.position.set(x, 0, -0.75);
+      stemT.userData = { idx, item: c, isStem: true };
       root.add(stemT);
 
       const stemPGeo = new THREE.CylinderGeometry(0.03, 0.03, yPay, 8);
       stemPGeo.translate(0, yPay / 2, 0);
       const stemP = new THREE.Mesh(stemPGeo, new THREE.MeshBasicMaterial({ color: 0x7c3aed, transparent: true, opacity: 0.45 }));
       stemP.position.set(x, 0, 0.75);
+      stemP.userData = { idx, item: c, isStem: true };
       root.add(stemP);
 
       // Luminous Survivor Teal Sphere (Women in Parliament %)
@@ -507,18 +509,16 @@ const Charts3D = (function () {
       root.add(orbP);
       interactiveMeshes.push(orbP);
 
-      // Crisp Projected HTML Label at the base + highest node
-      const shortCountry = c.code === 'GBR' ? 'UK' : c.code === 'USA' ? 'USA' : c.code === 'ZAF' ? 'S. Africa' : c.code === 'KOR' ? 'S. Korea' : c.country;
-      const labelEl = document.createElement('button');
-      labelEl.type = 'button';
-      labelEl.className = 'chart3d-pin-label';
+      // Hover-only Projected HTML Label (appears cleanly when hovering the 3D spheres)
+      const shortCountry = c.code === 'GBR' ? 'United Kingdom' : c.code === 'USA' ? 'United States' : c.code === 'ZAF' ? 'South Africa' : c.code === 'KOR' ? 'South Korea' : c.country;
+      const labelEl = document.createElement('div');
+      labelEl.className = 'chart3d-pin-label chart3d-pin-hover-only';
       labelEl.innerHTML = `<span class="pin-name">${shortCountry}</span><span class="pin-vals"><em class="v-purple">${c.payGap}% gap</em> · <em class="v-teal">${c.parliament}% parl</em></span>`;
-      labelEl.addEventListener('mouseenter', () => highlightIndex(idx));
-      labelEl.addEventListener('click', () => highlightIndex(idx));
-      labelEl.addEventListener('mouseleave', () => highlightIndex(-1));
+      labelEl.style.opacity = '0';
+      labelEl.style.visibility = 'hidden';
       stage.labelLayer.appendChild(labelEl);
 
-      const anchor = new THREE.Vector3(x, Math.max(yParl, yPay) + 1.0, 0);
+      const anchor = new THREE.Vector3(x, Math.max(yParl, yPay) + 1.05, 0);
       labelBindings.push({ anchor, el: labelEl, idx });
     });
 
@@ -538,10 +538,15 @@ const Charts3D = (function () {
     let activeIdx = -1;
     function highlightIndex(idx) {
       activeIdx = idx;
-      labelBindings.forEach((b) => b.el.classList.toggle('is-active', b.idx === idx));
+      labelBindings.forEach((b) => {
+        const isMatch = b.idx === idx;
+        b.el.classList.toggle('is-active', isMatch);
+        b.el.style.visibility = isMatch ? 'visible' : 'hidden';
+        if (!isMatch) b.el.style.opacity = '0';
+      });
       if (idx === -1) {
-        if (hudTitle) hudTitle.textContent = 'Drag to orbit 3D constellation • Hover any country';
-        if (hudDetail) hudDetail.textContent = 'Purple spheres: National Unadjusted Wage Gap  •  Teal spheres: Women in Parliament';
+        if (hudTitle) hudTitle.textContent = 'Hover any 3D sphere to reveal country & data';
+        if (hudDetail) hudDetail.textContent = 'Drag to orbit  •  Purple: Wage Gap (%)  •  Teal: Women in Parliament (%)';
       } else {
         const c = featured[idx];
         if (hudTitle) hudTitle.textContent = `${c.country} (${c.code})`;
@@ -582,7 +587,11 @@ const Charts3D = (function () {
 
       if (stage.controls) stage.controls.update();
       stage.renderer.render(stage.scene, stage.camera);
-      labelBindings.forEach((b) => stage.projectLabel(b.anchor, b.el));
+      labelBindings.forEach((b) => {
+        if (b.idx === activeIdx) {
+          stage.projectLabel(b.anchor, b.el);
+        }
+      });
     }
     animate();
     highlightIndex(-1);
