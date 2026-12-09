@@ -91,15 +91,41 @@ const Charts3D = (function () {
       el.style.opacity = '1';
     }
 
+    const baseCamOffset = defaultCamPos.clone().sub(defaultTarget);
+
+    function getResponsiveCamPos(w, h) {
+      const aspect = Math.max(0.45, (w || 1) / (h || 1));
+      // Automatically pull the 3D camera back on narrow / mobile screens so the entire chart stays centered & visible
+      const pullFactor = aspect < 1.48 ? Math.min(1.95, 1.48 / aspect) : 1.0;
+      return defaultTarget.clone().addScaledVector(baseCamOffset, pullFactor);
+    }
+
     function onResize() {
       const w = container.clientWidth;
       const h = container.clientHeight;
       if (w <= 0 || h <= 0) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(w, h, false);
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+
+      const responsivePos = getResponsiveCamPos(w, h);
+      camera.position.copy(responsivePos);
+      if (controls) {
+        controls.target.copy(defaultTarget);
+        controls.update();
+      }
     }
+
+    // Apply initial responsive framing immediately
+    onResize();
+
     window.addEventListener('resize', onResize, false);
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => onResize());
+      ro.observe(container);
+    }
 
     return {
       container,
@@ -110,6 +136,7 @@ const Charts3D = (function () {
       labelLayer,
       defaultCamPos: defaultCamPos.clone(),
       defaultTarget: defaultTarget.clone(),
+      getResponsiveCamPos: () => getResponsiveCamPos(container.clientWidth || width, container.clientHeight || height),
       projectLabel
     };
   }
@@ -118,11 +145,12 @@ const Charts3D = (function () {
     const btn = document.getElementById(btnId);
     if (!btn || !stage) return;
     btn.addEventListener('click', () => {
+      const targetPos = stage.getResponsiveCamPos ? stage.getResponsiveCamPos() : stage.defaultCamPos;
       if (typeof gsap !== 'undefined') {
         gsap.to(stage.camera.position, {
-          x: stage.defaultCamPos.x,
-          y: stage.defaultCamPos.y,
-          z: stage.defaultCamPos.z,
+          x: targetPos.x,
+          y: targetPos.y,
+          z: targetPos.z,
           duration: 0.85,
           ease: 'power2.out'
         });

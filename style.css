@@ -2198,6 +2198,34 @@ html.focus-snap-enabled .chart-editorial-band {
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
+/* Bootstrap-Responsive 3D Graph Overrides */
+.chart-editorial-band-bs {
+  display: flex;
+  grid-template-columns: none;
+}
+
+.chart3d-canvas {
+  width: 100%;
+  max-width: 100%;
+  height: clamp(270px, 52vw, 430px);
+}
+
+.chart3d-canvas-hero {
+  height: clamp(290px, 56vw, 480px);
+}
+
+.chart3d-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+}
+
+.chart-editorial-showcase .violence-live-reveal.row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
 .chart3d-fallback {
   display: flex;
   align-items: center;
