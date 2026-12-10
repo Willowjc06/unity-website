@@ -58,8 +58,9 @@ const Earth3D = (function () {
       return;
     }
 
-    const width = container.clientWidth || 600;
-    const height = container.clientHeight || 520;
+    const initialSize = getContentSize(container);
+    const width = initialSize.width || 600;
+    const height = initialSize.height || 520;
 
     // 1. Scene & Camera
     scene = new THREE.Scene();
@@ -373,12 +374,22 @@ const Earth3D = (function () {
     });
   }
 
+  function getContentSize(el) {
+    const cs = window.getComputedStyle(el);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    return {
+      width: Math.max(1, el.clientWidth - padX),
+      height: Math.max(1, el.clientHeight - padY)
+    };
+  }
+
   function getResponsiveEarthDistance() {
     if (!container) return 225;
-    const w = container.clientWidth || window.innerWidth || 800;
-    const h = container.clientHeight || window.innerHeight || 600;
-    const aspect = Math.max(0.45, w / Math.max(1, h));
-    return aspect < 1.18 ? Math.min(345, Math.round(225 * (1.18 / aspect))) : 225;
+    const { width, height } = getContentSize(container);
+    const aspect = Math.max(0.45, width / height);
+    // Only pull back gently on narrow portrait mobile screens; never shrink on desktop
+    return aspect < 0.95 ? Math.min(300, Math.round(225 * (0.98 / aspect))) : 225;
   }
 
   function focusRegion(index, smoothAnimate = true) {
@@ -560,9 +571,8 @@ const Earth3D = (function () {
 
   function onWindowResize() {
     if (!container || !camera || !renderer) return;
-    const width = container.clientWidth;
-    const height = container.clientHeight;
-    if (width <= 0 || height <= 0) return;
+    const { width, height } = getContentSize(container);
+    if (width <= 1 || height <= 1) return;
 
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -570,7 +580,7 @@ const Earth3D = (function () {
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
 
-    // Keep the Earth cleanly scaled & centered as the screen narrows or widens
+    // Keep the Earth cleanly framed without distortion on mobile or desktop
     const dist = getResponsiveEarthDistance();
     const dir = camera.position.clone();
     if (dir.lengthSq() > 0.001) {

@@ -93,17 +93,26 @@ const Charts3D = (function () {
 
     const baseCamOffset = defaultCamPos.clone().sub(defaultTarget);
 
+    function getContentBox() {
+      const cs = window.getComputedStyle(container);
+      const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      return {
+        w: Math.max(1, container.clientWidth - padX),
+        h: Math.max(1, container.clientHeight - padY)
+      };
+    }
+
     function getResponsiveCamPos(w, h) {
-      const aspect = Math.max(0.45, (w || 1) / (h || 1));
-      // Automatically pull the 3D camera back on narrow / mobile screens so the entire chart stays centered & visible
-      const pullFactor = aspect < 1.48 ? Math.min(1.95, 1.48 / aspect) : 1.0;
+      const aspect = Math.max(0.5, (w || 1) / (h || 1));
+      // Keep full desktop size; only pull back gently on narrow portrait / mobile widths
+      const pullFactor = aspect < 1.05 ? Math.min(1.42, 1.08 / aspect) : 1.0;
       return defaultTarget.clone().addScaledVector(baseCamOffset, pullFactor);
     }
 
     function onResize() {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      if (w <= 0 || h <= 0) return;
+      const { w, h } = getContentBox();
+      if (w <= 1 || h <= 1) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);

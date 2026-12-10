@@ -2215,11 +2215,11 @@ html.focus-snap-enabled .chart-editorial-band {
 .chart3d-canvas {
   width: 100%;
   max-width: 100%;
-  height: clamp(270px, 52vw, 430px);
+  height: clamp(320px, 46vw, 460px);
 }
 
 .chart3d-canvas-hero {
-  height: clamp(290px, 56vw, 480px);
+  height: clamp(340px, 50vw, 500px);
 }
 
 .chart3d-canvas canvas {
