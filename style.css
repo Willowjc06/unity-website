@@ -2206,20 +2206,29 @@ html.focus-snap-enabled .chart-editorial-band {
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-/* Bootstrap-Responsive 3D Graph Overrides */
-.chart-editorial-band-bs {
+/* Bootstrap-Responsive 3D Graph Overrides (reset CSS gap on Bootstrap .row so cols never wrap) */
+.chart-editorial-band-bs.row,
+.chart-showcase-top.row,
+.violence-live-reveal.row {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0;
   grid-template-columns: none;
+}
+
+.chart-editorial-band-bs.row {
+  padding: 3rem 0;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .chart3d-canvas {
   width: 100%;
   max-width: 100%;
-  height: clamp(320px, 46vw, 460px);
+  height: clamp(320px, 44vw, 460px);
 }
 
 .chart3d-canvas-hero {
-  height: clamp(340px, 50vw, 500px);
+  height: clamp(340px, 48vw, 500px);
 }
 
 .chart3d-canvas canvas {
